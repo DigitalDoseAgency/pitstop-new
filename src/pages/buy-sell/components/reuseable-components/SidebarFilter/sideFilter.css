@@ -1,0 +1,22 @@
+.filter-function-cards{
+    /* margin-top: 50px; */
+    position: relative;
+    top: 109px;
+}
+
+.slider-track,
+.slider-range {
+  pointer-events: none;
+}
+
+
+.model-filter-container img{
+    z-index: 1000;
+}
+
+
+@media (max-width: 786px){
+    .filter-function-cards{
+        display: none;
+    }
+}

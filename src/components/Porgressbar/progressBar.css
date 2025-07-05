@@ -1,0 +1,77 @@
+/* Progress bar customization - extracted from original CSS */
+.progress-container {
+  max-width: 600px; /* Adjust this value as needed */
+  width: 100%; /* Ensure it takes the full width of its parent */
+  margin: 0 auto; /* Center the container */
+  z-index: 1;
+}
+  
+ 
+  .custom-progress {
+    height: 8px !important;
+    background-color: #333 !important;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .progress-bar {
+    transition: width 0.1s linear !important;
+  }
+  
+  .car-icon {
+    position: absolute;
+    top: -36px !important;
+    transform: translateX(-100%);
+    transition: left 0.1s linear !important;
+    z-index: 2 !important;
+  }
+  
+  .car-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .carIcon {
+    width: 104px;
+    height: 34px;
+  }
+  
+  /* Icon styling */
+  .icon-container {
+    width: 100%;
+    padding: 0 20px;
+    position: relative;
+  }
+  
+  .icon-button {
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+  
+  .icon-button img {
+    filter: brightness(0.5);
+    transition: filter 0.3s ease;
+  }
+  
+  .icon-button.active img {
+    filter: brightness(1);
+  }
+  
+  /* Mobile view adjustments */
+  @media only screen and (max-width: 768px) {
+    .carIcon {
+      width: 80px;
+      height: 28px;
+    }
+    
+    .car-icon {
+      top: -32px !important;
+    }
+    
+    .icon-button img {
+      width: 20px;
+      height: 20px;
+    }
+  }

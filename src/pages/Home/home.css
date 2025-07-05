@@ -1,0 +1,463 @@
+@import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans+KR&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Racing+Sans+One&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Stardos+Stencil:wght@400;700&display=swap");
+
+.mobile-section1 {
+  position: relative;
+  width: 100%;
+  min-height: 37vh;
+  overflow: hidden;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 15px 15px;
+}
+
+.mobile-search-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mobile-search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80%; /* Adjust width as needed */
+  max-width: 400px; /* Limit maximum width */
+}
+
+.mobile-search-input {
+  flex: 1;
+  padding: 0.85rem 2.5rem 0.85rem 1rem;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  background-color: #edeeef40;
+  color: white;
+}
+
+.search-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.setting {
+  background-color: #edeeef40;
+  padding: 0.8rem 0.8rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mobile-tagline {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 8vw;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.home-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: url(./assets/PitStopBg.mp4);
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.content-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 10%;
+  color: white;
+}
+
+.hero-text {
+  margin-bottom: 2rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.hero-text h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.tagline {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 4vw;
+  font-weight: bold;
+  color: #ffc107;
+  margin-bottom: 2rem;
+}
+
+.search-card {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 3rem;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center; /* Align items vertically in the center */
+  gap: 10px; /* Add space between search input and button */
+  width: 100%;
+}
+
+.search-input-container {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 2.5rem 0.75rem 1rem; /* Extra padding on the right for the icon */
+  border: none;
+  border-radius: 7px;
+  outline: none;
+  width: 100%;
+  padding-right: 10px;
+  border: 2px solid #ffc107;
+}
+
+.search-button {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+}
+.search-button img {
+  width: 20px;
+  height: 20px;
+}
+.explore-button {
+  background: #ffc107;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap; /* Prevent button text from wrapping */
+}
+
+.email-subscription {
+  display: flex;
+  margin-top: 1rem;
+}
+
+.email-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 30px 0 0 30px;
+  outline: none;
+}
+
+.subscribe-button {
+  background: #ffc107;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0 30px 30px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+h2 span {
+  color: white;
+}
+.section2 {
+  min-height: 100vh; /* Ensure it takes up full viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  margin-top: 5%;
+  color: white;
+}
+
+.section4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  margin-top: 5%;
+  color: white;
+}
+
+.hero-text2 {
+  font-family: "Poppins", sans-serif;
+  color: #ffc107;
+}
+.tagline2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 5vw;
+  color: white;
+  text-shadow: -1.5px -1.5px 0 #ffc107, 1.5px -1.5px 0 #ffc107,
+    -1.5px 1.5px 0 #ffc107, 1.5px 1.5px 0 #ffc107; /* Creates a border effect */
+}
+.section3 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  color: white;
+  background: url(./assets/section3.webp);
+  background-size: cover; /* Ensures the image covers the div */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+}
+.hero-text3 {
+  margin: 10vh;
+}
+.hero-text3 h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 4vw;
+  /* margin: 10vh 0; */
+  color: #fff;
+  font-weight: 800;
+}
+
+.hero-text3 h1 span {
+  color: #ffc107;
+}
+.hero-text4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 4vw;
+  /* margin: 10vh 0; */
+  color: #fff;
+  font-weight: 800;
+}
+.hero-text4 span {
+  color: #ffc107;
+}
+.heading {
+  margin: 10vh;
+}
+
+.custom-card {
+  background: #383434cc;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center; /* Align items vertically */
+  height: 100%;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+  border: 1px solid white;
+}
+
+.card-number {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 5.5rem;
+  font-weight: bold;
+  margin-right: 15px;
+  flex-shrink: 0; /* Prevent number from resizing */
+}
+
+.custom-card > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center title and description vertically */
+  height: 100%;
+}
+
+.card-title {
+  font-family: "Nunito", sans-serif;
+  font-size: 1.5rem;
+  color: #ffb100;
+  text-align: left;
+}
+
+.card-description {
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  color: #ddd;
+  text-align: left;
+}
+.tagline3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 4vw;
+  color: white;
+  text-shadow: -1.5px -1.5px 0 #ffc107, 1.5px -1.5px 0 #ffc107,
+    -1.5px 1.5px 0 #ffc107, 1.5px 1.5px 0 #ffc107; /* Creates a border effect */
+}
+
+.section5 {
+  display: flex;
+  padding-bottom: 5%;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  background: url(./assets/section5bg.webp);
+  background-size: cover; /* Ensures the image covers the div */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+
+  /* background-color: #101010; */
+}
+.section7 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: start; */
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f8b920 100%);
+}
+.tagline4 {
+  font-family: "Poppins", sans-serif;
+  color: #ffc107;
+  font-weight: 500;
+}
+
+.tagline7 {
+  display: flex;
+  justify-content: center;
+  gap: 10vw; /* Adds responsive spacing between words */
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 5vw; /* Responsive font size */
+  color: white;
+  text-shadow: -1.5px -1.5px 0 #ffc107, 1.5px -1.5px 0 #ffc107,
+    -1.5px 1.5px 0 #ffc107, 1.5px 1.5px 0 #ffc107; /* Creates a border effect */
+  white-space: nowrap; /* Ensures the text stays in one line */
+}
+
+@media (max-width: 768px) {
+  .content-overlay {
+    padding: 0 5%;
+    align-items: center;
+    text-align: center;
+  }
+  .mobile-section2 {
+    max-height: 100vh; /* Ensure it takes up full viewport height */
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    color: white;
+  }
+  .search-card {
+    width: 90%;
+  }
+  .tagline2 {
+    font-weight: 500;
+    text-shadow: -0.75px -0.75px 0 #ffc107, 0.75px -0.75px 0 #ffc107,
+      -0.75px 0.75px 0 #ffc107, 0.75px 0.75px 0 #ffc107; /* Smaller border effect */
+  }
+  .tagline {
+    font-size: 3rem;
+  }
+  .hero-text2 h1 {
+    font-weight: 400;
+    font-size: 5vw;
+  }
+  .search-container {
+    flex-direction: column; /* Stack search input and button vertically on small screens */
+    gap: 10px;
+  }
+
+  .explore-button {
+    width: 100%; /* Make button full width on small screens */
+  }
+  .custom-card {
+    flex-direction: row; /* Keep the number on the left */
+    align-items: center;
+  }
+
+  .card-number {
+    font-size: 2.5rem;
+    margin-right: 15px;
+  }
+
+  .custom-card > div {
+    justify-content: center;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-description {
+    font-size: 0.75rem;
+  }
+  .hero-text3 h1 {
+    font-size: 4vh;
+  }
+  .hero-text3 {
+    margin: 5vh;
+  }
+
+  .section5 .hero-text4 {
+    font-size: 8vw;
+    margin: 2vh 0; /* Reduced margin */
+  }
+  .section2 .slick-slider {
+    display: none !important;
+  }
+  .section5 .tagline4 {
+    font-size: 4vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0.5rem 0; /* Reduced margin */
+  }
+
+  .section5 .heading {
+    margin: 1vh 0; /* Reduced margin */
+  }
+  .section7 {
+    background: none;
+  }
+  .tagline7 {
+    gap: 5vw;
+    font-size: 1.7rem; /* Responsive font size */
+    text-shadow: -0.75px -0.75px 0 #ffc107, 0.75px -0.75px 0 #ffc107,
+      -0.75px 0.75px 0 #ffc107, 0.75px 0.75px 0 #ffc107; /* Smaller border effect */
+  }
+  .tagline3 {
+    font-size: 10vw; /* Responsive font size */
+    text-shadow: -0.75px -0.75px 0 #ffc107, 0.75px -0.75px 0 #ffc107,
+      -0.75px 0.75px 0 #ffc107, 0.75px 0.75px 0 #ffc107; /* Smaller border effect */
+  }
+}

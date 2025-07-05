@@ -1,0 +1,203 @@
+
+
+.background-color{
+    width: 100%;
+    height: 1248px;
+    background-color: #F4B52029;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.listing-heading{
+    font-size: 36px;
+    font-weight: 600;
+    color: #F4B520;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 460px;
+
+}
+
+
+
+#listingArrow{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#listingArrow img{
+    width: 33px;
+    height: 16px;
+    margin-bottom: 15px;
+
+}
+#listingArrow p{
+    
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#main-text{
+    width: 609px;
+    height: 45px;
+}
+
+
+.listing-cards{
+    display: flex;
+    gap: 30px;
+    margin-top: 47px;
+}
+
+.damage-listing , .certified-listing{
+    width: 411px;
+    height: 338px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#certified-heading{
+    margin-top: 143px;
+}
+
+.damage-listing img{
+    width: 183px;
+    height: 100px;
+    margin-bottom: 15px;
+}
+.certified-listing img{
+    width: 183px;
+    height: 100px;
+}
+
+#warningSign{
+    width: 49px;
+    height: 43px;
+    position: relative;
+    bottom: 10px;
+    left: 40px;
+}
+#whiteCar{
+    
+    position: relative;
+    top: 40px;
+}
+
+
+.listing-cards h1{
+    font-size: 28px;
+    font-weight: 600;
+    color: #F4B520;
+}
+.listing-cards h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: #696969;
+}
+
+#listingArrow-mobile{
+    display: none;
+}
+
+
+
+@media(max-width: 786px){
+    
+    .listing-cards{
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        padding: 10px 0;
+        scroll-behavior: smooth;
+
+  }
+  .damage-listing img{
+    width: 183px;
+    height: 100px;
+    margin-bottom: 15px;
+}
+.certified-listing img{
+    width: 183px;
+    height: 100px;
+}
+
+.listing-cards h1{
+    font-size: 16px;    
+  
+}
+.listing-cards h2{
+    font-size: 14px;
+ 
+}
+
+.listing-cards {
+    /* flex-direction: row;
+    overflow-x: auto;
+    flex-wrap: nowrap; */
+    padding: 10px;
+  }
+
+  .damage-listing, .certified-listing {
+    min-width: 280px; 
+  }
+
+  #listingArrow{
+    display: none;
+  }
+  #listingArrow-mobile{
+    display: block;
+}
+
+#listingArrow-mobile{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+#listingArrow-mobile img{
+    width: 33px;
+    height: 16px;
+    margin-bottom: 15px;
+    margin-left: 20px;
+}
+#listingArrow-mobile p{
+    color: #F4B520;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+
+#main-text{
+    width: 303px;
+    height: 28px;
+    font-size: 22px;
+
+}
+
+
+#certified-heading{
+    margin-left: 100px;
+}
+
+#certified-heading{
+    margin-top: 60px;
+}
+
+
+
+
+    
+}
+@media(max-width: 400px){
+
+}

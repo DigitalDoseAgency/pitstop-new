@@ -1,0 +1,206 @@
+/* CarSlider.css */
+.car-slider-container {
+  width: 100%;
+  padding: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Slick Slider Custom Styling */
+.slick-track {
+  display: flex;
+  perspective: 1000px;
+}
+
+.slick-slide {
+  transition: transform 0.5s ease;
+  opacity: 0.5;
+  transform: scale(0.85);
+}
+
+.slick-current {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* Custom Arrows */
+.slick-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  background-color: #FFFFFF52; 
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.slick-arrow:hover {
+  background-color: #FFFFFF52; 
+}
+
+.slick-prev {
+  left: 20px;
+}
+
+.slick-next {
+  right: 20px;
+}
+
+/* Car Card Styling */
+.car-card {
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+.car-image-container {
+  position: relative;
+}
+
+.car-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 30;
+}
+
+.car-title {
+  position: relative;
+  bottom: 10%;
+  background-color: #959595;
+  color: white;
+  border-radius: 0 0 15px 15px;
+  padding: 10px 15px;
+  font-weight: 600;
+}
+
+.car-details {
+  background-color: #9595954F;
+  padding: 15px;
+}
+
+.car-specs {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.spec {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #F4B520;
+}
+
+.spec-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-block;
+}
+
+/* Commented icon styles preserved from original */
+/* .km-icon {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="gray" d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm91.536-213.464c-87.933 0-166.405 43.119-215.264 109.534 48.859 66.416 127.331 109.535 215.264 109.535 87.931 0 166.403-43.119 215.262-109.535-48.859-66.415-127.331-109.534-215.262-109.534z"/></svg>');
+}
+
+.fuel-icon {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="gray" d="M32 64h448v352c0 17.7-14.3 32-32 32H64c-17.7 0-32-14.3-32-32V64z"/></svg>');
+}
+ */
+/* .transmission-icon {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="gray" d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256 114.6 0 256 0s256 114.6 256 256zm-256 48c26.5 0 48-21.5 48-48s-21.5-48-48-48-48 21.5-48 48 21.5 48 48 48z"/></svg>');
+}
+ */
+.car-ownership {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.owner-info {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #F4B520;
+}
+
+/* .owner-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="gray" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-block;
+} */
+
+.car-price {
+  font-weight: bold;
+  font-size: 18px;
+  color: #959595;
+}
+
+.view-details-btn {
+  text-align: center;
+}
+
+.view-details-btn button {
+  background-color: #F4B520;
+  border: none;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.view-details-btn button:hover {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+/* .arrow-icon {
+  margin-left: 5px;
+  width: 14px;
+  height: 14px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg>');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-block;
+}
+ */
+
+/* Responsive Styling */
+@media (max-width: 768px) {
+  .car-card {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}

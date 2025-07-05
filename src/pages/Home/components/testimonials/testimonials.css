@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Nunito:wght@400;700&display=swap');
+
+.testimonials-section {
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #4a4a4a;
+  margin-bottom: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.highlight1 {  
+  color: #F8B920;
+}
+
+.slider-container {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1200px;
+  padding-bottom: 80px;
+}
+
+/* Card Structure */
+.testimonial-slide {
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.testimonial-card {
+  width: 100%;
+  position: relative;
+  transition: all 0.3s ease;
+  max-width: 350px;
+}
+
+.card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Profile image positioned at top and centered */
+.profile-image-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  position: relative;
+  top: 40px;
+  margin: 0 auto;
+  background-color: white;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Background image container with text content inside */
+.testimonial-background {
+  width: 100%;
+  height: 400px;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px; /* Space for the profile image overlap */
+  box-sizing: border-box;
+}
+
+.testimonial-text-content {
+  width: 60%;
+    max-width: 280px;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: -112px;
+}
+
+.client-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.quote-marks {
+  font-size: 32px;
+  color: #FFA033;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.testimonial-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #525252;
+  margin: 0;
+  /* Ensure text doesn't overflow its container */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Center slide styling */
+.slick-center .testimonial-card {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.slick-center .profile-image-wrapper {
+  width: 100px;
+  height: 100px;
+}
+
+.slick-center .testimonial-text-content {
+  margin-top: -101px;}
+
+/* Navigation Arrows */
+.custom-arrow {
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.prev-arrow {
+  left: calc(50% - 35%);
+}
+
+.next-arrow {
+  right: calc(50% - 35%);
+}
+
+/* Custom Dots */
+.slick-dots {
+  bottom: -28px;
+  display: flex !important;
+  justify-content: center;
+  gap: 10px;
+}
+
+.slick-dots li {
+  margin: 0;
+  width: 10px;
+  height: 10px;
+}
+
+.custom-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #525252;
+  display: inline-block;
+}
+
+.slick-active .custom-dot {
+  background-color: #f9b233;
+  width: 10px;
+  height: 10px;
+}
+
+/* Hide default slick dots appearance */
+.slick-dots li button:before {
+  display: none;
+}
+
+/* Responsive styles */
+@media (max-width: 1200px) {
+  .testimonial-card {
+    max-width: 320px;
+  }
+  
+  .testimonial-background {
+    height: 380px;
+  }
+}
+
+@media (max-width: 992px) {
+  .section-title {
+    font-size: 32px;
+  }
+  
+  .testimonial-card {
+    max-width: 300px;
+  }
+  
+  .testimonial-background {
+    height: 360px;
+  }
+  
+  .testimonial-text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 28px;
+  }
+  
+  .testimonial-card {
+    max-width: 280px;
+    margin: 0 auto; /* Center the card */
+  }
+  .profile-image-wrapper {
+    width: 70px;
+    height: 70px;
+    top: 35px;
+    margin: 0 auto; /* Ensure the profile image is centered */
+  }
+  
+  .slick-center .profile-image-wrapper {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .testimonial-background {
+    height: 340px;
+    padding-top: 50px; /* Adjust padding to move text up */
+  }
+  .testimonial-text-content {
+    width: 85%;
+    padding: 15px 0;
+    margin-top: 20px; /* Adjust margin to move text up */
+  }
+  
+  .client-name {
+    font-size: 16px;
+  }
+  
+  .quote-marks {
+    font-size: 28px;
+  }
+  
+  .testimonial-text {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+  
+  .testimonial-card {
+    max-width: 260px;
+    margin: 0 auto; /* Center the card */
+  }
+  
+  .profile-image-wrapper {
+    width: 60px;
+    height: 60px;
+    top: 30px;
+    margin: 0 auto; /* Ensure the profile image is centered */
+  }
+  
+  .slick-center .profile-image-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .testimonial-background {
+    height: 320px;
+    padding-top: 40px;  }
+  
+  .testimonial-text-content {
+    width: 60%;
+    max-width: 230px;
+    padding: 10px 0;
+    margin-top: -66px;
+  }
+  
+  .slick-center .testimonial-text-content {
+    margin-top: 20px;
+  }
+  
+  .client-name {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  
+  .quote-marks {
+    font-size: 24px;
+    margin-bottom: 2px;
+  }
+  
+  .testimonial-text {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  
+  /* Adjust navigation for smaller screens */
+  .prev-arrow {
+    top: calc(91% - 40%);
+    left: calc(50% - 47%);
+  }
+  
+  .next-arrow {
+    top: calc(91% - 40%);
+    right: calc(50% - 47%);
+  }
+}

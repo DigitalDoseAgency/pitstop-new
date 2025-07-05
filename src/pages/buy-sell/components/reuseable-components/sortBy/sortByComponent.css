@@ -1,0 +1,101 @@
+.sortByComponents{
+    width: 338px;
+    /* height: 534px; */
+    border: 1px solid #f4b520;
+    border-radius: 20px;
+    background-color: white;
+}
+
+.sortby-main-heading{
+    font-size: 20px;
+    font-weight: 700;
+    margin: 15px;
+    padding-bottom: 10px;
+
+}
+
+.sortByComponents h1 , h3{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+.sortBy-Filter{
+    margin: 15px;
+    /* border-bottom: 1px solid #f4b520; */
+    border-bottom: 1px solid #00000033;
+}
+.best-match , .recently-added{
+    display: flex;
+    gap: 189px;
+}
+
+.best-match{
+    gap: 195px;
+}
+.recently-added{
+    gap: 167px;
+}
+
+.filter-options{
+    display: flex;
+    gap: 189px;
+    
+}
+
+.rating{
+    border-style: none;
+}
+
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #f4b520;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+    margin: 0;
+    padding: 0;
+  }
+  
+  input[type="checkbox"]:checked {
+    background-color: #ffe3a0;
+  }
+
+
+  /* responsive---------------------------------------- */
+  
+  @media (max-width: 786px) {
+
+    .sortByComponents{
+        display: none;
+    }
+
+    /* .sortby-main-heading {
+      font-size: 20px;
+    }
+  
+    .filter-options h3 {
+      font-size: 16px;
+    } */
+  }
+  
+  @media (max-width: 400px), (max-width: 390px) {
+    /* .sortby-main-heading {
+      font-size: 18px;
+    }
+  
+    .filter-options h3 {
+      font-size: 14px;
+    }
+  
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    } */
+  }
+  

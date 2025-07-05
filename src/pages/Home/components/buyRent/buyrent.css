@@ -1,0 +1,80 @@
+.mobile-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  
+  .mobile-scroll .col-12 {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+
+
+  
+  @media (min-width: 768px) {
+    .mobile-scroll {
+      flex-wrap: wrap;
+      overflow-x: hidden;
+    }
+  
+    .mobile-scroll .col-12 {
+      width: 50%;
+    }
+  
+  }
+  @media (max-width: 768px) {
+
+    .btn-overlay {
+        position: absolute;
+        bottom: 20%;
+        left: 2%;
+        z-index: 1;
+        background-color: #F4B520;
+        border: none;
+        border-radius: 14px !important;
+        padding: 5px 20px !important;
+        font-size: 13px !important;
+    }
+  }
+  /* New styles for positioning buttons */
+  .image-container {
+    position: relative;
+  }
+  
+  .btn-overlay {
+    position: absolute;
+    bottom: 20%; /* Adjust as needed */
+    left: 2%; /* Adjust as needed */
+    z-index: 1; /* Ensure the button is above the image */
+    background-color: #F4B520;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 30px; /* Adjust as needed */
+    font-size: 16px; /* Adjust as needed */
+  }
+  
+  .card-img-top {
+    width: 100%;
+    height: auto;
+  }
+  .btn-overlay:hover{
+    background-color: #ffc107;
+  }
+  .card-container{
+    padding:5%;
+  }
+  .card {
+    border: none !important; 
+}
+/* Add this to your buyrent.css file */
+
+.btn-overlay:focus {
+  outline: none !important; /* Remove the default outline */
+  box-shadow: none !important; /* Remove any box-shadow */
+  background-color: #F4B520 !important; /* Ensure the background color remains consistent */
+}
+
+.btn-overlay:hover {
+  background-color: #ffc107 !important; /* Ensure the hover color remains consistent */
+}
