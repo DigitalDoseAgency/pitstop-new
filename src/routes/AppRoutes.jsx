@@ -8,6 +8,8 @@ import FeaturePage from "../pages/buy-sell/FeaturePage";
 import Service from "../pages/our-service/Service";
 import RentalDetails from "../pages/rental-details/RentalDetails";
 import SparePart from "../pages/spare-parts/SparePart";
+import TowInSeconds from "../pages/tow/TowInSeconds";
+// import ViewDetails from "../pages/buy-sell/subpage/ViewDetails";
 // import NotFoundPage from "../pages/NotFound/NotFoundPage"; 
 
 const AppRoutes = () => {
@@ -19,6 +21,8 @@ const AppRoutes = () => {
         <Route path="/service" element={<Service />} />
         <Route path="/rental" element={<RentalDetails />} />
         <Route path="/spare-part" element={<SparePart />} />
+        <Route path="/towinseconds" element={<TowInSeconds/>} />
+        {/* <Route path="/product" element={<ViewDetails/>} /> */}
       </Route>
 
       {/* <Route path="*" element={<NotFoundPage />} />  */}
