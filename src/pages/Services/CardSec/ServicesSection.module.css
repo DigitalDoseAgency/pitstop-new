@@ -1,0 +1,362 @@
+/* ServicesSection.module.css */
+
+.servicesSectionContainer {
+  background-color: #F3F4F6; /* bg-gray-100 */
+  padding: 32px 16px; /* py-8 px-4 */
+}
+
+@media (min-width: 640px) { /* sm breakpoint */
+  .servicesSectionContainer {
+    padding-left: 24px; /* sm:px-6 */
+    padding-right: 24px; /* sm:px-6 */
+  }
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .servicesSectionContainer {
+    padding-left: 32px; /* lg:px-8 */
+    padding-right: 32px; /* lg:px-8 */
+  }
+}
+
+.filtersContainer {
+  max-width: 1280px; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 32px; /* mb-8 */
+  background-color: white;
+  padding: 24px; /* p-6 */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px; /* space-y-4 */
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+  .filtersContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0; /* md:space-x-4 */
+  }
+}
+
+.filterSelectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .filterSelectWrapper {
+    width: 25%; /* md:w-1/4 */
+  }
+}
+
+.filterSelect {
+  display: block;
+  appearance: none;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #D1D5DB; /* border border-gray-300 */
+  color: #374151; /* text-gray-700 */
+  padding: 12px 16px; /* py-3 px-4 */
+  padding-right: 32px; /* pr-8 */
+  border-radius: 8px; /* Changed to 8px for square shape */
+  line-height: 1.25; /* leading-tight */
+  outline: none;
+}
+
+.filterSelect:focus {
+  background-color: white;
+  border-color: #6B7280; /* focus:border-gray-500 */
+}
+
+.selectArrow {
+  pointer-events: none;
+  position: absolute;
+  inset-y: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8px; /* px-2 */
+  color: #374151; /* text-gray-700 */
+}
+
+.filterInput {
+  width: 100%;
+  padding: 12px 16px; /* py-3 px-4 */
+  border-radius: 8px; /* Changed to 8px for square shape */
+  border: 1px solid #D1D5DB; /* border border-gray-300 */
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .filterInput {
+    width: 25%; /* md:w-1/4 */
+  }
+}
+
+.filterInput:focus {
+  border-color: #6B7280; /* focus:border-gray-500 */
+}
+
+.viewAllCarsButton {
+  width: 100%;
+  background-color: #FBBF24; /* bg-yellow-500 */
+  color: white;
+  font-weight: 700; /* font-bold */
+  padding: 12px 24px; /* py-3 px-6 */
+  border-radius: 8px; /* Changed to 8px for square shape */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: background-color;
+  transition-duration: 300ms;
+}
+
+@media (min-width: 768px) {
+  .viewAllCarsButton {
+    width: auto; /* md:w-auto */
+  }
+}
+
+.viewAllCarsButton:hover {
+  background-color: #D97706; /* hover:bg-yellow-600 */
+}
+
+.viewAllCarsButton svg {
+  height: 20px; /* h-5 */
+  width: 20px; /* w-5 */
+  margin-left: 8px; /* ml-2 */
+}
+
+.serviceCardsWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Service Card Styles */
+.serviceCard {
+  background-color: white;
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+  padding: 0; /* Removed padding here to allow image to stretch to edges */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* Stretch items to fill container height */
+  margin-bottom: 24px; /* mb-6 */
+  width: 100%;
+  max-width: 1350px; /* Increased max-width even more */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+  .serviceCard {
+    flex-direction: row;
+    padding: 0; /* Ensure no padding on the card itself */
+  }
+}
+
+.cardImageContainer {
+  flex-shrink: 0;
+  overflow: hidden; /* Ensure image respects border-radius */
+  position: relative;
+  width: 500px; /* Increased width for the image container to match larger card */
+  height: auto; /* Allow height to be determined by content or flex */
+  padding: 0;
+  border-radius: 12px; /* Apply full border-radius for mobile */
+}
+
+@media (min-width: 768px) {
+  .cardImageContainer {
+    height: auto; /* Allow content to dictate height */
+    /* Set specific border-radius for desktop row layout */
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+  }
+}
+
+
+.cardImage {
+  width: 100%; /* Make image fill its container */
+  height: 100%; /* Make image fill its container */
+  object-fit: cover; /* Cover ensures image fills without distortion */
+  border-radius: 12px; /* Apply full border-radius for mobile */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.05); /* shadow-md */
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .cardImage {
+    /* Set specific border-radius for desktop row layout */
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+  }
+}
+
+
+.cardContent {
+  flex-grow: 1;
+  text-align: center;
+  padding: 24px; /* Add back padding to the content area */
+  display: flex; /* Make content a flex container */
+  flex-direction: column; /* Stack content vertically */
+  justify-content: space-between; /* Distribute space vertically */
+}
+
+@media (min-width: 768px) {
+  .cardContent {
+    text-align: left; /* md:text-left */
+    padding-left: 24px; /* Adjusted padding for better spacing */
+  }
+}
+
+.garageNameContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px; /* Adjusted margin-bottom */
+}
+
+@media (min-width: 768px) {
+  .garageNameContainer {
+    justify-content: flex-start;
+  }
+}
+
+.garageName {
+  font-size: 24px; /* text-2xl */
+  font-weight: 600; /* font-semibold */
+  color: #FBBF24; /* Changed to orange as per new image */
+  margin-right: 12px; /* Space between name and stars */
+}
+
+.starRating {
+  display: flex;
+  color: #FBBF24; /* yellow-500 for stars */
+}
+
+.starRating svg {
+  width: 20px; /* Size of the stars */
+  height: 20px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #4B5563; /* text-gray-600 */
+  font-size: 14px; /* text-sm */
+  margin-bottom: 16px; /* mb-4 */
+  gap: 8px; /* space-y-2 */
+}
+
+@media (min-width: 768px) {
+  .infoRow {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 24px; /* md:space-x-6 */
+    margin-bottom: 16px; /* mb-4 */
+  }
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  color: #4B5563; /* text-gray-600 */
+  font-size: 16px; /* Slightly larger font for info items */
+  font-weight: 500; /* Medium weight */
+}
+
+.infoItem svg {
+  height: 18px; /* Slightly larger icons */
+  width: 18px; /* Slightly larger icons */
+  margin-right: 8px; /* More space between icon and text */
+  color: #FBBF24; /* Orange color for icons */
+}
+
+.serviceTags {
+  display: grid; /* Changed to grid for consistent square layout */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Adjust minmax for desired width */
+  gap: 8px; /* gap-2 */
+  margin-bottom: 16px; /* mb-4 */
+}
+
+@media (min-width: 768px) {
+  .serviceTags {
+    justify-content: flex-start; /* This might not be needed with grid, but keeping for safety */
+    grid-template-columns: repeat(3, 1fr); /* Force 3 columns for desktop */
+  }
+}
+
+.serviceTag {
+  background-color: #F0F0F0; /* Lighter gray background */
+  color: #374151; /* text-gray-700 */
+  font-size: 13px; /* Slightly larger font for tags */
+  padding: 10px 12px; /* Adjusted padding for more square look */
+  border-radius: 4px; /* Changed to a small border-radius for square look */
+  display: flex; /* Use flex to center text vertically and horizontally */
+  justify-content: center;
+  align-items: center;
+  text-align: center; /* Ensure text is centered */
+  height: 40px; /* Fixed height to make them more square/rectangular */
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* space-y-2 */
+  margin-top: 16px; /* Added margin-top for separation from tags */
+}
+
+@media (min-width: 640px) { /* sm breakpoint */
+  .buttonGroup {
+    flex-direction: row;
+    gap: 16px; /* sm:space-x-4 */
+  }
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+  .buttonGroup {
+    justify-content: flex-start; /* md:justify-start */
+  }
+}
+
+.viewProfileButton {
+  padding: 10px 28px; /* Increased padding for larger buttons */
+  border: 1px solid #FBBF24; /* Orange border */
+  color: #FBBF24; /* Orange text */
+  background-color: white; /* White background */
+  border-radius: 8px; /* Adjusted to be less rounded */
+  transition-property: background-color, color, border-color;
+  transition-duration: 300ms;
+  font-weight: 500; /* Medium font weight */
+}
+
+.viewProfileButton:hover {
+  background-color: #FEF3C7; /* Light yellow on hover */
+  color: #D97706; /* Darker orange text on hover */
+  border-color: #D97706; /* Darker orange border on hover */
+}
+
+.bookAppointmentButton {
+  padding: 10px 28px; /* Increased padding for larger buttons */
+  background-color: #FBBF24; /* bg-yellow-500 */
+  color: white;
+  border-radius: 8px; /* Changed to 8px for square shape */
+  transition-property: background-color;
+  transition-duration: 300ms;
+  font-weight: 500; /* Medium font weight */
+}
+
+.bookAppointmentButton:hover {
+  background-color: #D97706; /* hover:bg-yellow-600 */
+}
