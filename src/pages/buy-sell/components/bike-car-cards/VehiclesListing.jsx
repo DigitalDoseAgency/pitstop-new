@@ -1,8 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react' // Import useState
 import './vehiclesListing.css'
 import Porsche from './assets/porscheImage.svg'
 import rollsRoyce from './assets/rollsRoyce.svg'
-// import whiteBackroungVactor from './assets/whiteBackroungVactor.svg'
 import Km from './assets/Km.svg'
 import petrolIcon from './assets/petrolIcon.svg'
 import automatic from './assets/automatic.svg'
@@ -10,10 +9,21 @@ import owner from './assets/owner.svg'
 import whiteArrow from './assets/whiteArrow.svg'
 import ninjaPng from './assets/ninjaPng.svg'
 import HayabusaPng from './assets/HayabusaPng.svg'
-import { FaRegHeart } from 'react-icons/fa'
+import { FaRegHeart, FaHeart } from 'react-icons/fa' // Import FaHeart for filled icon
 
 
 const VehiclesListing = ({activeTab}) => {
+    // State to manage the favorited status of each car/bike
+    const [favoritedItems, setFavoritedItems] = useState({});
+
+    // Function to toggle favorite status
+    const toggleFavorite = (id) => {
+        setFavoritedItems(prevFavorites => ({
+            ...prevFavorites,
+            [id]: !prevFavorites[id] // Toggle the boolean value for the specific item id
+        }));
+    };
+
     const DefaultCards = [
         {
             id: 1,
@@ -184,7 +194,7 @@ const VehiclesListing = ({activeTab}) => {
     const ScrollableBikeCards = [
 
         {
-            id: 4,
+            id: 14, // Changed ID to avoid conflict with car cards
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -195,7 +205,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 5,
+            id: 15, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -206,7 +216,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 6,
+            id: 16, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -217,7 +227,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 7,
+            id: 17, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -228,7 +238,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 8,
+            id: 18, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -239,7 +249,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 9,
+            id: 19, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -250,7 +260,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 10,
+            id: 20, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -261,7 +271,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 11,
+            id: 21, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -272,7 +282,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 12,
+            id: 22, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -283,7 +293,7 @@ const VehiclesListing = ({activeTab}) => {
 
         },
         {
-            id: 13,
+            id: 23, // Changed ID
             heading: "KAWASAKI NiNJA - 2018",
             distance: "7,000 Km",
             petrol: "Petrol",
@@ -319,7 +329,10 @@ const VehiclesListing = ({activeTab}) => {
                                 {ScrollableCards.map((car) => (
                                     <div className="scrolling-card" key={car.id}>
                                         <section className='img-section'>
-                                            <FaRegHeart id='dil' />
+                                            {/* Heart icon for car scrollable cards */}
+                                            <div className="favorite-icon" onClick={() => toggleFavorite(car.id)}>
+                                                {favoritedItems[car.id] ? <FaHeart /> : <FaRegHeart />}
+                                            </div>
                                             <img src={car.image} alt="car" />
                                         </section>
                                         <div className="card-car-content">
@@ -360,10 +373,6 @@ const VehiclesListing = ({activeTab}) => {
 
 
            
-                    
-
-                
-
 
 
                     {/* Bike Cards------------- */}
@@ -374,7 +383,7 @@ const VehiclesListing = ({activeTab}) => {
 
                     <div className={`default-cards-section default-bike-cards`}>
                         {DefaultBikeCards.map((e) => (
-                            <div key={e.id} className="default-card" style={{ backgroundImage: `url(${e.carImage}) , backgroundSize: 'cover',   height: '177px', width: '5  00px` }}>
+                            <div key={e.id} className="default-card">
                                 <h1>{e.heading}</h1>
                                 <div className="card-info">
                                     <span className="dot-text">Petrol</span>
@@ -389,36 +398,38 @@ const VehiclesListing = ({activeTab}) => {
 
 
 
-
                     <div className={`container-for-scrollable-card`}>
-                        {ScrollableBikeCards.map((car) => (
-                            <div className="scrolling-card" key={car.id}>
+                        {ScrollableBikeCards.map((bike) => (
+                            <div className="scrolling-card" key={bike.id}>
                                 <section className='img-section'>
-                                    <FaRegHeart id='dil2' />
-                                    <img src={car.image} alt="car" id='card-bike-img' />
+                                    {/* Heart icon for bike scrollable cards */}
+                                    <div className="favorite-icon" onClick={() => toggleFavorite(bike.id)}>
+                                        {favoritedItems[bike.id] ? <FaHeart /> : <FaRegHeart />}
+                                    </div>
+                                    <img src={bike.image} alt="bike" id='card-bike-img' />
                                 </section>
-                                <div className="card-car-content">
+                                <div className="card-car-content bike-scrollable-card-content">
 
-                                    <h1>{car.heading}</h1>
+                                    <h1>{bike.heading}</h1>
                                     <div className='logo-and-text'>
                                         <span>
                                             <img src={Km} alt="Km" />
-                                            <h3>{car.distance}</h3>
+                                            <h3>{bike.distance}</h3>
                                         </span>
                                         <span>
                                             <img src={petrolIcon} alt="Km" />
-                                            <h3>{car.petrol}</h3>
+                                            <h3>{bike.petrol}</h3>
                                         </span>
                                         <span >
                                             <img src={owner} alt="Km" />
-                                            <h3>{car.ownership}</h3>
+                                            <h3>{bike.ownership}</h3>
                                         </span>
 
                                     </div>
 
 
-                                    <div className='price-and-btn'>
-                                        <h5>{car.price}</h5>
+                                    <div className='price-and-btn bike-price-and-btn'>
+                                        <h5>{bike.price}</h5>
                                         <button>
                                             <span>View Details</span>
                                             <img src={whiteArrow} alt="whiteArrow" />

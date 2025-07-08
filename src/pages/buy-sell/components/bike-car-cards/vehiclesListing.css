@@ -21,8 +21,6 @@ body {
   width: 880px;
   height: 778px;
   margin-top: 41px;
-
-  /* margin-left: 100px; */
 }
 .default-cards-section {
   display: flex;
@@ -35,7 +33,7 @@ body {
   background-repeat: no-repeat;
   background-position: bottom left;
   background-size: contain;
-  background-color: #f0f4f8; /* Light background */
+  background-color: #f0f4f8;
   padding: 20px;
   border-radius: 15px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -71,26 +69,56 @@ body {
 }
 
 .default-card button p {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  margin-top: 5px;
+  margin: 0;
+  white-space: nowrap;
 }
 .default-card button {
-  width: 89px;
+  width: 100px;
   height: 28px;
   background-color: #f8b500;
   color: white;
   border: none;
-  /* padding: 8px 16px; */
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-120%);
+  z-index: 1;
 }
 
 .default-card button:hover {
   background-color: #e1a400;
 }
+
+/* Specific styles for default bike cards */
+.default-bike-cards .default-card {
+  height: 277px;
+  max-width: 275px;
+  background-image: none !important;
+  padding-top: 20px;
+}
+
+#default-bike-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  transform: none;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-left: 0;
+  z-index: 0;
+}
+
 
 /* scrollable-cards---------------------------------------------- */
 
@@ -129,10 +157,37 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+}
+
+.favorite-icon {
+  position: absolute;
+  top: 3px; 
+  right: -30px; 
+  z-index: 10; 
+  cursor: pointer;
+  font-size: 20px; 
+}
+/* Styles for the Font Awesome SVG icons */
+.favorite-icon svg {
+  
+  color: #F4B520; 
+}
+
+.favorite-icon svg.fa-heart { /* Style for filled heart */
+  color: white; 
+}
+
+
+#card-bike-img {
+  margin-left: 0;
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
 }
 
 .img-section img {
-  margin-top: 40px;
+  margin-top: 0px;
 }
 .card-car-content {
   width: 275px;
@@ -192,17 +247,13 @@ body {
 }
 
 .price-and-btn span {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 500;
-}
-.price-and-btn h5 {
-  font-size: 14px;
-  font-weight: 600;
-  margin-top: 10px;
+  white-space: nowrap;
 }
 .price-and-btn button {
-  width: 108px;
-  height: 26px;
+  width: 120px;
+  height: 30px;
   border-style: none;
   background-color: #f8b500;
   color: white;
@@ -210,6 +261,11 @@ body {
   margin-bottom: 2px;
   cursor: pointer;
   transition: background-color 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
+  transform: translateX(-8%);
 }
 .price-and-btn img {
   width: 12px;
@@ -221,41 +277,26 @@ body {
   background-color: #e1a400;
 }
 
-#dil {
-  position: relative;
-  bottom: 40px;
-  left: 210px;
+/* Specific styles for bike scrollable cards */
+.bike-scrollable-card-content .price-and-btn {
+  margin-top: 30px;
 }
-#dil2 {
-  position: relative;
-  bottom: 40px;
-  left: 188px;
+.bike-scrollable-card-content #owner {
+  margin-top: 15px;
 }
 
 
-
-#default-bike-img{
-  object-fit: cover;
-  margin-left: 60px;
- position: relative;
- bottom: 35px;
-}
-
-#card-bike-img{
-  position: relative;
-  bottom: 12px;
-}
 @media (max-width: 786px) {
   .default-cards-section {
     display: none;
   }
 
-  
+
 .VehiclesListing {
     width: 400px;
     height: 787px;
     margin-top: 4px;
-   
+
   }
 
   .container-for-scrollable-card {
