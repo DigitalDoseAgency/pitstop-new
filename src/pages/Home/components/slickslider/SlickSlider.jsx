@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import slide1 from './assets/slide1.webp';
 import slide2 from './assets/slide2.webp';
 import slide3 from './assets/slide3.webp';
 import slide4 from './assets/slide4.webp';
+import styles from './SlickSlider.module.css';
 
 const images = [
   {
@@ -84,9 +84,9 @@ const SlickSlider = () => {
     cssEase: "ease",
     autoplay: true,
     autoplaySpeed: 3000,
-    dotsClass: "custom-dots",
+    dotsClass: styles['custom-dots'],
     arrows: false,
-    pauseOnHover: false, // Prevent pausing on hover
+    pauseOnHover: false,
     responsive: [
       {
         breakpoint: 768,
@@ -99,13 +99,13 @@ const SlickSlider = () => {
   };
 
   return (
-    <div className="slider-wrapper position-relative">
+    <div className={styles['slider-wrapper']}>
       <button
-        className="carousel-arrow prev"
+        className={`${styles['carousel-arrow']} ${styles['prev']}`}
         onClick={() => {
           if (sliderRef.current) {
             sliderRef.current.slickPrev();
-            sliderRef.current.slickPlay(); // Ensure autoplay continues after manual navigation
+            sliderRef.current.slickPlay();
           }
         }}
         aria-label="Previous slide"
@@ -114,19 +114,22 @@ const SlickSlider = () => {
         <ChevronLeft size={54} />
       </button>
       
-      <div className="slider-container">
+      <div className={styles['slider-container']}>
         <Slider ref={sliderRef} {...settings}>
           {images.map((item, index) => (
-            <div key={index} className="slide-item">
-              <img src={item.src} alt={item.title} className="slide-image" />
-              <div className="slide-overlay">
-                <div className="slide-content">
-                  <h2 className="slide-title">{item.title}</h2>
-                  <h3 className="slide-subtitle">{item.subtitle}</h3>
-                  <p className="slide-description">{item.description}</p>
-                  <div className="button-container">
-                    <button className="slide-button">
-                      {item.labelbutton} <span><ArrowUpRight /></span>
+            <div key={index} className={styles['slide-item']}>
+              <img src={item.src} alt={item.title} className={styles['slide-image']} />
+              <div className={styles['slide-overlay']}>
+                <div className={styles['slide-content']}>
+                  <h2 className={styles['slide-title']}>{item.title}</h2>
+                  <h3 className={styles['slide-subtitle']}>{item.subtitle}</h3>
+                  <p className={styles['slide-description']}>{item.description}</p>
+                  <div className={styles['button-container']}>
+                    <button className={styles['slide-button']}>
+                      {item.labelbutton} 
+                      <span className={styles['button-icon']}>
+                        <ArrowUpRight />
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -137,11 +140,11 @@ const SlickSlider = () => {
       </div>
       
       <button
-        className="carousel-arrow next"
+        className={`${styles['carousel-arrow']} ${styles['next']}`}
         onClick={() => {
           if (sliderRef.current) {
             sliderRef.current.slickNext();
-            sliderRef.current.slickPlay(); // Ensure autoplay continues after manual navigation
+            sliderRef.current.slickPlay();
           }
         }}
         aria-label="Next slide"

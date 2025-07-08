@@ -1,12 +1,10 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './slickSliderMobile.css';
-import img1 from './assets/img1.webp';
-import img2 from './assets/img2.webp';
-import img3 from './assets/img3.webp';
-import img4 from './assets/img4.webp';
+import image from './assets/image.png'
 
-const MobileImageSlider = () => {
+
+const slickSliderMobile = () => {
   // Card data
   const cardsData = [
     {
@@ -14,7 +12,7 @@ const MobileImageSlider = () => {
       title: "Need Spare Parts for Your Car or Bike?",
       heading: "Find the Best Deals in the UAE!",
       button: "Start Searching",
-      imageUrl: img1,
+      imageUrl: image,
       alt: "Car spare parts",
     },
     {
@@ -22,7 +20,7 @@ const MobileImageSlider = () => {
       title: "Car Broke Down?",
       heading: "We’ve Got You Covered.",
       button: "Request Tow",
-      imageUrl: img2,
+      imageUrl: image,
       alt: "Request Tow",
     },
     {
@@ -30,7 +28,7 @@ const MobileImageSlider = () => {
       title: "Get Your Vehicle Inspected at the",
       heading: "Best Garages Near You.",
       button: "Find a Garage",
-      imageUrl: img3,
+      imageUrl: image,
       alt: "Find a Garage",
     },
     {
@@ -38,7 +36,7 @@ const MobileImageSlider = () => {
       title: "Browse Compare",
       heading: "Rent Cars & Bikes",
       button: "Browse Rentals",
-      imageUrl: img4,
+      imageUrl: image,
       alt: "Browse Rentals",
     },
   ];
@@ -71,4 +69,4 @@ const MobileImageSlider = () => {
   );
 };
 
-export default MobileImageSlider;
+export default slickSliderMobile;
