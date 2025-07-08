@@ -8,10 +8,10 @@ import videoBg from "./assets/PitStopBg.mp4"; // Import video properly
 import SlickSlider from "./components/slickslider/SlickSlider.jsx";
 import CarSlider from "./components/carslider/carSlider.jsx";
 import BuyRent from "./components/buyRent/buyrent.jsx";
-import "./components/slickslider/slick.css";
+
 import Garage from "./components/garage/Garage.jsx";
 import Spareparts from "./components/spareparts/spareparts.jsx";
-import Testimonials from "./components/testimonials/testimonials.jsx";
+// import Testimonials from "./components/testimonials/testimonials.jsx";
 import MobileImageSlider from "./components/slickSliderMobile/slickSliderMobile.jsx";
 import FAQ from "./components/faq/faq.jsx";
 import { Search } from "lucide-react";
@@ -196,9 +196,9 @@ const HomePage = () => {
         </h2>
         <Spareparts />
       </div>
-      <div className="section8">
+      {/* <div className="section8">
         <Testimonials />
-      </div>
+      </div> */}
       <div className="9">
         <FAQ />
       </div>

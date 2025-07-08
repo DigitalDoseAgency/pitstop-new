@@ -1,17 +1,16 @@
-import React, { useState } from 'react';
-import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-import { CircleChevronLeft, CircleChevronRight ,ArrowUpRight} from 'lucide-react';
-import { BsFillFuelPumpFill } from "react-icons/bs";
-import { TbGaugeFilled } from "react-icons/tb";
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import { ArrowRight } from 'lucide-react';
 import carImg1 from './assets/carImg1.webp'
 import gauge from './assets/gauge.svg'
 import pump from './assets/pump.svg'
 import profile from './assets/profile.svg'
 import automatic from './assets/automatic.svg'
 
-import './carSlider.css'; // We'll create this file separately
+import styles from './carSlider.module.css';
+
 const CarSlider = () => {
   // Sample car data
   const cars = [
@@ -91,106 +90,103 @@ const CarSlider = () => {
       owner: '1st Owner',
       price: 'AED 855,000',
       image: carImg1
-    }
+    },
+    {
+      id: 8,
+      model: 'Lamborghini Huracan',
+      year: '2022',
+      km: '7,000 km',
+      fuel: 'Petrol',
+      transmission: 'Automatic',
+      owner: '1st Owner',
+      price: 'AED 855,000',
+      image: carImg1
+    },
+    {
+      id: 9,
+      model: 'Lamborghini Huracan',
+      year: '2022',
+      km: '7,000 km',
+      fuel: 'Petrol',
+      transmission: 'Automatic',
+      owner: '1st Owner',
+      price: 'AED 855,000',
+      image: carImg1
+    },
   ];
 
-  // Custom arrow components
-  const PrevArrow = (props) => {
-    const { onClick } = props;
-    return (
-      <div className="slick-arrow slick-prev" onClick={onClick}>
-        <CircleChevronLeft size={54} color="#F4B520" />
-      </div>
-    );
-  };
-  
-  const NextArrow = (props) => {
-    const { onClick } = props;
-    return (
-      <div className="slick-arrow slick-next" onClick={onClick}>
-        <CircleChevronRight size={54} color="#F4B520" />
-      </div>
-    );
-  };
-
-  // Slider settings
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    autoplay: true,
-    autoplaySpeed: 3000,
-
-    // swipeToSlide: true,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    centerMode: true,
-    centerPadding: '0',
-    focusOnSelect: true,
-    prevArrow: <PrevArrow />,
-    nextArrow: <NextArrow />,
-    responsive: [
-      {
-        breakpoint: 1200,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        }
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          centerMode: true,
-          centerPadding: '0',
-        }
-      }
-    ]
-  };
-
   return (
-    <div className="car-slider-container">
-      <Slider {...settings}>
-        {cars.map(car => (
-          <div key={car.id} className="car-card">
-            <div className="car-image-container">
-              <img src={car.image} alt={car.model} className="car-image" />
-              <div className="car-title">
-                {car.model} - {car.year}
+    <div className={styles['car-slider-container']}>
+      <Swiper
+        modules={[Autoplay]}
+        spaceBetween={30} // Increased for equal gaps
+        slidesPerView={5}
+        centeredSlides={true}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+        }}
+        loop={true}
+        breakpoints={{
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            centeredSlides: false,
+          },
+          768: {
+            slidesPerView: 3,
+            spaceBetween: 25,
+            centeredSlides: true,
+          },
+          1024: {
+            slidesPerView: 5,
+            spaceBetween: 30,
+            centeredSlides: true,
+          },
+        }}
+      >
+        {cars.map((car, index) => (
+          <SwiperSlide key={`${car.id}-${index}`}>
+            <div className={styles['car-card']}>
+              <div className={styles['car-image-container']}>
+                <img src={car.image} alt={car.model} className={styles['car-image']} />
+                <div className={styles['car-title']}>
+                  {car.model} - {car.year}
+                </div>
+              </div>
+              <div className={styles['car-details']}>
+                <div className={styles['car-specs']}>
+                  <div className={styles['spec']}>
+                    <img src={gauge} className={styles['spec-icon']} alt="km" />
+                    <span>{car.km}</span>
+                  </div>
+                  <div className={styles['spec']}>
+                    <img src={pump} className={styles['spec-icon']} alt="fuel" />
+                    <span>{car.fuel}</span>
+                  </div>
+                  <div className={styles['spec']}>
+                    <img src={automatic} className={styles['spec-icon']} alt="transmission" />
+                    <span>{car.transmission}</span>
+                  </div>
+                </div>
+                <div className={styles['car-ownership']}>
+                  <div className={styles['owner-info']}>
+                    <img src={profile} className={styles['owner-icon']} alt="owner" />
+                    <span>{car.owner}</span>
+                  </div>
+                  <div className={styles['car-price']}>{car.price}</div>
+                </div>
+                <div className={styles['view-details-btn']}>
+                  <button>
+                    View Details 
+                    <ArrowRight size={12} className={styles['arrow-icon']} />
+                  </button>
+                </div>
               </div>
             </div>
-            <div className="car-details">
-              <div className="car-specs">
-                <div className="spec">
-                  <img src={gauge} className="spec-icon km-icon"></img>
-                  <span>
-                  {car.km} </span>
-                </div>
-                <div className="spec">
-                  <img src={pump} className="spec-icon fuel-icon"></img>
-                  <span>
-                  {car.fuel}</span>
-                </div>
-                <div className="spec">
-                  <img src={automatic} className="spec-icon transmission-icon"></img>
-                  <span>{car.transmission}</span>
-                </div>
-              </div>
-              <div className="car-ownership">
-                <div className="owner-info">
-                  <img src={profile} className="owner-icon"></img>
-                  <span>{car.owner}</span>
-                </div>
-                <div className="car-price">{car.price}</div>
-              </div>
-              <div className="view-details-btn">
-                <button>View Details <ArrowUpRight /></button>
-              </div>
-            </div>
-          </div>
+          </SwiperSlide>
         ))}
-      </Slider>
+      </Swiper>
     </div>
   );
 };

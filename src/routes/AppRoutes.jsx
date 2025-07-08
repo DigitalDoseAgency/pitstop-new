@@ -10,7 +10,7 @@ import RentalDetails from "../pages/rental-details/RentalDetails";
 import SparePart from "../pages/spare-parts/SparePart";
 import TowInSeconds from "../pages/tow/TowInSeconds";
 // import ViewDetails from "../pages/buy-sell/subpage/ViewDetails";
-import NotFoundPage from "../pages/NotFound/NotFoundPage"; 
+// import NotFoundPage from "../pages/NotFound/NotFoundPage"; 
 
 const AppRoutes = () => {
   return (
@@ -25,7 +25,7 @@ const AppRoutes = () => {
         {/* <Route path="/product" element={<ViewDetails/>} /> */}
       </Route>
 
-      <Route path="*" element={<NotFoundPage />} /> 
+      {/* <Route path="*" element={<NotFoundPage />} />  */}
     </Routes>
   );
 };

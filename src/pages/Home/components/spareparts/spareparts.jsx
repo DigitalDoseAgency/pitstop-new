@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./spareParts.css";
+import styles from "./Spareparts.module.css";
 import { ArrowUpRight } from "lucide-react";
 import part1 from "./assets/part1.png";
 import part2 from "./assets/part2.webp";
@@ -93,47 +93,48 @@ const SpareParts = () => {
   };
 
   return (
-    <div className="spare-parts-container">
-      <div className="container-fluid px-3 px-md-5">
-        <div className="row">
-          <div className="col-12 mb-4">
-            <h1 className="section-title-mobile my-2 d-md-none">
+    <div className={styles['spare-parts-container']}>
+      <div className={styles['container-fluid']}>
+        <div className={styles['row']}>
+          <div className={styles['col-12']}>
+            <h1 className={`${styles['section-title-mobile']} d-md-none`}>
               Most Demanded{" "}
-              <span className="highlight-mobile">Spare-Parts</span>
+              <span className={styles['highlight-mobile']}>Spare-Parts</span>
             </h1>
           </div>
         </div>
+        
         {/* desktop spare parts */}
-        <div className="d-none d-md-block">
-          {/* First row of products (desktop: 3 columns, mobile: 1 column) */}
-          <div className="row mb-4 g-3 g-md-4 ">
+        <div className={styles['container-gaps']} >
+          {/* First row of products */}
+          <div className={styles['row']}>
             {products.slice(0, 3).map((product) => (
-              <div key={product.id} className="col-12 col-md-4 mb-3 mb-md-0">
-                <div className="product-card">
-                  <div className="d-flex align-items-center flex-column flex-md-row">
-                    <div className="product-image-container">
+              <div key={product.id} className={styles['col-4']}>
+                <div className={styles['product-card']}>
+                  <div className={styles['product-content']}>
+                    <div className={styles['product-image-container']}>
                       <img
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
-                        className="product-image"
+                        className={styles['product-image']}
                       />
                     </div>
-                    <div className="product-details">
-                      <h5 className="product-name">{product.name}</h5>
-                      <p className="product-price">
+                    <div className={styles['product-details']}>
+                      <h5 className={styles['product-name']}>{product.name}</h5>
+                      <p className={styles['product-price']}>
                         {product.price.toFixed(2)} AED
                       </p>
-                      <div className="quantity-control">
+                      <div className={styles['quantity-control']}>
                         <button
-                          className="quantity-btn minus"
+                          className={`${styles['quantity-btn']} ${styles['minus']}`}
                           onClick={() => handleQuantityChange(product.id, -1)}
                           disabled={product.quantity === 0}
                         >
                           -
                         </button>
-                        <span className="quantity">{product.quantity}</span>
+                        <span className={styles['quantity']}>{product.quantity}</span>
                         <button
-                          className="quantity-btn plus"
+                          className={`${styles['quantity-btn']} ${styles['plus']}`}
                           onClick={() => handleQuantityChange(product.id, 1)}
                         >
                           +
@@ -146,51 +147,47 @@ const SpareParts = () => {
             ))}
           </div>
 
-          {/* Second row with wider title section (4 columns) and narrower vertical cards (8 columns divided into 3 equal parts) */}
-          <div className="row mb-4 g-3 g-md-4">
-            <div className="col-md-4 d-none d-md-block">
-              <div className="title-section">
-                <h1 className="section-title my-4">
-                  Most Demanded <span className="highlight">Spare-Parts</span>
+          {/* Second row with title section and vertical cards */}
+          <div className={styles['row']}>
+            <div className={styles['col-4']}>
+              <div className={styles['title-section']}>
+                <h1 className={styles['section-title']}>
+                  Most Demanded <span className={styles['highlight']}>Spare-Parts</span>
                 </h1>
-                <button className="view-all-btn">
+                <button className={styles['view-all-btn']}>
                   View All <ArrowUpRight />
                 </button>
               </div>
             </div>
 
-            {/* Container for the 3 vertical cards that takes up 8 columns */}
-            <div className="col-md-8">
-              <div className="row g-3 g-md-4">
+            <div className={styles['col-8']}>
+              <div className={styles['row']}>
                 {products.slice(3, 6).map((product) => (
-                  <div
-                    key={product.id}
-                    className="col-12 col-md-4 mb-3 mb-md-0"
-                  >
-                    <div className="product-card-vertical">
-                      <div className="product-image-container-vertical">
+                  <div key={product.id} className={styles['col-4']}>
+                    <div className={styles['product-card-vertical']}>
+                      <div className={styles['product-image-container-vertical']}>
                         <img
                           src={product.image || "/placeholder.svg"}
                           alt={product.name}
-                          className="product-image"
+                          className={styles['product-image']}
                         />
                       </div>
-                      <div className="product-details-vertical">
-                        <h5 className="product-name">{product.name}</h5>
-                        <p className="product-price">
+                      <div className={styles['product-details-vertical']}>
+                        <h5 className={styles['product-name']}>{product.name}</h5>
+                        <p className={styles['product-price']}>
                           {product.price.toFixed(2)} AED
                         </p>
-                        <div className="quantity-control">
+                        <div className={styles['quantity-control']}>
                           <button
-                            className="quantity-btn minus"
+                            className={`${styles['quantity-btn']} ${styles['minus']}`}
                             onClick={() => handleQuantityChange(product.id, -1)}
                             disabled={product.quantity === 0}
                           >
                             -
                           </button>
-                          <span className="quantity">{product.quantity}</span>
+                          <span className={styles['quantity']}>{product.quantity}</span>
                           <button
-                            className="quantity-btn plus"
+                            className={`${styles['quantity-btn']} ${styles['plus']}`}
                             onClick={() => handleQuantityChange(product.id, 1)}
                           >
                             +
@@ -204,35 +201,35 @@ const SpareParts = () => {
             </div>
           </div>
 
-          {/* Third row of products (desktop: 3 columns, mobile: 1 column) */}
-          <div className="row mb-4 g-3 g-md-4">
+          {/* Third row of products */}
+          <div className={styles['row']}>
             {products.slice(6, 9).map((product) => (
-              <div key={product.id} className="col-12 col-md-4 mb-3 mb-md-0">
-                <div className="product-card">
-                  <div className="d-flex align-items-center flex-column flex-md-row">
-                    <div className="product-image-container">
+              <div key={product.id} className={styles['col-4']}>
+                <div className={styles['product-card']}>
+                  <div className={styles['product-content']}>
+                    <div className={styles['product-image-container']}>
                       <img
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
-                        className="product-image"
+                        className={styles['product-image']}
                       />
                     </div>
-                    <div className="product-details">
-                      <h5 className="product-name">{product.name}</h5>
-                      <p className="product-price">
+                    <div className={styles['product-details']}>
+                      <h5 className={styles['product-name']}>{product.name}</h5>
+                      <p className={styles['product-price']}>
                         {product.price.toFixed(2)} AED
                       </p>
-                      <div className="quantity-control">
+                      <div className={styles['quantity-control']}>
                         <button
-                          className="quantity-btn minus"
+                          className={`${styles['quantity-btn']} ${styles['minus']}`}
                           onClick={() => handleQuantityChange(product.id, -1)}
                           disabled={product.quantity === 0}
                         >
                           -
                         </button>
-                        <span className="quantity">{product.quantity}</span>
+                        <span className={styles['quantity']}>{product.quantity}</span>
                         <button
-                          className="quantity-btn plus"
+                          className={`${styles['quantity-btn']} ${styles['plus']}`}
                           onClick={() => handleQuantityChange(product.id, 1)}
                         >
                           +
@@ -245,54 +242,54 @@ const SpareParts = () => {
             ))}
           </div>
         </div>
-        {/* mobile spare-parts  */}
 
-        <div className="row g-3 g-md-4 d-md-none">
-  {products.map((product, index) => (
-    <div
-      key={product.id}
-      className={`col-6 mb-3 ${index === products.length - 1 ? 'last-card-center' : ''}`}
-    >
-      <div className="product-card">
-        <div className="d-flex align-items-center flex-column">
-          <div className="product-image-container">
-            <img
-              src={product.image || "/placeholder.svg"}
-              alt={product.name}
-              className="product-image"
-            />
-          </div>
-          <div className="product-details">
-            <h5 className="product-name">{product.name}</h5>
-            <p className="product-price">
-              {product.price.toFixed(2)} AED
-            </p>
-            <div className="quantity-control">
-              <button
-                className="quantity-btn minus"
-                onClick={() => handleQuantityChange(product.id, -1)}
-                disabled={product.quantity === 0}
+        {/* mobile spare-parts */}
+        <div className="d-md-none">
+          <div className={styles['mobile-grid']}>
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                className={`${styles['mobile-card']} ${index === products.length - 1 ? styles['last-card-center'] : ''}`}
               >
-                -
-              </button>
-              <span className="quantity">{product.quantity}</span>
-              <button
-                className="quantity-btn plus"
-                onClick={() => handleQuantityChange(product.id, 1)}
-              >
-                +
-              </button>
-            </div>
+                <div className={styles['product-card']}>
+                  <div className={styles['product-content-mobile']}>
+                    <div className={styles['product-image-container-mobile']}>
+                      <img
+                        src={product.image || "/placeholder.svg"}
+                        alt={product.name}
+                        className={styles['product-image']}
+                      />
+                    </div>
+                    <div className={styles['product-details-mobile']}>
+                      <h5 className={styles['product-name']}>{product.name}</h5>
+                      <p className={styles['product-price']}>
+                        {product.price.toFixed(2)} AED
+                      </p>
+                      <div className={styles['quantity-control']}>
+                        <button
+                          className={`${styles['quantity-btn']} ${styles['minus']}`}
+                          onClick={() => handleQuantityChange(product.id, -1)}
+                          disabled={product.quantity === 0}
+                        >
+                          -
+                        </button>
+                        <span className={styles['quantity']}>{product.quantity}</span>
+                        <button
+                          className={`${styles['quantity-btn']} ${styles['plus']}`}
+                          onClick={() => handleQuantityChange(product.id, 1)}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-      </div>
-    </div>
-  ))}
-</div>
 
-        <div className="row">
-          <div className="col-12 text-center">
-            <button className="view-all-btn d-md-none">
+          <div className={styles['mobile-button-container']}>
+            <button className={styles['view-all-btn-mobile']}>
               View All 
             </button>
           </div>
