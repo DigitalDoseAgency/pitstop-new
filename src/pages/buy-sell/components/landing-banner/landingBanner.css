@@ -89,7 +89,7 @@ body {
 
   .landing-banner-content{
    
-    bottom: 150px;
+    bottom: 120px; /* Adjusted to shift content upwards */
 }
   
 #BuyAndSell-text{
@@ -106,25 +106,30 @@ body {
     display: none;
 }
 
+.findAndSell-btns{
+    gap: 15px; /* Reduced gap for mobile view */
+}
 
 .find-vehicle-btn{
-    width: 111px;
-    height: 24px;
+    width: 140px; /* Increased width to accommodate text */
+    height: 30px; /* Slightly increased height for better appearance */
+    padding: 0 5px; /* Added horizontal padding */
 }
 
 .find-vehicle-btn span{
-    font-size: 11px;
-    font-weight: 500;
-    color: white;
-    position: relative;
-    bottom: 1px;
+    font-size: 12px; /* Slightly increased font size for readability */
+    position: static; /* Reset positioning to avoid conflicts */
+    bottom: auto; /* Reset bottom */
+    white-space: nowrap; /* Ensure text stays on one line */
+    overflow: hidden; /* Hide overflow if any */
+    text-overflow: ellipsis; /* Add ellipsis if text overflows */
  }
 
  .find-vehicle-btn img{
-    width: 8px;
-    height: 8px;
-    margin-left: 10px;
-    margin-bottom: 1px;
+    width: 10px; /* Slightly increased icon size */
+    height: 10px;
+    margin-left: 5px; /* Reduced margin to save space */
+    margin-bottom: 0; /* Align vertically */
 }
 
 

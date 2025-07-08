@@ -12,7 +12,7 @@ const LandingBanner = () => {
         <img src={landingBannerImg} alt="landingBannerImg" />
 
         <div className="landing-banner-content">
-          <h1 id='BuyAndSell-text'>Buy & Sell Cars & Bikes </h1>
+          <h1 id='BuyAndSell-text'>Buy & Sell-Cars & Bikes </h1>
           <h1 id='FatAndSecure-text'>Fast, Secure & Hassle-Free</h1>
           <h1 id='Whether-text'>"Whether you're searching for your dream car or selling your old one,</h1>
           <h1 id='Pitstop-text'>Pitstop makes transactions simple and seamless."</h1>
