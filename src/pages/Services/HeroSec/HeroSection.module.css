@@ -1,0 +1,78 @@
+/* HeroSection.module.css */
+
+.heroSection {
+  position: relative;
+  height: 500px; /* Increased height to match the original website's appearance */
+  background-size: cover;
+  background-image: url('../assets1/bg.png'); /* Using the specific background image for reference */
+  background-position: center center; /* Ensure the image is well-positioned */
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  opacity: 0.5; /* Keep a slight overlay for text readability */
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding-top: 120px; /* Adjusted to center content vertically within the increased height */
+  justify-content: flex-start; /* Align content to the start after padding */
+  align-items: flex-start; /* Align text to the left */
+  height: 100%;
+  /* Reduced padding to increase content width and reduce side space */
+  padding-left: 16px; /* Reduced from 32px */
+  padding-right: 16px; /* Reduced from 32px */
+  color: white;
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+  .content {
+    padding-top: 150px; /* Adjusted for desktop to align with the new image */
+    /* Reduced padding for desktop to increase content width and reduce side space */
+    padding-left: 32px; /* Reduced from 64px */
+    padding-right: 32px; /* Reduced from 64px */
+  }
+}
+
+.title {
+  font-size: 3.25rem; /* Increased font size to be more prominent */
+  font-weight: 700; /* Ensuring it's bold */
+  margin-bottom: 1rem;
+  line-height: 1.15; /* Tighter line height for the title */
+  max-width: 550px; /* Adjusted max-width to control line breaks: "Service" on first line, "at Trusted Garages" on second */
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 2.25rem; /* Slightly larger for mobile too */
+    max-width: 100%;
+  }
+}
+
+.highlight {
+  color: #FBBF24; /* yellow-500 */
+}
+
+.description {
+  font-size: 1.05rem; /* Consistent size */
+  font-weight: 400; /* Ensuring it's not bold, as seen in the image */
+  max-width: 420px; /* Adjusted max-width to match the new image's text wrap */
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .description {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+}
