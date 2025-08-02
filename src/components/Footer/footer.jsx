@@ -1,6 +1,6 @@
 import React from "react";
 import "./footer.css";
-import footerLogo from "../Navbar/assets/PitStopLog.webp";
+import footerLogo from "../../../public/NavAssets/PitStopLog.webp";
 import facebook from "./assets/facebook.svg";
 import instagram from "./assets/instagram.svg";
 import pinterest from "./assets/pinterest.svg";

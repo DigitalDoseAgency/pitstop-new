@@ -1,0 +1,126 @@
+/* Glass Effect Navbar */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  padding: 15px 5.5%;
+  background: rgba(46, 44, 44, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.scrolled {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.navbar span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20%;
+}
+
+.navbar li {
+  color: white;
+  list-style: none;
+}
+
+.navbar div {
+  display: flex;
+}
+
+.navBtns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.navBtns button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 14px;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.navBtns button:last-child {
+  background: transparent;
+  border: 1px solid white;
+}
+
+.truckIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.navBtns button:first-child {
+  background-color: var(--color-primary);
+}
+
+.navBtns button:first-child {
+  position: relative;
+  overflow: hidden;
+}
+
+.navBtns button:first-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgb(255, 255, 255) 100%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  transform: skewX(-20deg);
+  animation: flash 4s infinite;
+}
+
+@keyframes flash {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 130%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+.navLink {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: 0.3s ease;
+  font-size: 16px;
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+}
+
+.active {
+  color: var(--color-primary);
+}
