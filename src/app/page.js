@@ -1,6 +1,6 @@
 import Home from './Home/Home';
 
-export default function App() {
+export default function Page() {
   return (
     <>
       <Home />

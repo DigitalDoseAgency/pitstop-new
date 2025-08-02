@@ -24,7 +24,7 @@ const Navbar = () => {
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'Buy/Sell', href: '/buysell' },
+    { label: 'Buy/Sell', href: '/BuyAndSell' },
     { label: 'Rent', href: '/rent' },
     { label: <>Spare&nbsp;Parts</> , href: '/spareparts' },
     { label: 'Garage', href: '/garage' },
