@@ -1,0 +1,67 @@
+.container {
+  display: grid;
+  grid-template-areas:
+    "step1 phone step2"
+    "step3 phone step4";
+  grid-template-columns: 1fr 300px 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px 40px;
+  align-items: center;
+  justify-items: center;
+  padding: 40px;
+  background: url('/AppGuide/PageSections/GuideMain/assets/image202.png') no-repeat center center;
+  background-size: cover;
+}
+
+.step {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: left;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.number {
+  background-color: #fbbf24;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.step h3 {
+  color: #fbbf24;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.step p {
+  font-size: 1rem;
+  color: #333;
+  margin: 0;
+}
+
+.phoneMockup {
+  width: 300px;
+  height: 600px;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneImage {
+  width: 260px;
+  height: auto;
+  border-radius: 20px;
+}
