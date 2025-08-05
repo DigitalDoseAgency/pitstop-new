@@ -58,12 +58,11 @@ const Navbar = () => {
         </button>
 
         {/* Account with Popup */}
-        <div
-          className={style.accountWrapper}
-          onMouseEnter={() => setShowPopup(true)}
-          onMouseLeave={() => setShowPopup(false)}
-        >
-          <button className={style.accountBtn}>
+        <div className={style.accountWrapper}>
+          <button 
+            className={style.accountBtn} 
+            onClick={() => setShowPopup(prev => !prev)}
+          >
             <FaRegUserCircle className={style.truckIcon} />
             <span>Account</span>
             <IoMdArrowDropdown className={style.truckIcon} />

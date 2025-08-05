@@ -1,0 +1,314 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap");
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verificationPopUp {
+  display: flex;
+  width: 70%;
+  height: 85vh;
+  background-color: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.formImg {
+  width: 53%;
+  position: relative;
+}
+
+.formMainImg {
+  object-fit: cover;
+}
+
+.verificationLogo {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.form {
+  width: 47%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  padding: 3.2%;
+}
+
+.formContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.formHeading {
+  display: flex;
+  justify-content: space-between !important;
+  align-items: center;
+  margin-bottom: 3%;
+}
+
+.formHeading h1 {
+  color: #002441 !important;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.backIcon,
+.closeIcon {
+  font-size: 2.8rem;
+  color: #f4b520;
+  flex-shrink: 0;
+}
+
+.closeIcon {
+  font-size: 1.7rem;
+  color: #1d1b20;
+  flex-shrink: 0;
+}
+
+.infoText {
+  font-size: 20px;
+  font-weight: 500;
+  color: #465166;
+  margin-bottom: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.phoneNumber {
+  color: #f4b520;
+  font-weight: 600;
+}
+
+.otpLabel {
+  font-size: 20px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-weight: 700 !important;
+  color: #465166 !important;
+  margin: 14px 0 8px;
+}
+
+.otpContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.otpInput {
+  width: 55px !important;
+  height: 55px;
+  font-size: 20px;
+  border: 2px solid #f4b520;
+  border-radius: 12px;
+  text-align: center;
+  outline: none;
+  color: #e0a90f;
+  background-color: #eaeaea;
+}
+
+.verifyBtn {
+  width: 100%;
+  background-color: #f4b520;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.verifyBtn:hover {
+  background-color: #e0a90f;
+}
+
+.resendText {
+  margin-top: 18px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #465166;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.timerBox {
+  color: #465166;
+  background-color: #e5e7eb;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-weight: 300 !important;
+  font-size: 15px;
+  border: 1px solid #e0a90f;
+}
+
+.spamNote {
+  font-weight: 500 !important;
+  margin-top: 110px !important;
+  font-size: 14px !important;
+  color: #797474;
+  line-height: 1.4;
+  padding: 0  15%;
+  text-align: center !important;
+}
+
+@media screen and (max-width: 786px) {
+  .verificationPopUp {
+    flex-direction: column;
+    width: 95vw;
+    height: auto;
+  }
+
+  .formImg {
+    width: 100%;
+    height: 200px;
+  }
+
+  .form {
+    width: 100%;
+    padding: 24px;
+  }
+}
+
+.formHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.formHeading h1 {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #111827;
+  flex-grow: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.backIcon,
+.closeIcon {
+  font-size: 2.8rem;
+  color: #f4b520;
+  flex-shrink: 0;
+}
+
+.closeIcon {
+  font-size: 1.7rem;
+  color: #1d1b20;
+  flex-shrink: 0;
+}
+
+.infoText {
+  font-size: 14px;
+  color: #4b5563;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.phoneNumber {
+  display: block;
+  font-size: 16px;
+  color: #f4b520;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.otpLabel {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 16px 0 10px;
+  color: #111827;
+}
+
+.otpContainer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.otpInput {
+  width: 56px !important;
+  height: 56px;
+  font-size: 20px;
+  font-weight: 600;
+  border: 2px solid #f4b520;
+  border-radius: 10px;
+  text-align: center;
+  outline: none;
+}
+
+.verifyBtn {
+  width: 80%;
+  margin: 0 auto;
+  display: block;
+  background-color: #f4b520;
+  color: #fff;
+  padding: 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.resendText {
+  font-size: 14px;
+  color: #4b5563;
+  text-align: center;
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.timerBox {
+  background-color: #f9fafb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.spamNote {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 20px;
+}

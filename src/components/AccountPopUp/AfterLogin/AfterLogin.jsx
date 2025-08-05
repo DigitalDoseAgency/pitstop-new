@@ -1,18 +1,27 @@
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import style from './AfterLogin.module.css';
-import { FaHeart } from 'react-icons/fa';
-import { FaBell } from 'react-icons/fa';
-import { FaFileInvoiceDollar } from 'react-icons/fa';
+import { FaHeart, FaBell, FaFileInvoiceDollar } from 'react-icons/fa';
 import { RiHeartAddLine } from "react-icons/ri";
-
-
-
-
+import AuthFlow from '../../../app/AuthFlow/AuthFlow';
 
 const AfterLogin = () => {
+  const [showPopup, setShowPopup] = useState(false);
+
   return (
     <div className={style.AfterLogin}>
-      <button className={style.loginBtn}>LOGIN IN/ SIGN UP</button>
+      <button
+        className={style.loginBtn}
+        onClick={() => setShowPopup(true)}
+      >
+        LOGIN IN/ SIGN UP
+      </button>
+
+      {showPopup && (
+        <div className={style.popupContainer}>
+          <AuthFlow onClose={() => setShowPopup(false)} />
+        </div>
+      )}
 
       <div className={style.optionsBox}>
         <div className={style.option}>
