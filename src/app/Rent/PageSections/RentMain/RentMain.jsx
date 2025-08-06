@@ -32,7 +32,7 @@ const App = () => {
             </button>
           </div>
           <h2 className={styles.heading}>
-            Book your car or bike instantly with ease.
+          <span className={styles.highlightText}>Book</span>   your car or bike instantly with ease.
           </h2>
         </div>
 

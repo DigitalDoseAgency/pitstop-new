@@ -16,18 +16,9 @@
   filter: brightness(0.5); 
 }
 
-.verticalLinesOverlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-}
 
-.verticalLine {
-  flex: 1;
-  border-left: 1px solid #374151; /* Equivalent to border-gray-700 */
-  border-right: 1px solid #374151; /* Equivalent to border-gray-700 */
-  opacity: 0.3;
-}
+
+
 
 .contentWrapper {
   position: relative;

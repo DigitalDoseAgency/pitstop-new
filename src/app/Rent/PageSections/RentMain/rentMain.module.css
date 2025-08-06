@@ -4,9 +4,11 @@
   background-color: #f3f4f6; /* Equivalent to bg-gray-100 */
   font-family: 'Inter', sans-serif; /* Equivalent to font-inter */
 }
-
+.highlightText {
+  color: #fbbf24; /* Equivalent to text-orange-400 */
+}
 .contentArea {
-  max-width: 1200px; /* Equivalent to container mx-auto */
+  max-width: 95%; /* Equivalent to container mx-auto */
   margin-left: auto;
   margin-right: auto;
   padding: 2rem 1rem; /* Equivalent to px-4 py-8 */
@@ -18,6 +20,7 @@
   align-items: center; /* Center items horizontally */
   justify-content: center; /* Center items vertically */
   margin-bottom: 1.5rem; /* Space below this wrapper */
+  max-width:100%;
 }
 
 @media (min-width: 768px) {
@@ -29,7 +32,7 @@
 }
 
 .heading {
-  font-size: 2rem; /* Equivalent to text-2xl */
+  font-size: 1.50rem; /* Equivalent to text-2xl */
   line-height: 2.25rem;
   font-weight: 700; /* Equivalent to font-bold */
   color: #1f2937; /* Equivalent to text-gray-800 */
@@ -39,7 +42,7 @@
 
 @media (min-width: 768px) {
   .heading {
-    font-size: 2.25rem; /* Equivalent to md:text-3xl */
+    font-size: 2.50rem; /* Equivalent to md:text-3xl */
     line-height: 2.5rem;
     margin-top: 0; /* Remove top margin when in row layout */
     margin-left: 1.5rem; /* Space between toggle and heading */
@@ -52,7 +55,7 @@
   background-color: #f3f4f6; /* Background for the whole toggle group */
   border-radius: 0.5rem; /* More rounded corners for the group */
   padding: 0; /* No padding on the group itself */
-  border: 1px solid #f97316; /* Orange border for the group */
+  border: 1px solid #F4B520; /* Orange border for the group */
   overflow: hidden; /* To ensure inner buttons respect border-radius */
 }
 
@@ -64,7 +67,7 @@
   transition-property: background-color, color; /* transition-colors */
   transition-duration: 300ms; /* duration-300 */
   font-weight: 600; /* Semi-bold text */
-  color: #f97316; /* Default text color for inactive tabs (orange) */
+  color: #F4B520; /* Default text color for inactive tabs (orange) */
   background-color: transparent; /* Transparent background for inactive */
   min-width: 120px; /* Ensure a minimum width for consistency */
 }
@@ -84,7 +87,7 @@
 }
 
 .activeToggle {
-  background-color: #f9cb16; /* Orange background for active tab */  box-shadow: none; /* No shadow on active tab to match image */
+  background-color: #F4B520; /* Orange background for active tab */  box-shadow: none; /* No shadow on active tab to match image */
   /* Text color will be set by specific rules below */
 }
 

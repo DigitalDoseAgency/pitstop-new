@@ -7,18 +7,12 @@ const RentHero = () => {
     <div className={styles.heroContainer}>
       {/* Background Image Overlay */}
       <div className={styles.backgroundImageOverlay}></div>
-      {/* Vertical Lines Overlay */}
-      <div className={styles.verticalLinesOverlay}>
-        {Array.from({ length: 10 }).map((_, i) => (
-          <div key={i} className={styles.verticalLine}></div>
-        ))}
-      </div>
-
+    
       {/* Content */}
       <div className={styles.contentWrapper}>
         <h1 className={styles.title}>
-          <span className={styles.highlightText}>Rent a Vehicle</span> That Fits{' '}
-          <span className={styles.highlightText}>Your Needs</span>
+          <span className={styles.highlightText}>Rent </span>a Vehicle That Fits{' '}
+          Your<span className={styles.highlightText}> Needs</span>
         </h1>
         <p className={styles.description}>
           Whether you're looking for a short-term ride or something more
