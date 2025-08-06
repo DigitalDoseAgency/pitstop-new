@@ -1,0 +1,114 @@
+/* rentMain.module.css */
+.appContainer {
+  min-height: 100vh;
+  background-color: #f3f4f6; /* Equivalent to bg-gray-100 */
+  font-family: 'Inter', sans-serif; /* Equivalent to font-inter */
+}
+
+.contentArea {
+  max-width: 1200px; /* Equivalent to container mx-auto */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem 1rem; /* Equivalent to px-4 py-8 */
+}
+
+.titleAndTabsWrapper {
+  display: flex;
+  flex-direction: column; /* Default to column on small screens */
+  align-items: center; /* Center items horizontally */
+  justify-content: center; /* Center items vertically */
+  margin-bottom: 1.5rem; /* Space below this wrapper */
+}
+
+@media (min-width: 768px) {
+  .titleAndTabsWrapper {
+    flex-direction: row; /* Row on larger screens */
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Align items in the center */
+  }
+}
+
+.heading {
+  font-size: 2rem; /* Equivalent to text-2xl */
+  line-height: 2.25rem;
+  font-weight: 700; /* Equivalent to font-bold */
+  color: #1f2937; /* Equivalent to text-gray-800 */
+  text-align: center; /* Equivalent to text-center */
+  margin-top: 1rem; /* Space above heading when in column layout */
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 2.25rem; /* Equivalent to md:text-3xl */
+    line-height: 2.5rem;
+    margin-top: 0; /* Remove top margin when in row layout */
+    margin-left: 1.5rem; /* Space between toggle and heading */
+  }
+}
+
+/* Styles for the Self/Driver Toggle Group */
+.toggleGroup {
+  display: flex;
+  background-color: #f3f4f6; /* Background for the whole toggle group */
+  border-radius: 0.5rem; /* More rounded corners for the group */
+  padding: 0; /* No padding on the group itself */
+  border: 1px solid #f97316; /* Orange border for the group */
+  overflow: hidden; /* To ensure inner buttons respect border-radius */
+}
+
+.toggleButton {
+  flex: 1; /* Make both buttons take equal width */
+  padding: 0.75rem 2rem; /* Increased padding for larger size (py-3 px-8) */
+  border: none; /* Remove default button border */
+  cursor: pointer; /* Indicate clickable */
+  transition-property: background-color, color; /* transition-colors */
+  transition-duration: 300ms; /* duration-300 */
+  font-weight: 600; /* Semi-bold text */
+  color: #f97316; /* Default text color for inactive tabs (orange) */
+  background-color: transparent; /* Transparent background for inactive */
+  min-width: 120px; /* Ensure a minimum width for consistency */
+}
+
+.toggleButton:first-child {
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+.toggleButton:last-child {
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.toggleButton:hover:not(.activeToggle) {
+  background-color: rgba(249, 115, 22, 0.1); /* Light orange hover effect */
+}
+
+.activeToggle {
+  background-color: #f9cb16; /* Orange background for active tab */  box-shadow: none; /* No shadow on active tab to match image */
+  /* Text color will be set by specific rules below */
+}
+
+/* Specific text color for active 'Self' tab */
+.toggleButton[data-tab="self"].activeToggle {
+  color: #ffffff; /* White text for active Self (as per image) */
+}
+
+/* Specific text color for active 'Driver' tab */
+.toggleButton[data-tab="driver"].activeToggle {
+  color: #ffffff; /* White text for active Driver (as per image) */
+}
+
+/* Tab Content Area styles */
+.tabContent {
+  margin-top: 1.5rem; /* Space above tab content */
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.tabPane p {
+  font-size: 1rem;
+  color: #374151;
+  line-height: 1.5;
+}

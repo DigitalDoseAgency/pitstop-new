@@ -1,0 +1,99 @@
+/* HeroSection.module.css */
+
+.heroContainer {
+  position: relative;
+  background-color: #1f2937; /* Equivalent to bg-gray-800 */
+  color: #ffffff; /* Equivalent to text-white */
+  overflow: hidden;
+}
+
+.backgroundImageOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('/RentAssets/rentCar.png'); /* Placeholder image */
+  background-size: cover;
+  background-position: center; 
+  filter: brightness(0.5); 
+}
+
+.verticalLinesOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.verticalLine {
+  flex: 1;
+  border-left: 1px solid #374151; /* Equivalent to border-gray-700 */
+  border-right: 1px solid #374151; /* Equivalent to border-gray-700 */
+  opacity: 0.3;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 550px; /* Base min-height */
+  padding: 4rem 1.5rem; /* Equivalent to px-6 py-16 */
+}
+
+/* Responsive adjustments for contentWrapper */
+@media (min-width: 768px) { /* md breakpoint */
+  .contentWrapper {
+    min-height: 500px;
+    padding: 4rem 3rem; /* Equivalent to md:px-12 */
+  }
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .contentWrapper {
+    min-height: 600px;
+    padding: 4rem 6rem; /* Equivalent to lg:px-24 */
+  }
+}
+
+.title {
+  font-size: 2.25rem; /* Equivalent to text-4xl */
+  font-weight: 800; /* Equivalent to font-extrabold */
+  margin-bottom: 1rem; /* Equivalent to mb-4 */
+  line-height: 1.25; /* Equivalent to leading-tight */
+}
+
+/* Responsive adjustments for title */
+@media (min-width: 768px) { /* md breakpoint */
+  .title {
+    font-size: 3rem; /* Equivalent to md:text-5xl */
+  }
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .title {
+    font-size: 3.75rem; /* Equivalent to lg:text-6xl */
+  }
+}
+
+.highlightText {
+  color: #fbbf24; /* Equivalent to text-orange-400 */
+}
+
+.description {
+  max-width: 42rem; /* Equivalent to max-w-xl */
+  font-size: 1.125rem; /* Equivalent to text-lg */
+  line-height: 1.75; /* Equivalent to leading-relaxed */
+}
+
+/* Responsive adjustments for description */
+@media (min-width: 768px) { /* md breakpoint */
+  .description {
+    font-size: 1.25rem; /* Equivalent to md:text-xl */
+  }
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .description {
+    font-size: 1.5rem; /* Equivalent to lg:text-2xl */
+  }
+}

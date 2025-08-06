@@ -1,13 +1,61 @@
 'use client'
-import React from 'react'
-import styles from './rentMain.module.css'
-const RentMain = () => {
+import React, { useState } from 'react';
+import styles from './rentMain.module.css'; // Import App-specific styles
 
-    return (
-        <div>
 
+// Main App component
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Self'); // State for "Self" vs "Driver" tab
+
+  return (
+    <div className={styles.appContainer}>
+      {/* Filter Section - now without the Self/Driver toggle */}
+
+      {/* Content Area with Title and Tab Section */}
+      <div className={styles.contentArea}>
+        <div className={styles.titleAndTabsWrapper}>
+          {/* Self/Driver Toggle Section */}
+          <div className={styles.toggleGroup}>
+            <button
+              className={`${styles.toggleButton} ${activeTab === 'Self' ? styles.activeToggle : ''}`}
+              onClick={() => setActiveTab('Self')}
+              data-tab="self" // Added data-tab attribute
+            >
+              Self
+            </button>
+            <button
+              className={`${styles.toggleButton} ${activeTab === 'Driver' ? styles.activeToggle : ''}`}
+              onClick={() => setActiveTab('Driver')}
+              data-tab="driver" // Added data-tab attribute
+            >
+              Driver
+            </button>
+          </div>
+          <h2 className={styles.heading}>
+            Book your car or bike instantly with ease.
+          </h2>
         </div>
-    )
-}
 
-export default RentMain
+        {/* Tab Content Area */}
+        <div className={styles.tabContent}>
+          {activeTab === 'Self' && (
+            <div className={styles.tabPane}>
+              <p>This is the content for Self-Drive options. Here you would list cars available for self-driving.</p>
+              {/* Add your self-drive specific cards/content here */}
+            </div>
+          )}
+          {activeTab === 'Driver' && (
+            <div className={styles.tabPane}>
+              <p>This is the content for Driver-Assisted options. Here you would list vehicles with a driver service.</p>
+              {/* Add your driver-assisted specific cards/content here */}
+            </div>
+          )}
+        </div>
+      </div>
+
+    
+    </div>
+  );
+};
+
+export default App;
