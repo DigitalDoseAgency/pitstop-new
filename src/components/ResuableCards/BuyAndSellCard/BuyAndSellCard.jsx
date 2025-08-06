@@ -6,6 +6,7 @@ import { BsFillFuelPumpFill } from "react-icons/bs"
 import { GiGearStickPattern } from "react-icons/gi"
 import { MdArrowOutward } from "react-icons/md"
 import Image from 'next/image'
+
 import style from './buyAndSell.module.css'
 
 const BuyAndSellCard = ({

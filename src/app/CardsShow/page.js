@@ -1,9 +1,9 @@
-import BuyAndSellCard from "@/components/ResuableCards/BuyAndSellCard/BuyAndSellCard";
-import style from './testCards.module.css'
+import CardShow from "./CardShow";
+
 export default function Page() {
     return (
-        <div className= {style.testCards}>
-            <BuyAndSellCard />
+        <div>
+            <CardShow/>
         </div>
     );
 }
