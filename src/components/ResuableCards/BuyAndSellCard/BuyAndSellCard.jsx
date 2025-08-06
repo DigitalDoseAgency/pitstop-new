@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { FaRegHeart, FaUser } from "react-icons/fa6"
+import { FaRegHeart, FaUser, FaHeart } from "react-icons/fa6"
 import { PiSpeedometerFill } from "react-icons/pi"
 import { BsFillFuelPumpFill } from "react-icons/bs"
 import { GiGearStickPattern } from "react-icons/gi"
@@ -17,13 +17,19 @@ const BuyAndSellCard = ({
   transmission = "Automatic",  // Automatic / Manual
   owner = "1st",               // 1st / 2nd / 3rd
   price = "AED 2,399,000",
-  onViewDetails = () => {},    // Function passed as prop
+  onViewDetails = () => { },
+  isFav = false,
+  onToggleFav = () => { },    // Function passed as prop
 }) => {
   return (
     <div className={style.buyAndSellCard}>
       <section className={style.cardImgContainer}>
         <Image src={vehicleImg} alt="vehicleImg" width={400} height={300} className={style.cardImg} />
-        <FaRegHeart className={style.addToFavIcon} />
+        {isFav ? (
+          <FaHeart className={style.addToFavIconActive} onClick={onToggleFav} />
+        ) : (
+          <FaRegHeart className={style.addToFavIcon} onClick={onToggleFav} />
+        )}
       </section>
 
       <section className={style.cardContentContainer}>
@@ -36,16 +42,16 @@ const BuyAndSellCard = ({
 
         {/* Icons and Info */}
         <div className={style.carInfo}>
-          <span><PiSpeedometerFill className={style.infoIcons}/> {kilometers} Km</span>
+          <span><PiSpeedometerFill className={style.infoIcons} /> {kilometers} Km</span>
           <span className={style.dot}>•</span>
-          <span><BsFillFuelPumpFill className={style.infoIcons}/> {fuelType}</span>
+          <span><BsFillFuelPumpFill className={style.infoIcons} /> {fuelType}</span>
           <span className={style.dot}>•</span>
-          <span><GiGearStickPattern className={style.infoIcons}/> {transmission}</span>
+          <span><GiGearStickPattern className={style.infoIcons} /> {transmission}</span>
         </div>
 
         {/* Owner */}
         <div className={style.owner}>
-          <FaUser className={style.infoIcons}/> {owner} Owner
+          <FaUser className={style.infoIcons} /> {owner} Owner
         </div>
 
         {/* Price and Button */}

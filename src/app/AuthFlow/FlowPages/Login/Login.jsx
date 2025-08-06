@@ -31,7 +31,7 @@ const Login = ({ onClose, onNext }) => {
             fill
             className={style.formMainImg}
           />
-          <Image src='/AuthAssets/Pitstop Logo Variations - Black Logo For PNGs-04 1.png' width={201} height={77} className={style.loginLogo} />
+          <Image src='/AuthAssets/Pitstop Logo Variations - Black Logo For PNGs-04 1.png' alt="Login Car Visual" width={201} height={77} className={style.loginLogo} />
         </section>
 
         <section className={style.form}>
