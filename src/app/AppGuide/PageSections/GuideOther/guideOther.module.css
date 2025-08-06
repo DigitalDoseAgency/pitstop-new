@@ -1,0 +1,84 @@
+.container {
+  background: linear-gradient(to bottom, rgba(253, 232, 181, 1) 0%, rgba(253, 232, 181, 1) 70%, #e0e0e0 70%, #e0e0e0 100%);
+  padding: 40px 80px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.textSection {
+  flex: 1 1 300px;
+  max-width: 500px;
+}
+
+.title {
+    font-family:"Plus Jakarta Sans";
+    width: 436px;
+    height: 104px;
+    top: 89px;
+    left: 100px;
+  font-weight: bolder;
+  font-size: 40px;
+  line-height: 52px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: rgba(74, 74, 74, 1);
+  margin-bottom: 15px;
+}
+
+.description {
+  font-family:"Plus Jakarta Sans";
+  font-weight: 500;
+  size: 24px;
+  line-height: 40px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: rgba(74, 74, 74, 1);
+  line-height: 1.5;
+}
+
+.imageSection {
+  flex: 1 1 400px;
+  max-width: 500px;
+}
+
+.buttonsSection {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.button {
+  background-color: #f4b41a; /* golden yellow */
+  color: white;
+  border: none;
+  width: 400px;
+  height: 80px;
+  border-radius: 40px;
+  padding: 14px 58px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: auto;
+  min-width: 280px;
+  height: 56px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button:hover {
+  background-color: #d99a14;
+}
+
+.icon {
+  font-size: 1.2rem;
+}

@@ -1,13 +1,13 @@
 .container {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 60vh;
   color: white;
   display: flex;
   flex-direction: column;
-  padding: 50px 80px 0 50px;
+  padding: 50px 80px 0 90px;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Plus Jakarta Sans";
   overflow: hidden;
   border-radius: 8px;
 }
@@ -32,12 +32,14 @@
 }
 
 .titleSmall {
+  font-family: "Plus Jakarta Sans";
   font-size: 2.5rem;
   margin-top: 60px;
   margin-bottom: -12px;
 }
 
 .titleLarge {
+  font-family: "Plus Jakarta Sans";
   font-size: 2.5rem;
   font-weight: bold;
   color: #fbbf24;
@@ -55,14 +57,14 @@
   background-color: #fbbf24;
   color: white;
   border: none;
-  padding: 8px 20px;
+  padding: 8px 10px;
   font-size: 1rem;
   font-weight: bold;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0px;
 }
 
 .arrow {

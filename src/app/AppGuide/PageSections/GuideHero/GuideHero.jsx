@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import bgImage from "./assets/Group542.png";
 import styles from "./guideHero.module.css";
+import Arrow from "./assets/Arrowright.png"
 
 const GuideHero = () => {
   return (
@@ -20,12 +21,18 @@ const GuideHero = () => {
         <h1 className={styles.titleLarge}>Request a Tow in Seconds</h1>
         <p className={styles.description}>
           Whether you're stuck on the highway or at home, request
-          <br />a tow anytime, anywhere. Track your driver’s location in <br />
+          <br />a tow anytime, anywhere. Track your driver's location in <br />
           real-time and get help when you need it.
         </p>
         <button className={styles.button}>
           Request Tow Now
-          <span className={styles.arrow}>&#8594;</span>
+          <Image 
+            src={Arrow} 
+            alt="Arrow" 
+            width={28} 
+            height={28} 
+            style={{ marginLeft: '3px' }}
+          />
         </button>
       </div>
     </div>
