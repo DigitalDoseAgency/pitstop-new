@@ -5,6 +5,7 @@
   font-family: Inter, sans-serif;
   overflow-x: hidden;
   padding-top: 5rem;
+  width:100%;
 }
 
 .contentWrapper {
@@ -12,8 +13,9 @@
   flex-direction: column;
   align-items: center;
   padding: 0;
-  width: 100%;
+  width: 85%;
   margin: 0 auto;
+  margin-top: 100px;
 }
 
 .headerContainer {
@@ -24,10 +26,10 @@
   margin-bottom: 2rem;
 }
 
-.faqTitleContainer {
+.headerImageAndTextWrapper {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 500px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -35,13 +37,47 @@
   overflow: hidden;
 }
 
-.headerImage {
-  border-radius: 0;
+.yellowImage,
+.blackImage,
+.questionImage {
+  position: absolute;
+  pointer-events: none;
 }
+
+.yellowImage {
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blackImage {
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 205%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.questionImage {
+  z-index: 3;
+  object-fit: contain;
+  opacity: 1.3;
+  right: 60%;
+  top: 10%;
+  max-width: 30%;
+  max-height: 30%;
+  left: 10%;
+}
+
 
 .frequentlyAskedQuestions {
   position: relative;
-  z-index: 10;
+  z-index: 4;
   color: transparent;
   background-image: linear-gradient(
     90deg,
@@ -53,9 +89,9 @@
   background-clip: text;
   -webkit-background-clip: text;
   text-shadow: none;
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 5rem;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 0;
   text-align: center;
   animation: shine 3s infinite linear;
 }
@@ -186,7 +222,7 @@
   align-items: center;
   padding: 1.5rem;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #333;
   cursor: pointer;
 }
@@ -226,13 +262,12 @@
   margin-top: 2rem;
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 768px) {
   .buysellFeaturepage {
     padding-top: 3rem;
   }
-  
-  .faqTitleContainer {
+
+  .headerImageAndTextWrapper {
     height: 250px;
   }
 
@@ -272,11 +307,10 @@
     gap: 0.5rem;
     overflow-x: auto;
     width: 100%;
-    -ms-overflow-style: none;  /* Hide scrollbar for IE and Edge */
-    scrollbar-width: none;  /* Hide scrollbar for Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-  
-  /* Hide scrollbar for Chrome, Safari and Opera */
+
   .navLinks::-webkit-scrollbar {
     display: none;
   }
@@ -303,11 +337,11 @@
     padding: 0 1rem 1rem 2.5rem;
     font-size: 0.8rem;
   }
-  
+
   .text, .text3 {
     font-size: 0.9rem;
   }
-  
+
   .findTheTopicsContainer {
     font-size: 1rem;
   }

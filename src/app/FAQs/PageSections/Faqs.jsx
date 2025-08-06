@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image'; // Import the Image component
+import Image from 'next/image';
 import { FaSearch, FaPlus, FaMinus } from 'react-icons/fa';
 import styles from './faqs.module.css';
 
-// FAQ data organized by category
 const allFaqs = {
   "Buy/Sell": [
     {
@@ -226,7 +225,7 @@ const Faqs = () => {
 
   const handleItemClick = (item) => {
     setActiveItem(item);
-    setOpenFaqIndex(null); // Close all FAQs when changing category
+    setOpenFaqIndex(null);
   };
 
   const toggleFaq = (index) => {
@@ -238,20 +237,32 @@ const Faqs = () => {
 
   return (
     <div className={styles.buysellFeaturepage}>
-      {/* Main Content */}
+      <div className={styles.headerImageAndTextWrapper}>
+        <Image
+          src="/HomeAssets/FAQs/yellow.png"
+          alt="Yellow background"
+          fill={true}
+          className={styles.yellowImage}
+        />
+        <Image
+          src="/HomeAssets/FAQs/black.png"
+          alt="Black overlay"
+          fill={true}
+          className={styles.blackImage}
+        />
+        <Image
+          src="/HomeAssets/FAQs/Question.png"
+          alt="Question mark icon"
+          fill={true}
+          className={styles.questionImage}
+        />
+        <h1 className={styles.frequentlyAskedQuestions}>
+          Frequently Asked Questions
+        </h1>
+      </div>
+
       <div className={styles.contentWrapper}>
         <header className={styles.headerContainer}>
-          <div className={styles.faqTitleContainer}>
-            <Image
-              src="/HomeAssets/FAQs/headerBg.png"
-              alt="Frequently Asked Questions Background"
-              fill={true}
-              className={styles.headerImage}
-            />
-            <h1 className={styles.frequentlyAskedQuestions}>
-              Frequently Asked Questions
-            </h1>
-          </div>
           <p className={styles.findTheTopicsContainer}>
             Find the <span className={styles.topics}>topics</span> you need to get
             the help you're looking for
@@ -268,10 +279,7 @@ const Faqs = () => {
           </div>
         </header>
 
-        {/* Sidebar and FAQ List Container */}
         <div className={styles.sidebarAndFaqContainer}>
-          {/* Left Sidebar Menu */}
-          {/* Using inline styles to adjust the width of the sidebar and main content */}
           <aside className={styles.sidebar} style={{ flex: '0 0 20%' }}>
             <div className={styles.navLinks}>
               {allCategories.map((item) => (
@@ -286,7 +294,6 @@ const Faqs = () => {
             </div>
           </aside>
 
-          {/* Right Main Content Area */}
           <main className={styles.mainContent} style={{ flex: '0 0 80%' }}>
             <div className={styles.faqList}>
               {filteredFaqs.length > 0 ? (
