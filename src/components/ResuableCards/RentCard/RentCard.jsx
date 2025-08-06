@@ -10,7 +10,7 @@ import style from './rentCard.module.css'
 
 const RentCard = ({
   vehicleImg = "/CardAssets/car.png",
-  vehicleName = "Rolls Royce Ghost",
+  vehicleName = "Rolls Royce Ghost ",
   manufactureYear = "2016",
   location = "UAE Dubai",
   fuelType = "Petrol",         // Petrol / Diesel

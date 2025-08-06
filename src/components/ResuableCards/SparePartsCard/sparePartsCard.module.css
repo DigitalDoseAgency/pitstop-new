@@ -1,0 +1,124 @@
+.sparePartsCard {
+  width: 302px;
+  height: 577px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #d6d6d6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sparePartsCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.CardImageSection {
+  width: 100%;
+  height: 35%;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.CardTextContent {
+  width: 100%;
+  height: 65%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0 12px;
+}
+
+.cardHeading{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.partName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.CardPrice{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+
+}
+.CardPrice h1{
+ color: #F4B520;
+ font-size: 22px;
+ font-weight: 500;
+}
+.CardPrice h2{
+ color: #A4A9B0;
+ font-size: 14px;
+ font-weight: 500;
+}
+.CardPrice h3{
+ color: #424242;
+ font-size: 14px;
+ font-weight: 500;
+}
+
+
+.CardPrice span{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.iconsBox{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.icon{
+  font-size: 16px;
+  color: #4F4F4F;
+}
+
+.cardBtn{
+  width: 100%;
+  padding: 5px 0;
+}
+
+.singleLineEllipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.QuickTags{
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 5px;
+}
+.QuickTags span{
+  background-color: #F3F4F6;
+  border: 1px solid #FAFAFB;
+  color: #515a67;
+  font-weight: 400;
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 1px 5px;
+}
