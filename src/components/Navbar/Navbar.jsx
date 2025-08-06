@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation'
 import Image from 'next/image';
 import { GiTowTruck } from "react-icons/gi";
 import { FaRegUserCircle } from "react-icons/fa";
@@ -14,6 +15,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const pathname = usePathname();
+  const navigate = useRouter()
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,7 +36,7 @@ const Navbar = () => {
 
   return (
     <nav className={`${style.navbar} ${isScrolled ? style.scrolled : ''}`}>
-      <span>
+      <span onClick={() => navigate.push('/')} style={{cursor: "pointer"}}>
         <Image src="/NavAssets/PitStopLog.webp" alt="Logo" width={161} height={42} />
       </span>
 
