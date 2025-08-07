@@ -1,0 +1,195 @@
+.landingBannerSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landingBannerSection :global(img) {
+  width: 100%;
+  height: 130vh;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: scale(1.1);
+}
+
+/* Remove any overlay gradients */
+.landingBannerSection::before {
+  display: none;
+}
+
+.landingBannerSection::after {
+  display: none;
+}
+
+.landingBannerContent {
+  position: relative;
+  z-index: 1;
+  color: white;
+  width: 100%;
+  height: 100vh;
+  max-width: 100vw;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Remove any background gradients on content */
+  background: none;
+}
+
+.buyAndSellText {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.fatAndSecureText {
+  font-size: 52px;
+  font-weight: 800;
+  color: #F4B520;
+  margin-bottom: 1rem;
+}
+
+.whetherText,
+.pitstopText {
+  font-size: 32px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0;
+}
+
+.pitstopText {
+  margin-bottom: 2rem;
+}
+
+.findAndSellBtns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 29px;
+  margin-top: 29px;
+}
+
+.findVehicleBtn {
+  width: 203px;
+  height: 52px;
+  background-color: #F4B520;
+  border-style: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0 24px;
+}
+
+.findVehicleBtn img {
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.findVehicleBtn span {
+  font-size: 18px;
+  font-weight: 500;
+  color: white;
+}
+
+.sellVehicleBtn {
+  background: none;
+  border: 1px solid #F4B520;
+  color: #F4B520;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sellVehicleBtn span {
+  color: #F4B520;
+}
+
+.sellVehicleBtn img {
+  margin-left: 8px;
+  margin-bottom: 0;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .landingBannerContent {
+    max-width: 90vw;
+  }
+  .fatAndSecureText {
+    font-size: 2.2rem;
+  }
+  .buyAndSellText {
+    font-size: 1.5rem;
+  }
+  .whetherText,
+  .pitstopText {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 786px) {
+  .landingBannerSection {
+    height: 210px;
+  }
+  .landingBannerContent {
+    padding: 1rem 0.5rem;
+  }
+  .buyAndSellText {
+    font-size: 1rem;
+  }
+  .fatAndSecureText {
+    font-size: 1.3rem;
+  }
+  .whetherText,
+  .pitstopText {
+    display: none;
+  }
+  .findVehicleBtn {
+    width: 111px;
+    height: 24px;
+    font-size: 11px;
+    padding: 0 10px;
+  }
+  .findVehicleBtn span {
+    font-size: 11px;
+  }
+  .findVehicleBtn img {
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+    margin-bottom: 0;
+  }
+  .sellVehicleBtn img {
+    margin-left: 4px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .findVehicleBtn span {
+    font-size: 10px;
+  }
+  .findVehicleBtn img,
+  .sellVehicleBtn img {
+    margin-left: 2px;
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,88 @@
+#cards-main-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.VehiclesListing {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 0; /* Remove margin to align with sidebar */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* New grid layout for BuyAndSellCard components */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  height: 820px;
+  overflow-y: auto;
+  padding-right: 10px;
+  align-content: start;
+}
+
+/* Custom scrollbar styling */
+.cards-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cards-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.cards-grid::-webkit-scrollbar-thumb {
+  background: #F4B520;
+  border-radius: 10px;
+}
+
+.cards-grid::-webkit-scrollbar-thumb:hover {
+  background: #E6A419;
+}
+
+/* Remove all old card styles as they're no longer needed */
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .VehiclesListing {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+  
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    height: 600px;
+  }
+}
+
+@media (max-width: 786px) {
+  .VehiclesListing {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+    padding: 0 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    height: 701px;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .VehiclesListing {
+    padding: 0 15px;
+  }
+  
+  .cards-grid {
+    gap: 10px;
+  }
+}
