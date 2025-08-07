@@ -1,11 +1,82 @@
 .container {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9fafb;
+  padding: 40px 60px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 15px;
+  }
+  .innerBox {
+    flex-direction: column;
+    padding: 20px 15px;
+  }
+  .content {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .imageContainer {
+    max-width: 100%;
+    margin: 0 auto;
+    left: 0;
+    margin-right: 0;
+    padding-right: 0;
+    justify-content: center;
+  }
+  .phoneBackground {
+    width: 200px;
+    height: 180px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(15deg);
+  }
+  .imageContainer img,
+  .imageContainer :global(img) {
+    width: 150px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .inputGroupBox {
+    max-width: 100%;
+  }
+  .inputGroup input[type="text"] {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+  .getAppLinkButton {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+    height: 28px;
+  }
+  .storeButtons {
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.innerBox {
+  display: flex;
+  margin-top: 0;
   justify-content: space-between;
   align-items: center;
   background: white;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 40px 60px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  width: 100%;
+  max-width: 1200px;
 }
 
 .content {
@@ -13,49 +84,47 @@
 }
 
 .container h2 {
+  font-family: Plus Jakarta Sans;
   font-weight: 700;
-  font-size: 1.5rem;
-  margin-bottom: 8px;
-}
-
-.container p {
-  font-weight: 400;
-  font-size: 1rem;
-  margin-bottom: 16px;
-}
-
-.inputGroup {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.inputGroup input[type="text"] {
-  padding: 8px 12px;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  flex: 1;
-}
-
-.content button {
-  background-color: #f4b41a;
-  border: none;
-  color: black;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+  color: #111827;
 }
 
 .storeButtons {
   display: flex;
-  gap: 12px;
+  gap: 16px;
 }
 
 .imageContainer {
   max-width: 45%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  position: relative;
+  left: 20%;
+  margin-right: 20%;
+  padding-right: 30px;
+}
+
+.phoneBackground {
+  position: absolute;
+  width: 450px;
+  height: 350px;
+  background-color: #f4b41a;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: 60%;
+  left: 30%;
+  transform: translate(-50%, -50%) rotate(15deg);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.imageContainer img,
+.imageContainer :global(img) {
+  position: relative;
+  z-index: 1;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }

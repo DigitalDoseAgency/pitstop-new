@@ -16,6 +16,7 @@ const GuideHero = () => {
         className={styles.backgroundImage}
         priority
       />
+      <div className={styles.overlay}></div>
       <div className={styles.content}>
         <h1 className={styles.titleSmall}>Car Stopped?</h1>
         <h1 className={styles.titleLarge}>Request a Tow in Seconds</h1>

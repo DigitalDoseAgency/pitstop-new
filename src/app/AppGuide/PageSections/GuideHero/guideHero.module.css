@@ -22,6 +22,96 @@
   bottom: 0;
 }
 
+.overlay {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.titleSmall {
+  font-family: "Plus Jakarta Sans";
+  font-size: 2.5rem;
+  margin-top: 60px;
+  margin-bottom: -12px;
+}
+
+.titleLarge {
+  font-family: "Plus Jakarta Sans";
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fbbf24;
+  margin-top: -3px;
+  margin-bottom: 15px;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.button {
+  background-color: #fbbf24;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+.arrow {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    height: auto;
+    padding: 30px 20px 40px 20px;
+    border-radius: 0;
+    text-align: center;
+  }
+  .titleSmall {
+    font-size: 2rem;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+  .titleLarge {
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .description {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  .button {
+    padding: 12px 20px;
+    font-size: 1.125rem;
+    border-radius: 20px;
+    margin: 0 auto;
+    display: inline-flex;
+  }
+}
+
 
 .content {
   position: relative;

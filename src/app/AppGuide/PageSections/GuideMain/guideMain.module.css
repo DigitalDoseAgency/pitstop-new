@@ -11,6 +11,172 @@
   padding: 40px;
   background: url('/AppGuide/PageSections/GuideMain/assets/image202.png') no-repeat center center;
   background-size: cover;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.mobileOverlay {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 12px;
+  margin: 20px;
+  z-index: 10;
+}
+
+.mobileOverlay h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.mobileOverlay h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.mobileOverlay p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  max-width: 320px;
+  line-height: 1.5;
+  white-space: pre-line;
+  margin: 0 auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  letter-spacing: 0.02em;
+}
+
+.requestButton {
+  margin-top: 20px;
+  background-color: #fbbf24;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.requestButton:hover {
+  background-color: #d19e1a;
+}
+
+.heading {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background-position: center top;
+  }
+  .heading {
+    font-family: Plus Jakarta Sans;
+    display: block;
+  }
+  .phoneMockup {
+    width: 260px;
+    height: auto;
+    margin: 0 auto 20px auto;
+  }
+  .phoneImage {
+    width: 260px;
+    height: auto;
+  }
+  .step {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  }
+.number {
+  background-color: #fbbf24;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  padding-left: 0;
+}
+  .step h2 {
+    color: #fbbf24;
+    margin: 0 0 6px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .step p {
+    font-size: 1rem;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    background-position: center top;
+  }
+  .step {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .phoneMockup {
+    width: 200px;
+    height: 370px;
+    margin: 0 auto 20px auto;
+  }
+  .phoneImage {
+    width: 200px;
+    height: auto;
+  }
+  .step h2 {
+    font-size: 1rem;
+  }
+  .step p {
+    font-size: 0.875rem;
+  }
+  .number {
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+  }
 }
 
 .step {
@@ -20,7 +186,7 @@
   width: 300px;
   box-shadow: 5px 5px 5px 3px rgba(0,0,0,0.1);
   text-align: left;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Plus Jakarta Sans;
 }
 
 .number {
