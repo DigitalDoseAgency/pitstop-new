@@ -1,0 +1,113 @@
+.AfterLogin {
+  width: 301px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative; /* Added for positioning */
+}
+
+/* Popup Container */
+.popupContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000; /* Ensure it appears above other content */
+}
+
+/* Login Button */
+.loginBtn {
+  background-color: #F8B920;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Box with 3 icons */
+.optionsBox {
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #555;
+  border-bottom: 1px solid #eee;
+}
+
+.option:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  font-size: 18px;
+  color: #444;
+}
+
+/* Link List */
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.linkList li {
+  width: 100%;
+  text-align: start;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.linkList li:last-child {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .AfterLogin {
+    width: 90vw;
+    padding: 12px;
+  }
+
+  .loginBtn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .option {
+    font-size: 14px;
+  }
+
+  .linkList li {
+    font-size: 14px;
+  }
+}
