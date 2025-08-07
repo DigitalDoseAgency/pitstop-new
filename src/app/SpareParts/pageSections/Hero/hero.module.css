@@ -1,0 +1,57 @@
+.wrapperRectangle479Parent {
+  position: relative;
+  width: 100%;
+  height: 35.125rem;
+  text-align: left;
+  font-size: 3.25rem;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans';
+  overflow: hidden;
+}
+
+.backgroundImage {
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(200, 200, 200, 0.2);
+  z-index: 2;
+}
+
+.findSparePartsContainer {
+  position: relative; 
+  z-index: 3;
+  top: 8.875rem;
+  left: calc(50% - 623px);
+  font-weight: 800;
+  display: inline-block;
+  width: 42.438rem;
+}
+
+.carOrBike {
+  color: #f4b520;
+  font-size: 4rem;
+}
+
+.fromEnginesTo {
+  margin: 0;
+}
+
+.fromEnginesToContainer {
+  position: absolute; 
+  z-index: 3;
+  top: 22rem;
+  left: calc(50% - 620px);
+  right: auto;
+  font-size: 2rem;
+  font-weight: 600;
+  font-family: Nunito;
+  display: inline-block;
+  width: 32.813rem;
+  height: 5.5rem;
+}
