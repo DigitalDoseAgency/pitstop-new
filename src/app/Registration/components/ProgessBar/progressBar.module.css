@@ -1,0 +1,102 @@
+/* ===== Desktop Stepper ===== */
+.desktopProgress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.stepWrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid #f4b02a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background-color: white;
+  color: #f4b02a;
+  z-index: 2;
+}
+
+.active {
+  background-color: #f4b02a;
+  color: white;
+}
+
+.completed {
+  background-color: #f4b02a;
+  color: white;
+}
+
+.label {
+  margin-top: 45px;
+  position: absolute;
+  font-size: 12px;
+  white-space: nowrap;
+  text-align: center;
+  color: #555;
+}
+
+.activeLabel {
+  font-weight: bold;
+  color: #000;
+}
+
+.line {
+  height: 2px;
+  width: 60px;
+  background-color: #f4b02a;
+  margin: 0 10px;
+}
+
+.completedLine {
+  background-color: #f4b02a;
+}
+
+/* ===== Mobile Progress Bar ===== */
+.mobileProgress {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  background-color: #f1f1f1;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #f4b02a;
+  border-radius: 9999px;
+  transition: width 0.3s ease-in-out;
+}
+
+.percentage {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== Responsive Switch ===== */
+@media (max-width: 768px) {
+  .desktopProgress {
+    display: none;
+  }
+
+  .mobileProgress {
+    display: flex;
+  }
+}

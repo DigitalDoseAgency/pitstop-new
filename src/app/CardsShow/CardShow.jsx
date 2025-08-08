@@ -6,13 +6,15 @@ import SparePartsCard from '@/components/ResuableCards/SparePartsCard/SpareParts
 import style from './testCards.module.css'
 
 import React from 'react'
+import ProgressBar from '../Registration/components/ProgessBar/ProgressBar'
 
 const CardShow = () => {
     return (
         <div className={style.testCards}>
             <BuyAndSellCard />
             <RentCard />
-            <SparePartsCard />
+            <ProgressBar />
+            {/* <SparePartsCard /> */}
         </div>
     )
 }
