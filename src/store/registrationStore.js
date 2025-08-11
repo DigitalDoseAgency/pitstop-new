@@ -3,7 +3,6 @@ import { create } from "zustand";
 
 /**
  * Default shapes for each registration type
- * (fill/extend fields as per your exact form inputs).
  */
 const DEFAULT_FORM = {
   individual: {
@@ -13,11 +12,12 @@ const DEFAULT_FORM = {
     password: "",
     mobile: "",
     otp: "",
+    otpVerified: false,
     // Step 2
-    services: [], // array of selected services
+    services: [],
     // Step 3
     preferredLocation: "",
-    profilePicture: null, // file or URL
+    profilePicture: null,
     vehicleMake: "",
     termsAccepted: false,
   },
@@ -30,8 +30,9 @@ const DEFAULT_FORM = {
     email: "",
     password: "",
     otp: "",
+    otpVerified: false,
     // Step 2
-    services: [], // selected services
+    services: [],
     // Step 3 (compliance)
     tradeLicense: null,
     companyLogo: null,
@@ -40,19 +41,20 @@ const DEFAULT_FORM = {
     // Step 4 (details)
     address: "",
     operatingHours: "",
-    servicesOffered: [], // text or array
+    servicesOffered: [],
     contactNumber: "",
-    garagePhotos: [], // array of files/URLs
-    vehicleTypes: [], // types of vehicles they repair/sell
+    garagePhotos: [],
+    vehicleTypes: [],
   },
 
   towPartner: {
     // Step 1
     businessName: "",
-    vehicleTypes: [], // types of vehicles they can tow
+    vehicleTypes: [],
     mobileNumber: "",
     email: "",
     otp: "",
+    otpVerified: false,
     password: "",
     // Step 2 - truck & docs
     plateNumber: "",
@@ -60,7 +62,7 @@ const DEFAULT_FORM = {
     licenseDocument: null,
     insuranceDocument: null,
     // Step 3 - location
-    autoLocation: null, // { lat, lng } or string
+    autoLocation: null,
     pickUpEmirates: "",
     radius: "",
     termsAccepted: false,
@@ -69,23 +71,31 @@ const DEFAULT_FORM = {
 
 const useRegistrationStore = create((set, get) => ({
   // meta
-  registrationType: null, // 'individual' | 'business' | 'towPartner' 
+  registrationType: null,
   currentStep: 1,
   totalSteps: 1,
 
-  // steps configuration (controls how many steps each flow has and labels if needed)
+  // steps configuration
   stepsConfig: {
     individual: ["Information", "Services Offered", "Personal Information", "Finish"],
     business: ["Business Information", "Services Offered", "Compliance Documents", "Add Business Info", "Finish"],
     towPartner: ["Information", "Upload Documents", "Services Offer", "Finish"],
   },
 
-  // stored data for each flow (only saved step data - RHF handles input state)
+  // form data
   formData: { ...DEFAULT_FORM },
+
+  // OTP State
+  otpState: {
+    otpRequested: false,
+    otpVerified: false,
+    otp: "",
+    timer: 0,
+  },
 
   /* ---------- Actions ---------- */
 
-  // set the registration type (and totalSteps based on stepsConfig)
+  // set registration type
   setRegistrationType: (type) => {
     const steps = get().stepsConfig[type] || [];
     set({
@@ -106,8 +116,7 @@ const useRegistrationStore = create((set, get) => ({
 
   prevStep: () => set((state) => ({ currentStep: Math.max(state.currentStep - 1, 1) })),
 
-  // Save data for a type (called when a RHF step submits)
-  // Example: saveStepData('individual', { name: 'Saurabh' })
+  // Save step data
   saveStepData: (type, data) =>
     set((state) => ({
       formData: {
@@ -119,30 +128,83 @@ const useRegistrationStore = create((set, get) => ({
       },
     })),
 
-  // Read-only getter for a type's data
+  // Getter
   getFormData: (type) => {
     const f = get().formData;
     return f[type] || {};
   },
 
-  // Reset everything (used after success or when user restarts)
+  // Reset
   resetRegistration: () =>
     set({
       registrationType: null,
       currentStep: 1,
       totalSteps: 1,
       formData: { ...DEFAULT_FORM },
+      otpState: { otpRequested: false, otpVerified: false, otp: "", timer: 0 },
     }),
 
-  /**
-   * submitRegistration:
-   * - default: posts to /api/register/{type}
-   * - optional: pass { fetchFn } to use a custom fetch function
-   *
-   * Usage:
-   *  await submitRegistration(); // uses default fetch
-   *  await submitRegistration({ fetchFn: (payload)=>myApi(payload) })
-   */
+  /* ---------- OTP Actions ---------- */
+
+  requestOtp: () => {
+    console.log("OTP requested (dev mode: 1234)");
+    set({
+      otpState: {
+        otpRequested: true,
+        otpVerified: false,
+        otp: "1234", // auto-fill for dev
+        timer: 30,
+      },
+    });
+
+    // countdown timer
+    const interval = setInterval(() => {
+      set((state) => {
+        const newTime = state.otpState.timer - 1;
+        if (newTime <= 0) {
+          clearInterval(interval);
+          return { otpState: { ...state.otpState, timer: 0 } };
+        }
+        return { otpState: { ...state.otpState, timer: newTime } };
+      });
+    }, 1000);
+  },
+
+  setOtp: (otp) => {
+    set((state) => ({
+      otpState: { ...state.otpState, otp },
+    }));
+  },
+
+  verifyOtp: async () => {
+    const { otp } = get().otpState;
+    const type = get().registrationType;
+
+    // Dev mode: skip or accept 1234
+    if (!otp || otp === "1234") {
+      console.log("OTP verified (dev mode)");
+
+      set((state) => ({
+        otpState: { ...state.otpState, otpVerified: true },
+        formData: {
+          ...state.formData,
+          [type]: {
+            ...state.formData[type],
+            otpVerified: true,
+          },
+        },
+      }));
+
+      // Auto-move to next step
+      // get().nextStep();
+      return true;
+    }
+
+    console.log("Invalid OTP");
+    return false;
+  },
+
+  /* ---------- Submit Registration ---------- */
   submitRegistration: async ({ fetchFn = null, url = null } = {}) => {
     const type = get().registrationType;
     if (!type) throw new Error("registrationType not set");

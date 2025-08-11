@@ -36,7 +36,7 @@ export default function Individual() {
         )}
         {currentStep < stepComponents.length && (
           <button onClick={nextStep}>
-            Next
+            Next  
           </button>
         )}
         {currentStep === stepComponents.length && (
