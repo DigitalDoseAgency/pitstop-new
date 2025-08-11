@@ -7,7 +7,15 @@ import backgroundImage from './assets/image202.png'
 const GuideMain = () => {
   return (
     <>
-      <div className={styles.container} style={{ backgroundImage: `url(${backgroundImage.src})` }}>
+      <div
+        className={styles.container}
+        style={{
+          backgroundImage: `url(${backgroundImage.src})`,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center center",
+          backgroundSize: "cover"
+        }}
+      >
         <h2 className={styles.heading}>Steps to Request a Tow</h2>
         <div className={styles.phoneMockup} style={{ gridArea: 'phone' }}>
           <Image src={phoneImage} alt="Phone Mockup" width={260} height={520} className={styles.phoneImage} unoptimized />
