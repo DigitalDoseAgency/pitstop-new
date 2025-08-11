@@ -23,7 +23,7 @@ html {
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
   line-height: 1.6;
-    margin: 0;
+  margin: 0;
   padding: 0;
   overflow-x: hidden;
 }
@@ -34,7 +34,7 @@ h2,
 h3,
 h4,
 h5,
-h6 ,
+h6,
 p {
   font-family: "Nunito", sans-serif;
   font-weight: 400;
@@ -59,9 +59,16 @@ button {
   cursor: pointer;
 }
 
-*:focus {
-  /* outline: 1px solid var(--color-primary);
-  outline-offset: 1px; */
+input:focus,
+select:focus {
+  border-color: #f5b301;
+  box-shadow: 0 0 0 2px rgba(245, 179, 1, 0.2);
+  outline: none;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #f5b301;
+  border-color: #f5b301;
 }
 
 /*font references

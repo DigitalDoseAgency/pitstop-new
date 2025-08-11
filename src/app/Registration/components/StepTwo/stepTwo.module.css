@@ -1,60 +1,69 @@
 .container {
-  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
   padding: 2rem;
 }
 
-.heading {
-  font-size: 1.5rem;
+.mainHeading {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.subHeading {
+  text-align: left;
+  font-size: 1rem;
   margin-bottom: 1.5rem;
 }
 
-.options {
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.optionsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  justify-items: center;
 }
 
-.option {
-  width: 100%;
-  max-width: 260px;
-  padding: 1rem;
-  border-radius: 8px;
-  border: none;
-  background-color: #f5f2f2;
+.optionBtn {
+  display: inline-block; /* ensures width fits content */
+  padding: 0.75rem 1rem; /* horizontal padding for breathing space */
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.3s;
-  font-size: 1rem;
+  background: #ece8e8;
+  transition: all 0.2s ease-in-out;
+  color: #424242;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap; /* prevents wrapping */
 }
 
-.option:hover {
-  background-color: #eae7e7;
+
+.optionBtn:hover {
+  background: rgba(245, 179, 1, 0.1);
 }
 
 .selected {
-  background-color: #ffe08a; /* selected yellow */
+  background: #f4b52080;
+  color: #424242;
 }
 
-.continueBtn {
-  margin-top: 2rem;
-  padding: 1rem 3rem;
-  background-color: #fbbf24;
+.submitBtn {
+  padding: 0.75rem;
+  background: var(--color-primary);
   border: none;
-  border-radius: 6px;
-  color: white;
-  font-size: 1rem;
+  border-radius: 4px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-.continueBtn:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-/* 📱 Mobile view — stack in one column */
 @media (max-width: 768px) {
-  .options {
+  .optionsGrid {
     grid-template-columns: 1fr;
-    gap: 0.8rem;
   }
 }

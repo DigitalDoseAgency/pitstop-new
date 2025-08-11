@@ -6,7 +6,7 @@ const Step1 = () => {
     <>
       <StepOne
         heading="PARTNER REGISTRATION"
-        subHeading="Become a verified Pitstop Tow Partner..."
+        subHeading="Become a verified Pitstop Tow Partner."
         fields={[
           { name: "BusinessName", label: "Business Name", validation: { required: "Business Name is required" } },
           {

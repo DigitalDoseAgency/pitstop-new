@@ -29,7 +29,7 @@ export default function Individual() {
 
       {/* Navigation buttons */}
       <div style={{ marginTop: "20px" }}>
-        {currentStep > 1 && (
+        {/* {currentStep > 1 && (
           <button onClick={prevStep} style={{ marginRight: "10px" }}>
             Back
           </button>
@@ -38,7 +38,7 @@ export default function Individual() {
           <button onClick={nextStep}>
             Next  
           </button>
-        )}
+        )} */}
         {currentStep === stepComponents.length && (
           <button onClick={() => alert("Submitting...")}>
             Submit

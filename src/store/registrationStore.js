@@ -24,7 +24,7 @@ const DEFAULT_FORM = {
 
   business: {
     // Step 1
-    businessName: "",
+    businessName: "Saurabh",
     contactPerson: "",
     mobileNumber: "",
     email: "",
@@ -57,8 +57,8 @@ const DEFAULT_FORM = {
     otpVerified: false,
     password: "",
     // Step 2 - truck & docs
-    plateNumber: "",
-    truckMake: "",
+    plateNumber: null,
+    // truckMake: "",
     licenseDocument: null,
     insuranceDocument: null,
     // Step 3 - location
