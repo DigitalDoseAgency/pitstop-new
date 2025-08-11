@@ -9,7 +9,8 @@
   align-items: center;
   justify-items: center;
   padding: 100px;
-  background: url('/AppGuide/PageSections/GuideMain/assets/image202.png') no-repeat center center;
+  background: url("/AppGuide/PageSections/GuideMain/assets/image202.png")
+    no-repeat center center;
   background-size: cover;
   font-weight: 700;
   font-size: 2rem;
@@ -24,7 +25,7 @@
   padding: 40px 20px;
   background: rgba(0, 0, 0, 0.6);
   color: white;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   border-radius: 12px;
   margin: 20px;
   z-index: 10;
@@ -91,7 +92,7 @@
     background-position: center top;
   }
   .heading {
-    font-family: Plus Jakarta Sans;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     display: block;
   }
   .phoneMockup {
@@ -108,7 +109,7 @@
     max-width: 350px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     padding: 20px 25px;
     margin-bottom: 20px;
     text-align: left;
@@ -116,21 +117,21 @@
     align-items: flex-start;
     gap: 15px;
   }
-.number {
-  background-color: #fbbf24;
-  color: white;
-  font-weight: bold;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  margin-bottom: 10px;
-  flex-shrink: 0;
-  padding-left: 0;
-}
+  .number {
+    background-color: #fbbf24;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+    padding-left: 0;
+  }
   .step h2 {
     color: #fbbf24;
     margin: 0 0 6px 0;
@@ -184,7 +185,7 @@
   border-radius: 8px;
   padding: 30px;
   width: 300px;
-  box-shadow: 5px 5px 5px 3px rgba(0,0,0,0.1);
+  box-shadow: 5px 5px 5px 3px rgba(0, 0, 0, 0.1);
   text-align: left;
   font-family: Plus Jakarta Sans;
 }
@@ -222,7 +223,7 @@
   height: 550px;
   background: white;
   border-radius: 30px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,4 +233,19 @@
   width: 300px;
   height: auto;
   border-radius: 20px;
+}
+
+.firstCard {
+  position: relative;
+  bottom: 70px;
+}
+
+.thirdCard {
+  position: relative;
+  bottom: 50px;
+}
+
+.secondCard {
+  position: relative;
+  top: 40px;
 }
