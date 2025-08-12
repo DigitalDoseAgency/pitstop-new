@@ -1,11 +1,11 @@
 .container {
   background: linear-gradient(to bottom, rgba(253, 232, 181, 1) 0%, rgba(253, 232, 181, 1) 70%, #e0e0e0 70%, #e0e0e0 100%);
-  padding: 40px 80px;
+  padding: 0px 0px;
   display: flex;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: center;
+  gap: 0px;
 }
 
 @media (max-width: 768px) {
@@ -14,8 +14,8 @@
     padding: 30px 20px;
     flex-direction: column;
     align-items: center;
-    min-height: 100vh;
     box-sizing: border-box;
+    gap: 50px;
   }
   .innerWrapper {
     background: rgba(253, 232, 181, 1);
@@ -75,17 +75,17 @@
 }
 
 .textSection {
-  flex: 1 1 300px;
+  /* flex: 1 1 300px; */
   width: 100%;
   background-color: rgba(253, 232, 181, 1);
-  padding: 20px;
+  /* padding: 20px; */
   border-radius: 12px 12px 0 0;
 }
 
 .title {
   font-family: "Plus Jakarta Sans";
-  width: 436px;
-  height: 104px;
+  /* width: 436px; */
+  /* height: 104px; */
   top: 89px;
   left: 100px;
   font-weight: bolder;

@@ -24,72 +24,10 @@
   display: none;
 }
 
-
-@media (max-width: 768px) {
-  .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 15px;
-    background-position: center top;
-  }
-  .heading {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    display: block;
-  }
-
-  .phoneImage {
-    width: 260px;
-    height: auto;
-  }
-  .step {
-    width: 100%;
-    max-width: 350px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 20px 25px;
-    margin-bottom: 20px;
-    text-align: left;
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    align-items: center;
-  }
-  .number {
-    background-color: #fbbf24;
-    color: white;
-    font-weight: bold;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    margin-bottom: 10px;
-    flex-shrink: 0;
-    padding-left: 0;
-  }
-  .step h2 {
-    color: #fbbf24;
-    margin: 0 0 6px 0;
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-  .step p {
-    font-size: 1rem;
-    color: #333;
-    margin: 0;
-    font-weight: 600;
-    align-items: center;
-  }
-}
-
 .number {
   position: absolute;
-  top: -5px;
-  left: -5px;
+  top: 0px;
+  left: 0px;
   width: 55px;
   height: 55px;
   background-color: #fbbf24;
@@ -99,11 +37,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-radius: 0px 100px 300px 100px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   margin: 0;
   z-index: 10;
 }
+
 .step {
   position: relative;
   width: 298.86px;
@@ -114,7 +53,7 @@
   padding: 80px 20px 20px 40px;
   box-shadow: 5px 5px 5px 3px rgba(0, 0, 0, 0.1);
   text-align: left;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -123,9 +62,9 @@
 
 .step h2 {
   color: #fbbf24;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   margin-bottom: 8px;
-  font-size: 22px ;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
   font-style: bold;
@@ -141,7 +80,7 @@
   margin-top: 30px;
   font-weight: 600;
   line-height: 1.4;
-  font-family: Plus Jakarta Sans , sans-serif;
+  font-family: Plus Jakarta Sans, sans-serif;
   align-items: center;
 }
 
@@ -169,4 +108,75 @@
 .fourthCard {
   position: relative;
   top: 20px;
+}
+
+/* mobile reponsive */
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    /* background-position: center top; */
+  }
+  .heading {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    display: block;
+  }
+
+  .phoneImage {
+    width: 260px;
+    height: auto;
+  }
+  .number {
+    position: unset;
+    width: 55px;
+    height: 55px;
+    background-color: #fbbf24;
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0px 100px 300px 100px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    z-index: 10;
+  }
+
+  .step h2 {
+    color: #fbbf24;
+    margin: 0 0 6px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .step p {
+    font-size: 1rem;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+    align-items: center;
+  }
+
+  .firstCard {
+    position: unset;
+  }
+
+  .thirdCard {
+    position: unset;
+  }
+
+  .secondCard {
+    position: unset;
+  }
+
+  .fourthCard {
+    position: unset;
+  }
+
+  .step{
+    width: 100%;
+    height: 50px;
+  }
 }
