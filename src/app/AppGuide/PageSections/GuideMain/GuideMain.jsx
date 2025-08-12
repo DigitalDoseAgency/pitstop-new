@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import styles from './guideMain.module.css'
-import phoneImage from './assets/image.png'
+import phoneImage from './assets/mobile.png'
 import backgroundImage from './assets/image202.png'
 
 const GuideMain = () => {
@@ -52,7 +52,7 @@ const GuideMain = () => {
 
 
 
-        <div className={`${styles.step} ${styles.secondCard}`} style={{ gridArea: 'step4' }}>
+        <div className={`${styles.step} ${styles.fourthCard}`} style={{ gridArea: 'step4' }}>
           <div className={styles.number}>4</div>
           <div className={styles.stepText}>
             <h2>Get Help</h2>
