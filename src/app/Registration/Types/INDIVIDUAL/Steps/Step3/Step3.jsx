@@ -1,4 +1,4 @@
-// src/app/Registration/components/Step2/Step2.jsx
+// src/app/Registration/components/Step3/Step3.jsx
 import React from "react";
 import StepUploadDocuments from "@/app/Registration/components/StepUploadDocuments/StepUploadDocuments";
 
@@ -16,7 +16,7 @@ const Step3 = () => {
           validation: { required: "Preferred Location is required" }
         },
         {
-          name: "Vehicle Make",
+          name: "VehicleMake",
           label: "Vehicle Make",
           type: "text",
           validation: { required: "Vehicle Make is required" }
@@ -28,7 +28,8 @@ const Step3 = () => {
         },
         {
           name: "acceptTerms",
-          label: "I Confirm that I have read and accept the terms and conditions",
+          label:
+            "I Confirm that I have read and accept the terms and conditions",
           type: "checkbox",
           validation: { required: "You must accept the terms" }
         }

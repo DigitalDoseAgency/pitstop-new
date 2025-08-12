@@ -18,12 +18,21 @@ const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLab
   const getFormData = useRegistrationStore((state) => state.getFormData);
 
   const handleFormSubmit = (data) => {
-    const formattedData = { ...data };
+    const formattedData = {};
+
+    // Standardize keys to camelCase
+    Object.keys(data).forEach((key) => {
+      const normalizedKey =
+        key.charAt(0).toLowerCase() + key.slice(1).replace(/\s+/g, "");
+      formattedData[normalizedKey] = data[key];
+    });
 
     // Handle file inputs separately
     fields.forEach((field) => {
+      const normalizedKey =
+        field.name.charAt(0).toLowerCase() + field.name.slice(1).replace(/\s+/g, "");
       if (field.type === "file" && data[field.name]?.[0]) {
-        formattedData[field.name] = data[field.name][0];
+        formattedData[normalizedKey] = data[field.name][0];
       }
     });
 
@@ -33,14 +42,12 @@ const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLab
     // Check if this is the second-last step
     if (currentStep === totalSteps - 1) {
       const allData = getFormData(type);
-      console.log("🚀 Collected form data before final submit:", allData);
-      console.log("📍 Registration Type:", type);
-      console.log("📍 Current Step:", currentStep, "/", totalSteps);
+      console.log("🚀 Clean form data:", allData);
     }
 
-    // Move to next step
     nextStep();
   };
+
 
   const handleFileChange = (e, fieldName) => {
     const file = e.target.files?.[0];
