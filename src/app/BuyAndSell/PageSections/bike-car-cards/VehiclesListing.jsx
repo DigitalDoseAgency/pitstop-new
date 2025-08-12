@@ -236,7 +236,7 @@ const VehiclesListing = ({activeTab}) => {
                             {CarData.map((car) => (
                                 <BuyAndSellCard
                                     key={car.id}
-                                    vehicleImg={car.vehicleImg}
+                                    // vehicleImg={car.vehicleImg}
                                     vehicleName={car.vehicleName}
                                     manufactureYear={car.manufactureYear}
                                     kilometers={car.kilometers}

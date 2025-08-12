@@ -1,0 +1,107 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2% 3%;
+  background-color: #f9f9f9;
+  margin-top: 5%;
+}
+
+.mainHeading {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.subHeading {
+  text-align: left;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.inputGroup input,
+.select {
+  padding: 0.75rem;
+  border: 1px solid #f5b301;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background-color: white;
+  outline: none;
+}
+
+/* 🔥 Unified focus style */
+.inputGroup input:focus,
+.select:focus {
+  border-color: #f5b301;
+  box-shadow: 0 0 0 2px rgba(245, 179, 1, 0.2);
+}
+
+.error {
+  position: absolute;
+  bottom: -1.2rem;
+  left: 0;
+  font-size: 0.75rem;
+  color: red;
+}
+
+.submitBtn {
+  width: 25%;
+  grid-column: span 2;
+  padding: 0.75rem;
+  background: #f5b301;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  justify-self: center !important;
+}
+
+.otpPopup {
+  position: fixed;
+  top: 80%;
+  transform: translate(-50%, -50%);
+  background: var(--color-primary);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M0%200l5%206%205-6z'%20fill%3D'%23f5b301'%20/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px 6px;
+}
+
+@media (max-width: 768px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .submitBtn {
+    grid-column: span 1;
+  }
+}

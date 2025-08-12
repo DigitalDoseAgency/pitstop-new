@@ -1,0 +1,74 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2% 3%;
+  background-color: #f9f9f9;
+  margin-top: 5%;
+}
+
+.mainHeading {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.subHeading {
+  text-align: left;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  /* justify-content: center;
+  align-items: center; */
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.optionBtn {
+  display: inline-block; /* ensures width fits content */
+  padding: 0.75rem 1rem; /* horizontal padding for breathing space */
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ece8e8;
+  transition: all 0.2s ease-in-out;
+  color: #424242;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap; /* prevents wrapping */
+}
+
+.optionBtn:hover {
+  background: rgba(245, 179, 1, 0.1);
+}
+
+.selected {
+  background: #f4b52080;
+  color: #424242;
+}
+
+.submitBtn {
+  width: 25%;
+  padding: 0.75rem;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  align-self: center !important;
+}
+
+@media (max-width: 768px) {
+  .optionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

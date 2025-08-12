@@ -1,27 +1,31 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import style from './AfterLogin.module.css';
 import { FaHeart, FaBell, FaFileInvoiceDollar } from 'react-icons/fa';
-import { RiHeartAddLine } from "react-icons/ri";
-import AuthFlow from '../../../app/AuthFlow/AuthFlow';
+import { useRouter } from 'next/navigation';
 
-const AfterLogin = () => {
-  const [showPopup, setShowPopup] = useState(false);
+const AfterLogin = ({ closeNavbarSection, openLoginPopup }) => {
+  const router = useRouter()
+
+  const navigateToTow = () => {
+    router.push('/Registration?type=towPartner'); // match store key exactly
+    closeNavbarSection();
+  };
+
+  const navigateToBusiness = () => {
+    router.push('/Registration?type=business');
+    closeNavbarSection();
+  };
+
 
   return (
     <div className={style.AfterLogin}>
       <button
         className={style.loginBtn}
-        onClick={() => setShowPopup(true)}
+        onClick={openLoginPopup}
       >
-        LOGIN IN/ SIGN UP
+        LOGIN IN / SIGN UP
       </button>
-
-      {showPopup && (
-        <div className={style.popupContainer}>
-          <AuthFlow onClose={() => setShowPopup(false)} />
-        </div>
-      )}
 
       <div className={style.optionsBox}>
         <div className={style.option}>
@@ -39,8 +43,8 @@ const AfterLogin = () => {
       </div>
 
       <ul className={style.linkList}>
-        <li>Register as tow <span>&gt;</span></li>
-        <li>Register your Business <span>&gt;</span></li>
+        <li onClick={navigateToTow}>Register as tow <span>&gt;</span></li>
+        <li onClick={navigateToBusiness}>Register your Business <span>&gt;</span></li>
         <li>Membership <span>&gt;</span></li>
         <li>Term and Conditions <span>&gt;</span></li>
         <li>FAQ <span>&gt;</span></li>
