@@ -14,7 +14,7 @@ const DEFAULT_FORM = {
     otp: "",
     otpVerified: false,
     // Step 2
-    services: [],
+    services: '',
     // Step 3
     preferredLocation: "",
     profilePicture: null,
@@ -24,7 +24,7 @@ const DEFAULT_FORM = {
 
   business: {
     // Step 1
-    businessName: "Saurabh",
+    businessName: "",
     contactPerson: "",
     mobileNumber: "",
     email: "",
@@ -32,7 +32,7 @@ const DEFAULT_FORM = {
     otp: "",
     otpVerified: false,
     // Step 2
-    services: [],
+    services: '',
     // Step 3 (compliance)
     tradeLicense: null,
     companyLogo: null,

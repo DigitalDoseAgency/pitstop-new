@@ -24,13 +24,13 @@ export default function Business() {
       {/* <ProgressBar /> */}
       {stepComponents[currentStep - 1]}
 
-      <div style={{ marginTop: "20px" }}>
+      {/* <div style={{ marginTop: "20px" }}>
         {currentStep > 1 && <button onClick={prevStep}>Back</button>}
         {currentStep < stepComponents.length && <button onClick={nextStep}>Next</button>}
         {currentStep === stepComponents.length && (
           <button onClick={() => alert("Submitting...")}>Submit</button>
         )}
-      </div>
+      </div> */}
     </div>
   );
 }

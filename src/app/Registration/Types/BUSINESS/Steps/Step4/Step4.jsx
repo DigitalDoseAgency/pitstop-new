@@ -29,6 +29,7 @@ const Step4 = () => {
           name: "GaragePhotos  ",
           label: "Garage Photos  ",
           type: "file",
+          multiple: true,
           validation: { required: "You must accept the terms" }
         },
         {
