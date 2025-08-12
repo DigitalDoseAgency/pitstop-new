@@ -5,6 +5,7 @@ import useRegistrationStore from "@/store/registrationStore";
 import { HiOutlineUpload } from "react-icons/hi";
 
 import style from "./stepUploadDocuments.module.css";
+import ProgressBar from "../ProgessBar/ProgressBar";
 
 const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLabel }) => {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -12,17 +13,32 @@ const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLab
 
   const saveStepData = useRegistrationStore((state) => state.saveStepData);
   const nextStep = useRegistrationStore((state) => state.nextStep);
+  const currentStep = useRegistrationStore((state) => state.currentStep);
+  const totalSteps = useRegistrationStore((state) => state.totalSteps);
+  const getFormData = useRegistrationStore((state) => state.getFormData);
 
   const handleFormSubmit = (data) => {
     const formattedData = { ...data };
 
+    // Handle file inputs separately
     fields.forEach((field) => {
       if (field.type === "file" && data[field.name]?.[0]) {
         formattedData[field.name] = data[field.name][0];
       }
     });
 
+    // Save step data
     saveStepData(type, formattedData);
+
+    // Check if this is the second-last step
+    if (currentStep === totalSteps - 1) {
+      const allData = getFormData(type);
+      console.log("🚀 Collected form data before final submit:", allData);
+      console.log("📍 Registration Type:", type);
+      console.log("📍 Current Step:", currentStep, "/", totalSteps);
+    }
+
+    // Move to next step
     nextStep();
   };
 
@@ -39,6 +55,8 @@ const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLab
   return (
     <div className={style.container}>
       {heading && <h1 className={style.mainHeading}>{heading}</h1>}
+      <ProgressBar />
+
       {subHeading && <p className={style.subHeading}>{subHeading}</p>}
 
       <form onSubmit={handleSubmit(handleFormSubmit)} className={style.form}>
@@ -80,9 +98,7 @@ const StepUploadDocuments = ({ type, heading, subHeading, fields = [], submitLab
                       accept={field.accept || undefined}
                       {...register(field.name, field.validation || {})}
                       className={style.fileInput}
-                      onChange={(e) => {
-                        handleFileChange(e, field.name);
-                      }}
+                      onChange={(e) => handleFileChange(e, field.name)}
                     />
                     <span className={style.fileName}>
                       {fileNames[field.name] || ""}

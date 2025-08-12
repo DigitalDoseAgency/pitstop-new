@@ -9,6 +9,8 @@ import Step2 from "./Steps/Step2/Step2";
 import Step3 from "./Steps/Step3/Step3";
 import Step4 from "./Steps/Step4/Step4";
 
+import style from './individual.module.css'
+
 export default function Individual() {
   const { currentStep, registrationType, nextStep, prevStep } = useRegistrationStore();
 
@@ -20,31 +22,14 @@ export default function Individual() {
   const stepComponents = [<Step1 />, <Step2 />, <Step3 />, <Step4 />];
 
   return (
-    <div>
+    <div className={style.individualSection}>
       {/* Progress Bar */}
-      <ProgressBar />
+     
 
       {/* Render the current step */}
       {stepComponents[currentStep - 1]}
 
-      {/* Navigation buttons */}
-      <div style={{ marginTop: "20px" }}>
-        {/* {currentStep > 1 && (
-          <button onClick={prevStep} style={{ marginRight: "10px" }}>
-            Back
-          </button>
-        )}
-        {currentStep < stepComponents.length && (
-          <button onClick={nextStep}>
-            Next  
-          </button>
-        )} */}
-        {currentStep === stepComponents.length && (
-          <button onClick={() => alert("Submitting...")}>
-            Submit
-          </button>
-        )}
-      </div>
+    
     </div>
   );
 }

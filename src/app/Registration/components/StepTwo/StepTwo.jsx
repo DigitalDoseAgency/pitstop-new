@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import style from "./stepTwo.module.css";
 import useRegistrationStore from "@/store/registrationStore";
+import ProgressBar from "../ProgessBar/ProgressBar";
 
 const StepTwo = ({ heading, subHeading, options = [], submitLabel }) => {
   const registrationType = useRegistrationStore(state => state.registrationType);
@@ -28,6 +29,7 @@ const StepTwo = ({ heading, subHeading, options = [], submitLabel }) => {
   return (
     <div className={style.container}>
       {heading && <h1 className={style.mainHeading}>{heading}</h1>}
+      <ProgressBar />
       {subHeading && <p className={style.subHeading}>{subHeading}</p>}
 
       <form onSubmit={handleSubmit} className={style.form}>

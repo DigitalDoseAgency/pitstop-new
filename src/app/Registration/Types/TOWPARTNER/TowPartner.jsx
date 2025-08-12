@@ -22,7 +22,7 @@ export default function TowPartner() {
   return (
     <div>
       {/* Progress Bar */}
-      <ProgressBar />
+      {/* <ProgressBar /> */}
 
       {/* Render the current step */}
       {stepComponents[currentStep - 1]}
@@ -39,11 +39,11 @@ export default function TowPartner() {
             Next
           </button>
         )} */}
-        {currentStep === stepComponents.length && (
+        {/* {currentStep === stepComponents.length && (
           <button onClick={() => alert("Submitting...")}>
             Submit
           </button>
-        )}
+        )} */}
       </div>
     </div>
   );

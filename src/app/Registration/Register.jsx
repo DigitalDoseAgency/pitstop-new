@@ -1,16 +1,30 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import useRegistrationStore from "../../store/registrationStore"
 import style from './register.module.css'
 
 const Register = () => {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const type = searchParams.get('type') // ✅ Extract query param
+
   const { registrationType, stepsConfig, setRegistrationType } = useRegistrationStore()
   const [selectedType, setSelectedType] = useState(registrationType || "")
-
   const types = Object.keys(stepsConfig)
+
+  useEffect(() => {
+    if (type) {
+      console.log('Auto-selecting:', type);
+      setSelectedType(type); // use as-is
+      setRegistrationType(type);
+    } else {
+      // Clear selection if no type in query
+      setSelectedType("");
+      setRegistrationType("");
+    }
+  }, [type, setRegistrationType]);
 
   const handleNext = () => {
     if (!selectedType) return
@@ -26,8 +40,8 @@ const Register = () => {
       case 'business':
         router.push('/Registration/Types/BUSINESS')
         break
-      case 'towPartner':
-        router.push('/Registration/Types/TOWPARTNER') 
+      case 'towpartner': // ✅ lowercase to match .toLowerCase() earlier
+        router.push('/Registration/Types/TOWPARTNER')
         break
       default:
         break
@@ -37,7 +51,7 @@ const Register = () => {
   return (
     <main className={style.registerMainPage}>
       <div className={style.registerSection}>
-        
+
         {/* Left Image Section */}
         <section className={style.imageSection}>
           <Image src='/RegisterAssets/Frame 2087327278.png' alt='formImg' width={250} height={350} className={style.registerImg} />
@@ -68,7 +82,6 @@ const Register = () => {
             NEXT
           </button>
         </section>
-
       </div>
     </main>
   )

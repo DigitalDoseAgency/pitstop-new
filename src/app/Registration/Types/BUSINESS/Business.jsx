@@ -21,7 +21,7 @@ export default function Business() {
 
   return (
     <div>
-      <ProgressBar />
+      {/* <ProgressBar /> */}
       {stepComponents[currentStep - 1]}
 
       <div style={{ marginTop: "20px" }}>

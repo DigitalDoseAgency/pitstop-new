@@ -1,6 +1,7 @@
 'use client'; import React from "react";
 import style from "./finalStep.module.css";
 import useRegistrationStore from "@/store/registrationStore";
+import ProgressBar from "../ProgessBar/ProgressBar";
 
 const FinalStep = ({ heading, subHeading, message, buttonLabel, onButtonClick }) => {
     const registrationType = useRegistrationStore(state => state.registrationType);
@@ -19,6 +20,7 @@ const FinalStep = ({ heading, subHeading, message, buttonLabel, onButtonClick })
     return (
         <div className={style.container}>
             {heading && <h1 className={style.mainHeading}>{heading}</h1>}
+            <ProgressBar />
 
             <div className={style.greetings}>
                 {subHeading && <h2 className={style.subHeading}>{subHeading}</h2>}

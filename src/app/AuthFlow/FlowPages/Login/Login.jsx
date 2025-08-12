@@ -6,6 +6,8 @@ import { RxCrossCircled } from "react-icons/rx";
 import { FaGoogle, FaApple } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
+import { useRouter } from "next/navigation";
+
 import style from './login.module.css';
 
 const Login = ({ onClose, onNext }) => {
@@ -21,6 +23,11 @@ const Login = ({ onClose, onNext }) => {
     onNext();
   };
 
+  const router = useRouter();
+  const goToPage = () => {
+    router.push("/Registration");
+    onClose()
+  };
   return (
     <div className={style.overlay}>
       <div className={style.loginPopUp}>
@@ -90,7 +97,7 @@ const Login = ({ onClose, onNext }) => {
               </div>
 
               <div className={style.registerText}>
-                Don’t have an account? <span>Register</span>
+                Don’t have an account? <span onClick={goToPage} >Register</span>
               </div>
             </form>
           </div>

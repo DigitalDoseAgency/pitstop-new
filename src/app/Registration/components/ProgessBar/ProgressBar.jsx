@@ -15,38 +15,41 @@ const ProgressBar = () => {
       {/* Desktop View - Steps */}
       <div className={style.desktopProgress}>
         {steps.map((label, index) => {
-          const stepNumber = index + 1;
-          const isActive = stepNumber === currentStep;
-          const isCompleted = stepNumber < currentStep;
+  const stepNumber = index + 1;
+  const isActive = stepNumber === currentStep;
+  const isCompleted = stepNumber < currentStep;
 
-          return (
-            <div className={style.stepWrapper} key={index}>
-              <div
-                className={`${style.circle} ${
-                  isActive ? style.active : isCompleted ? style.completed : ""
-                }`}
-              >
-                {stepNumber}
-              </div>
+  return (
+    <React.Fragment key={index}>
+      <div className={style.stepWrapper}>
+        <div
+          className={`${style.circle} ${
+            isActive ? style.active : isCompleted ? style.completed : ""
+          }`}
+        >
+          {stepNumber}
+        </div>
+        <span
+          className={`${style.label} ${
+            isActive ? style.activeLabel : ""
+          }`}
+        >
+          {label}
+        </span>
+      </div>
 
-              <span
-                className={`${style.label} ${
-                  isActive ? style.activeLabel : ""
-                }`}
-              >
-                {label}
-              </span>
+      {/* Only render line BETWEEN steps */}
+      {/* {index < steps.length - 1 && (
+        <div
+          className={`${style.line} ${
+            isCompleted ? style.completedLine : ""
+          }`}
+        ></div>
+      )} */}
+    </React.Fragment>
+  );
+})}
 
-              {index < steps.length - 1 && (
-                <div
-                  className={`${style.line} ${
-                    isCompleted ? style.completedLine : ""
-                  }`}
-                ></div>
-              )}
-            </div>
-          );
-        })}
       </div>
 
       {/* Mobile View - Percentage Bar */}

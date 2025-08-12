@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import style from './stepOne.module.css';
 import useRegistrationStore from "@/store/registrationStore";
+import ProgressBar from "../ProgessBar/ProgressBar";
 
 const StepOne = ({ heading, subHeading, fields = [], submitLabel }) => {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -47,7 +48,9 @@ const StepOne = ({ heading, subHeading, fields = [], submitLabel }) => {
 
   return (
     <div className={style.container}>
+
       {heading && <h1 className={style.mainHeading}>{heading}</h1>}
+      <ProgressBar />
       {subHeading && <p className={style.subHeading}>{subHeading}</p>}
 
       <form onSubmit={handleSubmit(handleFormSubmit)} className={style.form}>

@@ -1,7 +1,9 @@
 .container {
-  max-width: 700px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2% 3%;
+  background-color: #F9F9F9;
+  margin-top: 5%;
 }
 
 .mainHeading {
@@ -60,6 +62,7 @@
 }
 
 .submitBtn {
+  width: 25%;
   grid-column: span 2;
   padding: 0.75rem;
   background: #f5b301;
@@ -67,6 +70,8 @@
   border-radius: 4px;
   font-weight: bold;
   cursor: pointer;
+  justify-self: center !important;
+
 }
 
 .select {
