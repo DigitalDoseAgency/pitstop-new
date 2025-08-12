@@ -1,0 +1,96 @@
+/* successful.module.css */
+
+.overlay {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.loginPopUp {
+  display: flex;
+  width: 70%;
+  height: 85vh;
+  overflow: hidden;
+  background-image: url("/AuthAssets/bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.SuccessfulContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column !important;
+  padding-top: 5%;
+  position: relative;
+}
+
+.SuccessfulLogo {
+  width: 201px;
+  height: auto;
+  margin-bottom: 10%;
+}
+
+.successBadge {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  gap: 10px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.checkIcon {
+  color: #f4b520;
+  font-size: 28px;
+}
+
+.successText {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+}
+
+.carIconWrapper {
+  margin-top: 40px;
+}
+
+.carIcon {
+  font-size: 50px;
+  color: #f4b520;
+  animation: carBounce 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px #f4b520;
+  }
+  to {
+    box-shadow: 0 0 20px #f4b520, 0 0 30px #ffcc3d;
+  }
+}
+
+@keyframes carBounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

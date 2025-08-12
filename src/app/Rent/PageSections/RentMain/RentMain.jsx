@@ -1,11 +1,14 @@
 'use client'
 import React, { useState } from 'react';
 import styles from './rentMain.module.css'; // Import App-specific styles
-
+import RentCard from '@/components/ResuableCards/RentCard/RentCard';
 
 // Main App component
 const App = () => {
   const [activeTab, setActiveTab] = useState('Self'); // State for "Self" vs "Driver" tab
+
+  // Create a mock array of 6 items to loop through for the cards
+  const cars = [1, 2, 3, 4, 5, 6];
 
   return (
     <div className={styles.appContainer}>
@@ -32,7 +35,7 @@ const App = () => {
             </button>
           </div>
           <h2 className={styles.heading}>
-          <span className={styles.highlightText}>Book</span>   your car or bike instantly with ease.
+            <span className={styles.highlightText}>Book</span> your car or bike instantly with ease.
           </h2>
         </div>
 
@@ -40,8 +43,12 @@ const App = () => {
         <div className={styles.tabContent}>
           {activeTab === 'Self' && (
             <div className={styles.tabPane}>
-              <p>This is the content for Self-Drive options. Here you would list cars available for self-driving.</p>
-              {/* Add your self-drive specific cards/content here */}
+              {/* Use a loop to render 6 cards with 3 in each row */}
+              <div className={styles.cardsGrid}>
+                {cars.map((car, index) => (
+                  <RentCard key={index} />
+                ))}
+              </div>
             </div>
           )}
           {activeTab === 'Driver' && (
@@ -52,8 +59,6 @@ const App = () => {
           )}
         </div>
       </div>
-
-    
     </div>
   );
 };

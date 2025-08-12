@@ -1,0 +1,185 @@
+.rentCard {
+  width: 272px;
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #d6d6d6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rentCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.cardImgContainer {
+  width: 100%;
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.cardContentContainer {
+  width: 100%;
+  height: 50%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 22px 22px 0 0;
+  border-top: 2px solid #f8b920;
+  padding-bottom: 5px;
+}
+
+.addToFavIcon,
+.addToFavIconActive {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.addToFavIcon {
+  color: #4c4c4c;
+}
+
+.addToFavIconActive {
+  color: red;
+}
+
+.cardHeading {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardContentContainer h1 {
+  color: black;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+.carInfo {
+  width: 98%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+  font-size: 12px;
+  color: #424242;
+  font-weight: 500;
+  margin-top: 5px;
+  flex-wrap: wrap;
+  padding: 0px 2px;
+  font-family: "Nunito", sans-serif;
+}
+
+.carInfo span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #333;
+}
+
+.dot {
+  font-size: 12px;
+  color: #999;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.owner {
+  width: 98%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 5px;
+  font-size: 12px;
+  margin-top: 5px;
+  color: #424242;
+  font-weight: 500;
+  padding: 0 6px;
+  font-family: "Nunito", sans-serif;
+}
+.infoIcons {
+  font-size: 15px;
+  color: #f4b420b6;
+}
+.bottomRow {
+  width: 98%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  padding: 0 6px;
+  gap: 10px;
+}
+
+.bottomRow h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #424242;
+}
+.bottomRow h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: #2f2f2f;
+}
+
+.bottomRow button {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8b920;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pricesBox {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.pricesBox span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #e2e2e299;
+  background-color: #7979790d;
+  padding: 1px 20px;
+  border-radius: 10px;
+}
+
+.ArrowIcon{
+    font-size: 18px;
+}
