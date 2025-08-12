@@ -1,7 +1,8 @@
 .list-my-vehicle-section {
-  width: 100%;
+  width: 100vw;
   height: 850px;
-
+  margin: 0;
+  padding: 0;
 }
 
 .backgroundSvg {
@@ -221,6 +222,13 @@
 }
 
 @media (max-width: 786px) {
+  .list-my-vehicle-section {
+    height: 700px;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+  }
+  
   .heading-section {
     display: none;
   }
@@ -231,6 +239,8 @@
   .heading-section-mobile {
     display: block;
     margin-bottom: 15px;
+    width: 100vw;
+    text-align: center;
   }
 
   .heading-section-mobile h2 {
@@ -240,10 +250,13 @@
 
   #form-container {
     flex-direction: column;
+    width: 100vw;
+    padding: 0 20px;
   }
 
   .form-card {
-    width: 310px;
+    width: calc(100vw - 40px);
+    max-width: 350px;
     height: 737px;
     background-color: white;
     display: flex;
@@ -252,14 +265,15 @@
     align-items: center;
     border-radius: 20px;
     position: relative;
-    /* bottom: px; */
     top: -150px;
     left: 0px;
     bottom: 500px;
+    margin: 0 auto;
   }
 
   .input-group {
-    width: 306px;
+    width: calc(100% - 40px);
+    max-width: 306px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -270,18 +284,21 @@
   .divider div {
     margin-top: 20px;
     height: 1px;
-    width: 270px;
+    width: calc(100% - 40px);
+    max-width: 270px;
     background-color: #696969;
   }
 
   .list-btn {
-    width: 306px;
+    width: calc(100% - 40px);
+    max-width: 306px;
   }
 
   .heading-and-from {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100vw;
   }
 
   .toggle-container button {
@@ -300,7 +317,8 @@
     height: 38px;
   }
   .list-btn {
-    width: 330px;
+    width: calc(100% - 40px);
+    max-width: 330px;
     height: 42px;
     font-size: 16px;
   }
@@ -315,10 +333,6 @@
     height: 35px;
     font-size: 12px;
     font-weight: 600;
-  }
-
-  .list-my-vehicle-section {
-    height: 700px;
   }
 }
 

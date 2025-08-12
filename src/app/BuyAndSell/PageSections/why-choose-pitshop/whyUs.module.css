@@ -1,0 +1,311 @@
+.whyUs-section {
+  background-color: #090909;
+  width: 100vw;
+  min-height: 900px; /* Increased to accommodate larger elements */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  margin: 0;
+}
+
+.main-heading-why {
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.car-animation {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px; /* Increased max-width */
+}
+
+.circle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-svg {
+  width: 650px; /* Increased from 500px */
+  height: 650px; /* Increased from 500px */
+  position: relative;
+  z-index: 1;
+}
+
+.inner-circle-svg {
+  width: 450px; /* Increased from 350px */
+  height: 450px; /* Increased from 350px */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.iSportsCar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s ease;
+  z-index: 3;
+  cursor: pointer;
+  width: 220px; /* Increased from default size */
+  height: 300px; /* Increased from default size */
+}
+
+.four-reasons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; /* Increased from 700px */
+  height: 900px; /* Increased from 700px */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0;
+  z-index: 4;
+}
+
+.reason {
+  width: 200px; /* Keep text circles the same size */
+  height: 200px; /* Keep text circles the same size */
+  background-color: #ffffff;
+  border: 2px solid #f4b520;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.reason:nth-child(1) {
+  justify-self: end;
+  align-self: end;
+  margin-right: 100px; /* Increased margin to accommodate larger circles */
+  margin-bottom: 100px; /* Increased margin to accommodate larger circles */
+}
+
+.reason:nth-child(2) {
+  justify-self: start;
+  align-self: end;
+  margin-left: 100px; /* Increased margin to accommodate larger circles */
+  margin-bottom: 100px; /* Increased margin to accommodate larger circles */
+}
+
+.reason:nth-child(3) {
+  justify-self: end;
+  align-self: start;
+  margin-right: 100px; /* Increased margin to accommodate larger circles */
+  margin-top: 100px; /* Increased margin to accommodate larger circles */
+}
+
+.reason:nth-child(4) {
+  justify-self: start;
+  align-self: start;
+  margin-left: 100px; /* Increased margin to accommodate larger circles */
+  margin-top: 100px; /* Increased margin to accommodate larger circles */
+}
+
+.reason.selected {
+  border: 4px solid #f4b520;
+  box-shadow: 0 0 20px rgba(244, 181, 32, 0.3);
+  transform: scale(1.05);
+}
+
+.reason h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4b520;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.reason p {
+  font-size: 12px;
+  font-weight: 400;
+  color: #424242;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Rotation classes for sports car */
+.left-top {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.right-top {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.left-bottom {
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.right-bottom {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .main-heading-why {
+    font-size: 36px;
+  }
+  
+  .circle-svg {
+    width: 500px; /* Adjusted for tablet */
+    height: 500px;
+  }
+  
+  .inner-circle-svg {
+    width: 350px; /* Adjusted for tablet */
+    height: 350px;
+  }
+
+  .iSportsCar {
+    width: 100px; /* Adjusted for tablet */
+    height: 50px;
+  }
+  
+  .four-reasons {
+    width: 700px; /* Adjusted for tablet */
+    height: 700px;
+  }
+  
+  .reason {
+    width: 160px;
+    height: 160px;
+  }
+
+  .reason:nth-child(1),
+  .reason:nth-child(2),
+  .reason:nth-child(3),
+  .reason:nth-child(4) {
+    margin: 75px; /* Adjusted margins for tablet */
+  }
+  
+  .reason h1 {
+    font-size: 14px;
+  }
+  
+  .reason p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 786px) {
+  .whyUs-section {
+    min-height: 600px;
+    padding: 40px 20px;
+    width: 100vw;
+    margin: 0;
+  }
+  
+  .main-heading-why {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+  
+  .car-animation {
+    flex-direction: column;
+    gap: 30px;
+    width: 100vw;
+  }
+  
+  .circle {
+    order: 2;
+  }
+  
+  .circle-svg {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .inner-circle-svg {
+    display: none;
+  }
+  
+  .iSportsCar {
+    position: static;
+    transform: none;
+    width: 60px;
+    height: 30px;
+  }
+  
+  .four-reasons {
+    position: static;
+    transform: none;
+    width: 100vw;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    order: 1;
+    max-width: calc(100vw - 40px);
+    padding: 0 20px;
+  }
+  
+  .reason {
+    width: 100%;
+    height: 80px;
+    border-radius: 12px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 15px;
+    margin: 0 !important;
+  }
+  
+  .reason h1 {
+    font-size: 12px;
+    margin-right: 10px;
+    min-width: 100px;
+    text-align: left;
+  }
+  
+  .reason p {
+    font-size: 10px;
+    text-align: left;
+  }
+  
+  /* Reset rotation on mobile */
+  .left-top,
+  .right-top,
+  .left-bottom,
+  .right-bottom {
+    transform: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .four-reasons {
+    max-width: 280px;
+  }
+  
+  .reason {
+    padding: 12px;
+  }
+  
+  .reason h1 {
+    font-size: 11px;
+    min-width: 90px;
+  }
+  
+  .reason p {
+    font-size: 9px;
+  }
+}

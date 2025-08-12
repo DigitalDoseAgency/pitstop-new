@@ -3,13 +3,12 @@ import React, { useState } from 'react'
 import Image from 'next/image';
 import styles from './carListing.module.css'
 import ArrowRight from '../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
-import searchIcon from '../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
 import DownArrow from '../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
 import filterLogo from '../../../../../public/BuyAndSellAssets/Car-listings/filterLogo.svg'
-import GoldenDownArrow from '../../../../../public/BuyAndSellAssets/Car-listings/GoldenDownArrow.svg'
 import SidebarFilter from '@/components/SidebarFilter/SidebarFilter';
 import SortByComponent from '@/components/sortBy/SortByComponent';
 import VehiclesListing from '../bike-car-cards/VehiclesListing';
+
 const CarListing = () => {
     const [activeTab, setActiveTab] = useState("Cars");
     const [selectedFilter, setSelectedFilter] = useState("");
@@ -18,6 +17,20 @@ const CarListing = () => {
     const handleSortBy = () => {
         setToggleSortBy(!toggleSortBy)
     }
+
+    // Search Icon SVG Component
+    const SearchIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+    );
+
+    // Filter/Sort Icon SVG Component
+    const FilterIcon = () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12H18M3 6H21M9 18H15" stroke="#F4B520" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+    );
 
     return (
         <>
@@ -41,7 +54,7 @@ const CarListing = () => {
 
                             <div className={styles.inputContainer2}>
                                 <span className={styles.searchIconBox}>
-                                    <Image className={styles.searchIcon2} src={searchIcon} alt="searchIcon" />
+                                    <SearchIcon />
                                 </span>
                                 <input
                                     className={styles.input2}
@@ -73,7 +86,7 @@ const CarListing = () => {
                     <div className={styles.searchBox}>
                         <input type="text" placeholder="Find Your Dream car" />
                         <button className={styles.searchBtn}>
-                            <img src={searchIcon} alt="Search" />
+                            <SearchIcon />
                         </button>
                     </div>
                     <div className={styles.tabToggle}>
@@ -95,7 +108,7 @@ const CarListing = () => {
                 <div className={styles.mobileVehicleFilterPanel}>
                     <div className={selectedFilter === 'filter' ? styles.selected : ''}
                         onClick={() => setSelectedFilter('filter')} >
-                        <span><img src={filterLogo} alt="filterLogo" /></span>
+                        <span><Image src={filterLogo} alt="filterLogo" /></span>
                         <h5>Filters</h5>
                     </div>
                     <div className={selectedFilter === 'condition' ? styles.selected : ''}
@@ -129,7 +142,7 @@ const CarListing = () => {
                     </div>
                     <button className={`${styles.sortBy} ${toggleSortBy ? styles.SortByBtnAnimation : ""}`} onClick={handleSortBy}>
                         <h4>Sort By</h4>
-                        <img src={GoldenDownArrow} alt="DownArrow" />
+                        <FilterIcon />
                     </button>
                 </div>
                 
