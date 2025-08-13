@@ -33,19 +33,20 @@ const Register = () => {
     setRegistrationType(selectedType)
 
     // Redirect to its form flow page
-    switch (selectedType) {
+    switch (selectedType.toLowerCase()) {
       case 'individual':
         router.push('/Registration/Types/INDIVIDUAL')
         break
       case 'business':
         router.push('/Registration/Types/BUSINESS')
         break
-      case 'towpartner': // ✅ lowercase to match .toLowerCase() earlier
+      case 'towpartner':
         router.push('/Registration/Types/TOWPARTNER')
         break
       default:
         break
     }
+
   }
 
   return (
