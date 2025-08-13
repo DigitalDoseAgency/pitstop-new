@@ -1,6 +1,12 @@
 import React from 'react';
 import styles from './Rentdetails.module.css';
 import RentCard from '@/components/ResuableCards/RentCard/RentCard';
+import { IoLocationSharp } from "react-icons/io5";
+import { BsFillFuelPumpFill } from "react-icons/bs";
+import { TbAutomaticGearboxFilled } from "react-icons/tb";
+import { RiStarSFill } from "react-icons/ri";
+import { FaRegCircleCheck } from "react-icons/fa6";
+import { IoHourglassOutline } from "react-icons/io5";
 
 const Rentdetails = ({ onGoBack }) => {
   return (
@@ -28,9 +34,9 @@ const Rentdetails = ({ onGoBack }) => {
           <h1 className={styles.carName}>Rolls Royce Ghost</h1>
         </div>
         <div className={styles.carTags}>
-          <span className={styles.tag}>📍 UAE Dubai</span>
-          <span className={styles.tag}>⛽ Petrol</span>
-          <span className={styles.tag}>⚙️ Automatic</span>
+          <span className={styles.tag}> <IoLocationSharp color="#ffc107"/> UAE Dubai</span>
+          <span className={styles.tag}> <BsFillFuelPumpFill color="#ffc107"/> Petrol</span>
+          <span className={styles.tag}> <TbAutomaticGearboxFilled color="#ffc107"/> Automatic</span>
         </div>
       </div>
 
@@ -44,7 +50,13 @@ const Rentdetails = ({ onGoBack }) => {
             <div className={styles.ratingSummary}>
               <span className={styles.ratingValue}>5.0</span>
               <div className={styles.stars}>
-                <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+<span style={{ display: 'flex', gap: '4px' }}>
+  <RiStarSFill />
+  <RiStarSFill />
+  <RiStarSFill />
+  <RiStarSFill />
+  <RiStarSFill />
+</span>
               </div>
               <p className={styles.basedOn}>Based On 2 Trips</p>
             </div>
@@ -72,14 +84,14 @@ const Rentdetails = ({ onGoBack }) => {
           <div className={styles.section}>
             <h2 className={styles.sectionTitle}>Features & Specs</h2>
             <div className={styles.featuresGrid}>
-              <div className={styles.featureItem}>✅ Spare Tyre</div>
-              <div className={styles.featureItem}>✅ Anti-Lock Braking Systems</div>
-              <div className={styles.featureItem}>✅ ADAS</div>
-              <div className={styles.featureItem}>✅ 2 Side Airbags</div>
-              <div className={styles.featureItem}>✅ 2 Front Airbags</div>
-              <div className={styles.featureItem}>✅ Reverse Camera</div>
-              <div className={styles.featureItem}>✅ Toolkits</div>
-              <div className={styles.featureItem}>✅ Traction Control</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> Spare Tyre</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> Anti-Lock Braking Systems</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> ADAS</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> 2 Side Airbags</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> 2 Front Airbags</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> Reverse Camera</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> Toolkits</div>
+              <div className={styles.featureItem}><FaRegCircleCheck color="#ffc107"/> Traction Control</div>
             </div>
           </div>
         </div>
@@ -129,7 +141,7 @@ const Rentdetails = ({ onGoBack }) => {
       <div className={styles.cancellationAndPolicies}>
         {/* Cancellation process section */}
         <div className={styles.cancellationSection}>
-          <h2 className={styles.sectionTitle}>Cancellation process</h2>
+          <h2 className={styles.sectionTitle}>Cancellation process<IoHourglassOutline color="#ffc107"/></h2>
           <p className={styles.cancellationText}>
             <span className={styles.highlight}>Cancellation Fee:</span> 50% of the trip amount or INR 4000 (whichever is lower)<br />
             <span className={styles.highlight}>Valid Until:</span> 22 Mar 2025, 02:00 AM<br />

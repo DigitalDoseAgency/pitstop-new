@@ -52,7 +52,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .thumbnailImages img {
@@ -60,6 +60,7 @@
   height: 220px;
   border-radius: 8px;
   object-fit: cover;
+  margin-top: 10%;
   border: 2px solid transparent;
   transition: border-color 0.3s ease;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -98,11 +99,13 @@
 }
 
 .tag {
-  background-color: #f0f0f0;
+  background-color: white;
   padding: 8px 15px;
   border-radius: 20px;
   font-size: 0.85em;
   color: #444;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
 }
 
 /* Main Content Layout */
@@ -124,7 +127,7 @@
 
 /* Section Styles */
 .section {
-  background-color: #f9f9f9;
+  background-color: #ffffff;
   padding: 25px;
   border-radius: 10px;
   margin-bottom: 20px;
@@ -134,6 +137,9 @@
 .sectionTitle {
   font-size: 1.3em;
   color: #1a1a1a;
+  display: flex;           /* icon + text ek line me */
+  align-items: center;     /* vertical center alignment */
+  gap: 8px;      
   margin-top: 0;
   margin-bottom: 15px;
   border-bottom: 1px solid #e0e0e0;
@@ -169,7 +175,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
-  background-color: #fff;
+  background-color: #ffff;
   padding: 15px;
   border-radius: 8px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
@@ -202,13 +208,15 @@
 }
 
 .featureItem {
-  background-color: #f0f0f0;
+  background-color: white;
   padding: 10px 15px;
   border-radius: 5px;
   font-size: 0.9em;
   color: #444;
+  display: flex;           /* icon + text ek line me */
+  align-items: center;     /* vertical center alignment */
+  gap: 8px;                /* icon aur text ke beech space */
 }
-
 /* Trip Price Specific Styles */
 .priceDetail {
   display: flex;
@@ -254,7 +262,7 @@
 }
 
 .directionButton {
-  background-color: #f0f0f0;
+  background-color: white;
   color: #1a1a1a;
   padding: 10px 15px;
   border: none;
@@ -267,7 +275,7 @@
 }
 
 .directionButton:hover {
-  background-color: #e0e0e0;
+  background-color: white;
 }
 
 .proceedBookButton {
@@ -331,7 +339,7 @@
   left: 0;
   height: 20px;
   width: 20px;
-  background-color: #e0e0e0;
+  background-color: white;
   border-radius: 4px;
 }
 
@@ -417,7 +425,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #f0f0f0;
+  background-color: white;
   padding: 25px;
   border-radius: 10px;
   margin-top: 20px;
@@ -435,7 +443,7 @@
 .cancellationSection,
 .policiesAgreementSection {
   flex: 1;
-  background-color: #f9f9f9;
+  background-color: white;
   padding: 25px;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
