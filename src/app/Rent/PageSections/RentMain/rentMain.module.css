@@ -117,8 +117,8 @@
 }
 .cardsGrid {
   display: grid; /* Use CSS Grid for the layout */
-  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
-  gap: 1.5rem; /* Add consistent space between cards */
+  grid-template-columns: repeat(4, 1fr); /* 3 cards per row */
+  gap: 1rem; /* Add consistent space between cards */
   max-width: 100%; /* Ensure the grid itself doesn't overflow */
   margin: 0 auto; /* Added to center the grid horizontally */
   justify-items: center; /* Center the items within the grid cells */
