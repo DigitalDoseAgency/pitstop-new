@@ -1,4 +1,5 @@
-import React from 'react';
+"use client";
+import React, { useState } from 'react';
 import styles from './Rentdetails.module.css';
 import RentCard from '@/components/ResuableCards/RentCard/RentCard';
 import { IoLocationSharp } from "react-icons/io5";
@@ -9,10 +10,50 @@ import { FaRegCircleCheck } from "react-icons/fa6";
 import { IoHourglassOutline } from "react-icons/io5";
 
 const Rentdetails = ({ onGoBack }) => {
+  const [location, setLocation] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+
   return (
     <div className={styles.container}>
-      {/* Back button at the top */}
       <button onClick={onGoBack} className={styles.backButton}>&lt; Back to Listings</button>
+
+      <div className={styles.filterContainer}>
+        <div className={styles.filterInputGroup}>
+          <IoLocationSharp color="#ffc107" className={styles.filterIcon} />
+          <input
+            type="text"
+            placeholder="Location"
+            className={styles.filterInput}
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
+        </div>
+        <div className={styles.dateFilterGroup}>
+          <input
+            type="text"
+            onFocus={(e) => e.target.type = 'date'}
+            onBlur={(e) => e.target.type = 'text'}
+            placeholder="Start Date"
+            className={styles.dateInput}
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+          />
+        </div>
+        <div className={styles.dateFilterGroup}>
+          <input
+            type="text"
+            onFocus={(e) => e.target.type = 'date'}
+            onBlur={(e) => e.target.type = 'text'}
+            placeholder="End Date"
+            className={styles.dateInput}
+            value={endDate}
+            onChange={(e) => setEndDate(e.target.value)}
+          />
+        </div>
+      </div>
+
+      {/* Back button at the top */}
 
       {/* Image Gallery Section */}
       <div className={styles.imageGallery}>

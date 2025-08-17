@@ -1,7 +1,7 @@
 /* rentMain.module.css */
 .appContainer {
   min-height: 100vh;
-  background-color: #f3f4f6; /* Equivalent to bg-gray-100 */
+  background-color: white; /* Equivalent to bg-gray-100 */
   font-family: 'Inter', sans-serif; /* Equivalent to font-inter */
 }
 .highlightText {
@@ -52,7 +52,7 @@
 /* Styles for the Self/Driver Toggle Group */
 .toggleGroup {
   display: flex;
-  background-color: #f3f4f6; /* Background for the whole toggle group */
+  background-color: white; /* Background for the whole toggle group */
   border-radius: 0.5rem; /* More rounded corners for the group */
   padding: 0; /* No padding on the group itself */
   border: 1px solid #F4B520; /* Orange border for the group */
@@ -105,9 +105,6 @@
 .tabContent {
   margin-top: 1.5rem; /* Space above tab content */
   background-color: #ffffff;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .tabPane p {
@@ -116,13 +113,14 @@
   line-height: 1.5;
 }
 .cardsGrid {
-  display: grid; /* Use CSS Grid for the layout */
-  grid-template-columns: repeat(4, 1fr); /* 3 cards per row */
-  gap: 1rem; /* Add consistent space between cards */
-  max-width: 100%; /* Ensure the grid itself doesn't overflow */
-  margin: 0 auto; /* Added to center the grid horizontally */
-  justify-items: center; /* Center the items within the grid cells */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 cards per row */
+  column-gap: 5px; /* Horizontal gap between cards */
+  row-gap: 4rem;   /* Vertical gap between rows */
+  max-width: 100%;
+  justify-items: center;
 }
+
 
 @media (max-width: 1024px) {
   .cardsGrid {
