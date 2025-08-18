@@ -6,6 +6,8 @@ import CarSlider from './PageSections/CarSlider/CarSlider'
 import Garage from './PageSections/Garage/Garage'
 import Testimonials from './PageSections/testimonials/testimonials'
 import TopGrade from './PageSections/TopGrade/TopGrade'
+import Faq from './PageSections/faq/faq'
+import 'antd/dist/reset.css'; 
 
 const Home = () => {
     return (
@@ -16,6 +18,7 @@ const Home = () => {
         <CarSlider/>
         <Garage/>
         <TopGrade/>
+        <Faq/>
         {/* <Testimonials/> */}
         </>
     )
