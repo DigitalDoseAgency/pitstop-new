@@ -7,6 +7,10 @@
   color: #fff;
   font-family: 'Plus Jakarta Sans';
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .backgroundImage {
@@ -24,13 +28,13 @@
 }
 
 .findSparePartsContainer {
-  position: relative; 
+  position: relative;
   z-index: 3;
-  top: 8.875rem;
-  left: calc(50% - 623px);
   font-weight: 800;
-  display: inline-block;
-  width: 42.438rem;
+  width: 100%;
+  text-align: center;
+  font-size: 3.25rem;
+  margin-bottom: 1rem;
 }
 
 .carOrBike {
@@ -43,15 +47,51 @@
 }
 
 .fromEnginesToContainer {
-  position: absolute; 
+  position: relative;
   z-index: 3;
-  top: 22rem;
-  left: calc(50% - 620px);
-  right: auto;
   font-size: 2rem;
   font-weight: 600;
   font-family: Nunito;
-  display: inline-block;
-  width: 32.813rem;
-  height: 5.5rem;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .wrapperRectangle479Parent {
+    height: 25rem;
+    padding: 0 1rem;
+  }
+
+  .findSparePartsContainer {
+    font-size: 2rem;
+  }
+
+  .carOrBike {
+    font-size: 2.5rem;
+  }
+
+  .fromEnginesToContainer {
+    font-size: 1.2rem;
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapperRectangle479Parent {
+    height: 20rem;
+    padding: 0 0.5rem;
+  }
+
+  .findSparePartsContainer {
+    font-size: 1.5rem;
+  }
+
+  .carOrBike {
+    font-size: 1.8rem;
+  }
+
+  .fromEnginesToContainer {
+    font-size: 1rem;
+    width: 90%;
+  }
 }

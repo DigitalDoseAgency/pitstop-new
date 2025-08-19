@@ -5,6 +5,7 @@ import Image from "next/image";
 import SidebarFilter from '../../../../components/SidebarFilter/SidebarFilter';
 import { RiArrowDropDownLine } from "react-icons/ri";
 
+import SparePartsCard from '../../../../components/ResuableCards/SparePartsCard/SparePartsCard'; 
 
 const SparePartsMain = () => {
   const [activeToggle, setActiveToggle] = useState('cars');
@@ -12,6 +13,18 @@ const SparePartsMain = () => {
   const [sortOption, setSortOption] = useState('Relevance');
 
   const sortOptions = ['Relevance', 'Price (low to high)', 'Price (high to low)', 'Newest first', 'Oldest first'];
+  
+  const cardsData = [
+    { id: 1 },
+    { id: 2 },
+    { id: 3 },
+    { id: 4 },
+    { id: 5 },
+    { id: 6 },
+    { id: 7 },
+    { id: 8 },
+    { id: 9 }
+  ];
 
   return (
     <div>
@@ -64,6 +77,19 @@ const SparePartsMain = () => {
         </div>
         
         <div className={styles.carCards}>
+          {cardsData.map(card => (
+            <SparePartsCard 
+              key={card.id}
+              image={card.image}
+              title={card.title}
+              price={card.price}
+              condition={card.condition}
+              compatible={card.compatible}
+              location={card.location}
+              dealer={card.dealer}
+              tags={card.tags}
+            />
+          ))}
         </div>
       </div>
 
