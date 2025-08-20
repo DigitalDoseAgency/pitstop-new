@@ -212,3 +212,136 @@
   padding: 0;
   color: #4a4a4a;
 }
+/* Hide some cards on mobile */
+.mobileHidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .centerText {
+    display: none; /* hide text on mobile */
+  }
+  .viewAllButton {
+    display: block; /* button only on mobile */
+    background-color: #f8b920;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobileHidden {
+    display: flex; /* ensure hidden cards reappear on desktop */
+  }
+  .viewAllButton {
+    display: none; /* hide button on desktop */
+  }
+}
+
+@media (max-width: 768px) {
+    .topGradeSection {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .gradeBg {
+        width: 100%;
+        height: auto;
+        padding: 20px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Keep top heading in one row */
+    .topHeading {
+        order: 1;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .topHeading h1 {
+        font-size: 18px;
+        -webkit-text-stroke: 0.8px #f4b520;
+        letter-spacing: 1px;
+        white-space: nowrap; /* prevent breaking */
+    }
+
+
+  .centerText {
+    display: none;
+  }
+
+
+    /* Arrange product cards in 2x2 grid */
+    .TopCards {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        justify-items: center;
+    }
+
+    .PartsSection1 {
+        display: contents; /* disable flex wrapper, grid takes over */
+    }
+
+    .leftCards,
+    .rightCards {
+        display: contents; /* remove nested flex */
+    }
+
+    .oilCard,
+    .oilCard2 {
+        width: 100%;
+        max-width: 160px;
+        height: auto;
+        padding: 10px;
+    }
+
+    .productImg,
+    .productImg2 {
+        width: 100%;
+        height: auto;
+        margin-bottom: 8px;
+    }
+
+    .oilCardContent,
+    .oilCardContent2 {
+        width: 100%;
+        align-items: center;
+    }
+
+    .oilCardContent h1,
+    .oilCardContent h5,
+    .oilCardContent2 h1,
+    .oilCardContent2 h5 {
+        font-size: 13px;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .oilCardLocation,
+    .oilCardLocation2 {
+        display: none;
+    }
+
+    .viewAllButton {
+        order: 4;
+        grid-column: span 2;
+        width: 80%;
+        max-width: 250px;
+        margin: 20px auto 0 auto;
+    }
+}
