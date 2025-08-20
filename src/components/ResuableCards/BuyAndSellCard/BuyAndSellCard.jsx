@@ -25,7 +25,13 @@ const BuyAndSellCard = ({
   return (
     <div className={style.buyAndSellCard}>
       <section className={style.cardImgContainer}>
-        <Image src={vehicleImg} alt="vehicleImg" width={400} height={300} className={style.cardImg} />
+        <Image
+          src={vehicleImg}
+          alt="vehicleImg"
+          fill
+          className={style.cardImg}
+        />
+
         {isFav ? (
           <FaHeart className={style.addToFavIconActive} onClick={onToggleFav} />
         ) : (

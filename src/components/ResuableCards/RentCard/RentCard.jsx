@@ -1,3 +1,4 @@
+"use client"; 
 import React from 'react'
 import { FaRegHeart, FaHeart } from "react-icons/fa6";
 import { BsFillFuelPumpFill } from "react-icons/bs";
@@ -5,6 +6,7 @@ import { GiGearStickPattern } from "react-icons/gi";
 import { IoLocationSharp } from "react-icons/io5";
 import { MdArrowOutward } from "react-icons/md";
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 import style from './rentCard.module.css'
 
@@ -13,14 +15,18 @@ const RentCard = ({
   vehicleName = "Rolls Royce Ghost ",
   manufactureYear = "2016",
   location = "UAE Dubai",
-  fuelType = "Petrol",         // Petrol / Diesel
-  transmission = "Automatic",  // Automatic / Manual
+  fuelType = "Petrol",
+  transmission = "Automatic",
   pricePerDay = "380 AED",
   pricePerWeek = "2500 AED",
-  onViewDetails = () => { },
   isFav = false,
-  onToggleFav = () => { },    // Function passed as prop
+  onToggleFav = () => {},
 }) => {
+  
+  const router = useRouter();
+
+
+
   return (
     <div className={style.rentCard}>
       <section className={style.cardImgContainer}>
@@ -31,15 +37,14 @@ const RentCard = ({
           <FaRegHeart className={style.addToFavIcon} onClick={onToggleFav} />
         )}
       </section>
+
       <section className={style.cardContentContainer}>
-        {/* Vehicle name and year */}
         <span className={style.cardHeading}>
           <h1>{vehicleName}</h1>
           <span>-</span>
           <h1>{manufactureYear}</h1>
         </span>
 
-        {/* Icons and Info */}
         <div className={style.carInfo}>
           <span><IoLocationSharp className={style.infoIcons} /> {location}</span>
           <span className={style.dot}>•</span>
@@ -48,9 +53,6 @@ const RentCard = ({
           <span><GiGearStickPattern className={style.infoIcons} /> {transmission}</span>
         </div>
 
-
-
-        {/* Price and Button */}
         <div className={style.bottomRow}>
           <section className={style.pricesBox}>
             <span>
@@ -62,14 +64,14 @@ const RentCard = ({
               <h2>{pricePerWeek}</h2>
             </span>
           </section>
-          <button onClick={onViewDetails}>
+
+    <button onClick={() => router.push("/Rent/RentDetails")}>
             View Details <MdArrowOutward className={style.ArrowIcon} />
           </button>
         </div>
       </section>
-
     </div>
   )
 }
 
-export default RentCard
+export default RentCard;

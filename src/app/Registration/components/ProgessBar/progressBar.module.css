@@ -1,0 +1,132 @@
+/* ===== Desktop Stepper ===== */
+.desktopProgress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  padding: 40px 20px 20px;
+}
+
+.stepWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #F4B520;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: white;
+  color: #F4B520;
+  font-family: 'Poppins', sans-serif;
+  z-index: 2;
+}
+
+.active {
+  background-color: #F4B520;
+  color: white;
+}
+
+.completed {
+  background-color: #F4B520;
+  color: white;
+}
+
+.label {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #555;
+  white-space: nowrap;
+}
+
+.activeLabel {
+  font-weight: bold;
+  color: #000;
+}
+
+/* Connector line */
+.line {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  height: 2px;
+  width: 100%;
+  background-color: #F4B520;
+  z-index: 1;
+}
+
+.completedLine {
+  background-color: #F4B520;
+}
+
+/* Position connector between steps */
+.stepWrapper:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  width: 100%;
+  height: 1.2px;
+  background-color: #F4B520;
+  z-index: 1;
+}
+
+.stepWrapper.completed:not(:last-child)::after {
+  background-color: #F4B520;
+}
+
+/* ===== Mobile Progress Bar ===== */
+.mobileProgress {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.progressBar {
+  width: 95%;
+  height: 8px;
+  background-color: #f1f1f1;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #F4B520;
+  border-radius: 9999px;
+  transition: width 0.3s ease-in-out;
+}
+
+.percentage {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== Responsive Switch ===== */
+@media (max-width: 768px) {
+  .desktopProgress {
+    display: none;
+  }
+
+  .mobileProgress {
+    display: flex;
+  }
+}
