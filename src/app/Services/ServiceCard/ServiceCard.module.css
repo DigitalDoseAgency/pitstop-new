@@ -1,0 +1,136 @@
+.card {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+  border: 1px solid #e0e0e0;
+}
+
+.left {
+  flex: 1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.right {
+  flex: 2;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Top Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.name {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #d4a11e;
+}
+
+/* Rating (Badge + Stars) */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Address and Timing */
+.detailsRow {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4a11e;
+}
+
+/* Features (Services Offered) */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.feature {
+  background: #f2f2f2;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  
+  color: #444;
+  display: flex;
+  width: 30%;
+  height: auto;
+  max-height: max-content;
+  padding: 16px 26px 16px 25px;
+  justify-content: center;
+  align-items: center;
+  font-size: 80%;
+  font-weight:700;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  display: flex;
+  justify-content: end;
+}
+
+.viewBtn,
+.bookBtn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* View Button */
+.viewBtn {
+  background: white;
+  border: 1px solid #d4a11e;
+  color: #d4a11e;
+}
+
+.viewBtn:hover {
+  background-color: #fef7e5;
+}
+
+/* Book Button */
+.bookBtn {
+  background: #d4a11e;
+  color: white;
+  border: none;
+}
+
+.bookBtn:hover {
+  background-color: #c59210;
+}
