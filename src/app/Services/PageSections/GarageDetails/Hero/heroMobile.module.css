@@ -1,0 +1,118 @@
+.card {
+  width: 400px;
+  background: #000;
+  color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  padding-top:90px
+}
+
+.header {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.headerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  padding: 20px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: #f4b41a;
+}
+
+.stars {
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+.sectionHeading {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 15px 0 8px;
+  color: #f4b41a;
+}
+
+.about {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.infoGrid {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.infoBox {
+  flex: 1;
+  background: #1c1c1c;
+  border: 1px solid #f4b41a;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.infoBox h4 {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4b41a;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contactBtn {
+  flex: 1;
+  background: #f4b41a;
+  color: black;
+  font-weight: 600;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contactBtn:hover {
+  background: #d9a018;
+}
+
+.mapBtn {
+  flex: 1;
+  background: transparent;
+  color: #f4b41a;
+  border: 1px solid #f4b41a;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mapBtn:hover {
+  background: #f4b41a;
+  color: black;
+}
