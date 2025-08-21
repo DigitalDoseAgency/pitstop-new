@@ -7,6 +7,7 @@ import Garage from './PageSections/Garage/Garage'
 import Testimonials from './PageSections/testimonials/testimonials'
 import MainTopGrade from './PageSections/TopGrade/MainTopGrade'
 import Faq from './PageSections/faq/faq'
+import Banners from './PageSections/Banners/Banners'
 import 'antd/dist/reset.css'; 
 
 const Home = () => {
@@ -16,12 +17,13 @@ const Home = () => {
         <OneStep/>
         <HowItWorks/>
         <CarSlider/>
+        <Banners/>
         <Garage/>
         <MainTopGrade/>
         <Faq/>
         {/* <Testimonials/> */}
         </>
     )
-}
+}   
 
 export default Home

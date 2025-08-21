@@ -2,10 +2,9 @@
 import React, { useState } from 'react'
 import styles from './vehiclesListing.module.css'
 import BuyAndSellCard from '../../../../components/ResuableCards/BuyAndSellCard/BuyAndSellCard'
-import Porsche from './assets/porscheImage.svg'
-import rollsRoyce from './assets/rollsRoyce.svg'
-import ninjaPng from './assets/ninjaPng.svg'
-import HayabusaPng from './assets/HayabusaPng.svg'
+import rollsRoyce from '../../../../../public/BuyAndSellAssets/vehiclesListing/rollsRoyce.svg'
+import ninjaPng from '../../../../../public/BuyAndSellAssets/vehiclesListing/ninjaPng.svg'
+import HayabusaPng from '../../../../../public/BuyAndSellAssets/vehiclesListing/HayabusaPng.svg'
 
 const VehiclesListing = ({activeTab}) => {
     const [favoriteItems, setFavoriteItems] = useState([]);

@@ -1,0 +1,60 @@
+.servicesSection {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.heading {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.heading span {
+  color: #f4b41a; /* gold accent */
+}
+
+/* Scrollable container */
+.cardContainer {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.cardContainer::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cardContainer::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 8px;
+}
+
+.card {
+  min-width: 220px;
+  max-width: 220px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+
+.cardImage {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 12px 0;
+  color: #f4b41a;
+}

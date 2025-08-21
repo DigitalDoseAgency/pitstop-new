@@ -3,25 +3,61 @@ import React, { useState } from 'react'
 import Image from 'next/image';
 import styles from './carListing.module.css'
 import ArrowRight from '../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
-import searchIcon from '../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
 import DownArrow from '../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
 import filterLogo from '../../../../../public/BuyAndSellAssets/Car-listings/filterLogo.svg'
-import GoldenDownArrow from '../../../../../public/BuyAndSellAssets/Car-listings/GoldenDownArrow.svg'
 import SidebarFilter from '@/components/SidebarFilter/SidebarFilter';
 import SortByComponent from '@/components/sortBy/SortByComponent';
 import VehiclesListing from '../bike-car-cards/VehiclesListing';
+import MobileFilterPage from './mobile-filter/MobileFilterPage';
+
 const CarListing = () => {
     const [activeTab, setActiveTab] = useState("Cars");
     const [selectedFilter, setSelectedFilter] = useState("");
-    const [toggleSortBy , setToggleSortBy] = useState(false)
+    const [toggleSortBy, setToggleSortBy] = useState(false);
+    const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
     const handleSortBy = () => {
         setToggleSortBy(!toggleSortBy)
     }
 
+    const handleMobileFilterOpen = () => {
+        setIsMobileFilterOpen(true);
+    }
+
+    const handleMobileFilterClose = () => {
+        setIsMobileFilterOpen(false);
+    }
+
+    const handleApplyFilters = (filters) => {
+        console.log('Applied filters:', filters);
+        // Handle the applied filters here
+    }
+
+    // Search Icon SVG Component
+    const SearchIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+    );
+
+    // Filter/Sort Icon SVG Component
+    const FilterIcon = () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12H18M3 6H21M9 18H15" stroke="#F4B520" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+    );
+
+    // Filter Icon for mobile filters
+    const MobileFilterIcon = () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12H18M3 6H21M9 18H15" stroke="#F4B520" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+    );
+
     return (
         <>
             <main className={styles.carListingSection}>
+                {/* Desktop Search and Filter Section */}
                 <div className={styles.searchAndFilterWrapper}>
                     <div className={styles.dreamCarSearchInput}>
                         <section className={styles.inputField2} >
@@ -41,7 +77,7 @@ const CarListing = () => {
 
                             <div className={styles.inputContainer2}>
                                 <span className={styles.searchIconBox}>
-                                    <Image className={styles.searchIcon2} src={searchIcon} alt="searchIcon" />
+                                    <SearchIcon />
                                 </span>
                                 <input
                                     className={styles.input2}
@@ -68,50 +104,65 @@ const CarListing = () => {
                     </div>
                 </div>
 
-                {/* mobile search bar */}
-                <div className={styles.searchContainer}>
-                    <div className={styles.searchBox}>
-                        <input type="text" placeholder="Find Your Dream car" />
-                        <button className={styles.searchBtn}>
-                            <img src={searchIcon} alt="Search" />
+                {/* Mobile Header Section */}
+                <div className={styles.mobileHeader}>
+                    <h1 className={styles.mobileMainHeading}>Find Your Next Car or Bike in Just a Few Clicks</h1>
+                </div>
+
+                {/* Mobile Search Section */}
+                <div className={styles.mobileSearchSection}>
+                    <div className={styles.mobileSearchContainer}>
+                        <input 
+                            type="text" 
+                            placeholder="Find Your Dream car" 
+                            className={styles.mobileSearchInput}
+                        />
+                        <button className={styles.mobileSearchBtn}>
+                            <SearchIcon />
                         </button>
                     </div>
-                    <div className={styles.tabToggle}>
+                    
+                    {/* Mobile Tab Toggle */}
+                    <div className={styles.mobileTabToggle}>
                         <button
-                            className={`${styles.tab} ${activeTab === "Cars" ? styles.active : ""}`}
+                            className={`${styles.mobileTab} ${activeTab === "Cars" ? styles.mobileTabActive : ""}`}
                             onClick={() => setActiveTab("Cars")}
                         >
-                            <h6> Cars</h6>
+                            Cars
                         </button>
                         <button
-                            className={`${styles.tab} ${activeTab === "Bikes" ? styles.active : ""}`}
+                            className={`${styles.mobileTab} ${activeTab === "Bikes" ? styles.mobileTabActive : ""}`}
                             onClick={() => setActiveTab("Bikes")}
                         >
-                            <h6>Bikes</h6>
+                            Bikes
                         </button>
                     </div>
                 </div>
 
-                <div className={styles.mobileVehicleFilterPanel}>
-                    <div className={selectedFilter === 'filter' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('filter')} >
-                        <span><img src={filterLogo} alt="filterLogo" /></span>
-                        <h5>Filters</h5>
+                {/* Mobile Horizontal Scrollable Filters */}
+                <div className={styles.mobileFilterScrollContainer}>
+                    <div className={styles.mobileFilterPanel}>
+                        <div className={`${styles.mobileFilterItem} ${selectedFilter === 'filters' ? styles.mobileFilterSelected : ''}`}
+                            onClick={handleMobileFilterOpen}>
+                            <MobileFilterIcon />
+                            <span>Filters</span>
+                        </div>
+                        <div className={`${styles.mobileFilterItem} ${selectedFilter === 'condition' ? styles.mobileFilterSelected : ''}`}
+                            onClick={() => setSelectedFilter('condition')}>
+                            <span>Condition</span>
+                        </div>
+                        <div className={`${styles.mobileFilterItem} ${selectedFilter === 'vehicleType' ? styles.mobileFilterSelected : ''}`}
+                            onClick={() => setSelectedFilter('vehicleType')}>
+                            <span>Vehicle Type</span>
+                        </div>
+                        <div className={`${styles.mobileFilterItem} ${selectedFilter === 'brandModel' ? styles.mobileFilterSelected : ''}`}
+                            onClick={() => setSelectedFilter('brandModel')}>
+                            <span>Brand model</span>
+                        </div>
                     </div>
-                    <div className={selectedFilter === 'condition' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('condition')}>
-                        <h5>Condition</h5>
-                    </div>
-                    <div className={selectedFilter === 'VehicleType' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('VehicleType')}><h5>Vehicle Type</h5></div>
-                    <div className={selectedFilter === 'brandModel' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('brandModel')} ><h5>Brand Model</h5></div>
-                    <div className={selectedFilter === 'Location' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('Location')} ><h5>Location</h5></div>
-                    <div className={selectedFilter === 'priceRange' ? styles.selected : ''}
-                        onClick={() => setSelectedFilter('priceRange')}><h5>Price Range</h5></div>
                 </div>
 
+                {/* Desktop Toggle and Sort Section */}
                 <div className={styles.toggleBtnSortBy}>
                     <div className={styles.tabToggle}>
                         <button
@@ -129,7 +180,7 @@ const CarListing = () => {
                     </div>
                     <button className={`${styles.sortBy} ${toggleSortBy ? styles.SortByBtnAnimation : ""}`} onClick={handleSortBy}>
                         <h4>Sort By</h4>
-                        <img src={GoldenDownArrow} alt="DownArrow" />
+                        <FilterIcon />
                     </button>
                 </div>
                 
@@ -143,6 +194,13 @@ const CarListing = () => {
                     <VehiclesListing activeTab={activeTab} />  
                 </div>
             </main>
+
+            {/* Mobile Filter Page */}
+            <MobileFilterPage 
+                isOpen={isMobileFilterOpen}
+                onClose={handleMobileFilterClose}
+                onApplyFilters={handleApplyFilters}
+            />
         </>
     )
 }

@@ -1,0 +1,336 @@
+.background-color{
+    width: 100vw;
+    height: 1248px;
+    background-color: rgba(246, 246, 246, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.listing-heading{
+    font-size: 36px;
+    font-weight: 600;
+    color: #F4B520;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 460px;
+}
+
+#listingArrow{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#listingArrow img{
+    width: 33px;
+    height: 16px;
+    margin-bottom: 15px;
+}
+
+#listingArrow p{
+    font-size: 20px;
+    font-weight: 500;
+    color: #696969;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    margin-bottom: 15px;
+}
+
+#main-text{
+    width: 609px;
+    height: 45px;
+}
+
+.listing-cards{
+    display: flex;
+    gap: 30px;
+    margin-top: 47px;
+}
+
+.damage-listing, .certified-listing{
+    width: 411px;
+    height: 338px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#certified-heading{
+    margin-top: 143px;
+}
+
+.damage-listing img{
+    width: 183px;
+    height: 100px;
+    margin-bottom: 15px;
+}
+
+.certified-listing img{
+    width: 183px;
+    height: 100px;
+}
+
+#warningSign{
+    width: 49px;
+    height: 43px;
+    position: relative;
+    bottom: 10px;
+    left: 40px;
+}
+
+#whiteCar{
+    position: relative;
+    top: 40px;
+}
+
+.listing-cards h1{
+    font-size: 28px;
+    font-weight: 600;
+    color: #F4B520;
+}
+
+.listing-cards h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: #696969;
+}
+
+#listingArrow-mobile{
+    display: none;
+}
+
+@media(max-width: 786px){
+    .background-color{
+        width: 100vw;
+        height: auto;
+        min-height: 100vh;
+        background-color: rgba(244, 181, 32, 0.16);
+        margin: 0;
+        padding: 40px 20px;
+    }
+    
+    .listing-heading{
+        font-size: 24px;
+        gap: 0;
+        margin-bottom: 30px;
+        color: #FFFFFF;
+        justify-content: center;
+    }
+
+    #main-text{
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        font-size: 24px;
+        text-align: center;
+        color: rgba(244, 181, 32, 1);
+        line-height: 1.2;
+    }
+    
+    .listing-cards{
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        margin: 30px 0 20px 0;
+        gap: 0;
+    }
+
+    /* Hide all cards except the first one in each section */
+    #damage-cards .damage-listing:nth-child(n+2),
+    #certified-cards .certified-listing:nth-child(n+2) {
+        display: none;
+    }
+
+    .damage-listing, .certified-listing {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        min-height: 300px;
+        padding: 30px 20px;
+        background-color: #FFFFFF;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  
+    .damage-listing img, .certified-listing img{
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+    }
+
+    .listing-cards h1{
+        font-size: 24px;
+        color: #F4B520;
+        margin: 10px 0;
+    }
+
+    .listing-cards h2{
+        font-size: 16px;
+        color: #696969;
+        margin: 5px 0;
+        line-height: 1.4;
+    }
+
+    /* Hide desktop arrows */
+    #listingArrow{
+        display: none;
+    }
+    
+    /* Show mobile arrows - Updated styling to match the provided design */
+    #listingArrow-mobile{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        color: #F4B520;
+        padding: 12px 24px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 20px 0 40px 0;
+        border: none;
+    }
+
+    #listingArrow-mobile:hover{
+        background-color: #E6A419;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(244, 181, 32, 0.4);
+    }
+
+    #listingArrow-mobile p{
+        font-size: 18px;
+        font-weight: 600;
+        color: #F4B520;
+        margin: 0;
+        text-decoration: none;
+    }
+
+    #listingArrow-mobile svg{
+        width: 18px;
+        height: 18px;
+    }
+
+    #listingArrow-mobile svg path{
+        stroke: #F4B520;
+        stroke-width: 2;
+    }
+
+    #certified-heading{
+        margin-top: 0;
+        margin-bottom: 30px;
+    }
+
+    #warningSign{
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    
+    #whiteCar{
+        position: relative;
+        top: 0;
+        width: 80px;
+        height: 80px;
+    }
+
+    /* Position warning sign relative to the car image container */
+    .damage-listing:first-child {
+        position: relative;
+    }
+}
+
+@media(max-width: 480px){
+    .background-color{
+        padding: 30px 16px;
+    }
+
+    #main-text{
+        font-size: 22px;
+        max-width: 280px;
+    }
+
+    .damage-listing, .certified-listing {
+        max-width: 320px;
+        min-height: 280px;
+        padding: 25px 16px;
+    }
+
+    .listing-cards h1{
+        font-size: 22px;
+    }
+
+    .listing-cards h2{
+        font-size: 15px;
+    }
+
+    .damage-listing img, .certified-listing img{
+        width: 70px;
+        height: 70px;
+    }
+
+    #listingArrow-mobile{
+        padding: 10px 20px;
+        margin: 15px 0 35px 0;
+    }
+
+    #listingArrow-mobile p{
+        font-size: 18px;
+    }
+
+    #listingArrow-mobile svg{
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media(max-width: 400px){
+    .background-color{
+        padding: 25px 12px;
+    }
+
+    #main-text{
+        font-size: 20px;
+        max-width: 260px;
+    }
+
+    .damage-listing, .certified-listing {
+        max-width: 300px;
+        min-height: 260px;
+        padding: 20px 12px;
+    }
+
+    .listing-cards h1{
+        font-size: 20px;
+    }
+
+    .listing-cards h2{
+        font-size: 14px;
+    }
+
+    #listingArrow-mobile{
+        padding: 8px 16px;
+    }
+
+    #listingArrow-mobile p{
+        font-size: 14px;
+    }
+
+    #listingArrow-mobile svg{
+        width: 14px;
+        height: 14px;
+    }
+}

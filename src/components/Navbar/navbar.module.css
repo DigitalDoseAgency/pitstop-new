@@ -29,6 +29,8 @@
   justify-content: center;
   align-items: center;
   gap: 20%;
+  margin: 0;
+  padding: 0;
 }
 
 .navbar li {
@@ -116,6 +118,8 @@
   font-family: "Plus Jakarta Sans", sans-serif;
   transition: 0.3s ease;
   font-size: 16px;
+  margin: 0;
+  padding: 0;
 }
 
 .navLink:hover {
@@ -136,4 +140,201 @@
   top: 100%;
   right: 0;
   z-index: 999;
+}
+
+.mobileNav,
+.mobileDrawer {
+  display: none;
+}
+
+@media (max-width: 786px) {
+  .navbar {
+    display: none;
+  }
+  .mobileNav {
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    display: block;
+    background-color: black;
+    padding-top: 3%;
+    padding-bottom: 3%;
+    border-radius: 0px 0px 30px 30px;
+  }
+  .Icons,
+  .Icons2 {
+    color: white;
+    font-size: 35px;
+  }
+
+  .Icons2 {
+    font-size: 30px;
+  }
+  .logoSectionMobile {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 35px;
+    padding-right: 35px;
+    margin-bottom: 1%;
+  }
+  .userAndLoc {
+    display: flex;
+    gap: 10px;
+  }
+  .searchBar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .searchBar h1 {
+    color: white;
+    font-size: 34px;
+    font-weight: 600;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .searchBox {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+  }
+
+  .searchBox input {
+    flex: 1;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    background: #333;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .searchIcon {
+    padding: 14px;
+    border: none;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .filterIcon {
+    margin-left: 10px;
+    padding: 12px;
+    border: none;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .searchIcon svg,
+  .filterIcon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobileLogo {
+    width: 120px;
+    height: 40px;
+    margin-left: 12%;
+  }
+  /* === Mobile Drawer Menu === */
+  .mobileDrawer {
+    position: fixed;
+    top: 0;
+    left: -100%; /* hidden by default */
+    width: 90%; /* cover 90% of screen */
+    height: 100vh;
+    background: black;
+    color: white;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    transition: left 0.3s ease-in-out;
+    padding-top: 50px;
+  }
+
+  .mobileDrawer.open {
+    left: 0; /* slide in */
+  }
+
+  /* Drawer links */
+  .mobileDrawer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    list-style: none;
+  }
+
+  .mobileDrawer li {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .mobileDrawer a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .mobileDrawer a:hover {
+    color: var(--color-primary);
+  }
+
+  /* Backdrop behind drawer */
+  .backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    z-index: 900;
+    display: none;
+  }
+
+  .backdrop.show {
+    display: block;
+  }
+  .drawerCloseBtn {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    line-height: 0;
+  }
+
+  .drawerCloseBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .drawerCloseBtn:active {
+    transform: scale(0.96);
+  }
+
+  .drawerCloseBtn svg {
+    width: 28px;
+    height: 28px;
+  }
 }
