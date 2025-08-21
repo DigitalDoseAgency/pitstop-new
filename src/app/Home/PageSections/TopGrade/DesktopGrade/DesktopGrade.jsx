@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import Part from './image.png'
+import Part from '../image.png'
 import { MdLocationPin } from "react-icons/md";
 import style from './DesktopGrade.module.css'
 
