@@ -6,6 +6,8 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   margin: 1rem 0;
   border: 1px solid #e0e0e0;
+  margin-left: 10rem;
+  margin-right: 10rem;
 }
 
 .left {
@@ -134,3 +136,23 @@
 .bookBtn:hover {
   background-color: #c59210;
 }
+
+.mobileView {
+  display: block;
+}
+
+.desktopView {
+  display: none;
+}
+
+/* When screen width > 700px, swap visibility */
+@media (min-width: 851px) {
+  .mobileView {
+    display: none;
+  }
+  .desktopView {
+    display: block;
+  }
+}
+
+

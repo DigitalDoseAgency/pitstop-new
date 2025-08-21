@@ -1,0 +1,122 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: auto;
+
+}
+
+/* Left Section */
+.textSection {
+  flex: 1;
+}
+
+.subTitle {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #b58b19; /* Gold */
+}
+
+.mainTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: #222;
+
+}
+
+.callBtn {
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  background: #b58b19;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.callBtn:hover {
+  background: #8c6c14;
+}
+
+/* Right Section */
+/* Right Section */
+.imageCard {
+  flex: 1;
+  background: #b58b19;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;   /* ✅ allows car to be positioned inside */
+  padding: 1rem 1rem 4rem; /* ✅ extra bottom space for text */
+  overflow: visible;    /* ✅ car can overflow */
+  max-width: 300px;
+}
+
+.cardTitle {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 1rem;
+  
+}
+
+.carImage {
+  width: 100%;
+  max-width: 280px;
+  position: absolute;   /* ✅ allows breakout */
+  bottom: -40px;        /* ✅ car sticks out of card */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---------------- RESPONSIVE (Mobile) ---------------- */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: row;   /* ✅ side by side even on mobile */
+    align-items: flex-start;
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  .textSection {
+    flex: 1;
+    margin-right: 1rem;
+  }
+
+  .subTitle {
+    font-size: 1rem;
+  }
+
+  .mainTitle {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .callBtn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .imageCard {
+    flex: 1;
+    margin-left: 0.8rem;
+    padding: 1rem 1rem 3rem; /* ✅ keep bottom space for car */
+  }
+
+  .cardTitle {
+    font-size: 1rem;
+  }
+
+  .carImage {
+    max-width: 180px;
+    bottom: -30px; /* ✅ smaller breakout on mobile */
+  }
+}
+

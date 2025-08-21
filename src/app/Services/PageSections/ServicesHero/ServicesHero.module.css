@@ -110,13 +110,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: auto;
 }
 
 .heading {
-  font-size: 3.5rem;
+  font-size: 3.1rem;
   font-weight: bold;
   line-height: 1.3;
   color: white;
+  min-width: 0px;
 }
 
 .highlight {
@@ -130,7 +132,7 @@
 
 .description {
   margin-top: 1rem;
-  font-size: 1rem;
+  font-size: 0.5rem;
   max-width: 600px;
   color: #fff;
   font-family: "Nunito";
@@ -141,4 +143,123 @@
   width: 525px;
   height: 137px;
   flex-shrink: 0;
+}
+.mobileView {
+  display: block;
+}
+
+.desktopView {
+  display: none;
+}
+
+/* When screen width > 700px, swap visibility */
+@media (min-width: 701px) {
+  .mobileView {
+    display: none;
+  }
+  .desktopView {
+    display: block;
+  }
+}
+
+/* Mobile View Styles */
+.mobileView {
+  
+  background-color: white;
+}
+
+.mobileHeading {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+  margin-top: 1rem;
+}
+
+.mobileSearchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin: 1rem;
+}
+
+.mobileSearchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  padding-left: 0.5rem;
+}
+
+.mobileSearchIcon {
+  color: #999;
+  font-size: 1rem;
+}
+
+.mobileFilterContainer {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  margin: 1rem;
+}
+
+.mobileFilterButton {
+  flex: 1;
+  padding: 0.6rem;
+  border: 2px solid #e6c678;
+  background-color: white;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobileArrow {
+  font-size: 0.7rem;
+}
+
+
+.bannerContainer {
+  background: url("./assets/mobilebg.png") center/cover no-repeat;
+  
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.textOverlay {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  color: #fff;
+  /* max-width: 600px; */
+  padding-top: 90px;
+}
+
+.headingMobile {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.highlightMobile {
+  color: #ffd700;
+}
+
+.subtextMobile {
+  font-size: 1rem;
+  line-height: 1.6;
 }

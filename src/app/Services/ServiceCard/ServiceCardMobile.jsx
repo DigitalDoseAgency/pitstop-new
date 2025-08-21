@@ -1,0 +1,53 @@
+import React from "react";
+import styles from "./ServiceCardMobile.module.css";
+import { FaMapMarkerAlt, FaClock } from "react-icons/fa";
+
+function CarServiceTop({ image, name, address, timing, price, features }) {
+  return (
+    <div className={styles.mobilecard}>
+      {/* Top Section */}
+      <div className={styles.mobiletopSection}>
+        {/* Image */}
+        <img src={image} alt={name} className={styles.mobileimage} />
+
+        {/* Right Content */}
+        <div className={styles.mobilecontent}>
+          <h2 className={styles.mobiletitle}>{name}</h2>
+
+          {/* Address */}
+          <div className={styles.mobileinfo}>
+            <span className={styles.mobileiconCircle}>
+              <FaMapMarkerAlt className={styles.mobileicon} />
+            </span>
+            <span className={styles.mobiletext}>{address}</span>
+          </div>
+
+          {/* Timing */}
+          <div className={styles.mobileinfo}>
+            <span className={styles.mobileiconCircle}>
+              <FaClock className={styles.mobileicon} />
+            </span>
+            <span className={styles.mobiletext}>{timing}</span>
+          </div>
+
+          {/* Price */}
+          <div className={styles.mobileprice}>{price}</div>
+        </div>
+      </div>
+
+      {/* Services Section */}
+      <div className={styles.mobileservicesBox}>
+        <span className={styles.mobileservicesLabel}>Services</span>
+        <p className={styles.mobileservicesText}>{features && features.join(" | ")}</p>
+      </div>
+
+
+      <div className={styles.mobilebuttonsContainer}>
+  <button className={styles.mobileoutlinedButton}>View on Maps</button>
+  <button className={styles.mobilefilledButton}>View Profile</button>
+</div>
+    </div>
+  );
+}
+
+export default CarServiceTop;
