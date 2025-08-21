@@ -2,9 +2,9 @@
 import React, { useState } from 'react'
 import styles from './whyUs.module.css'
 import Image from 'next/image'
-import Circle from './assets/CIRCLE.svg'
-import Circle2 from './assets/CIRCLE.svg'
-import SportsCar from './assets/sports-car.svg'
+import Circle from '../../../../../public/BuyAndSellAssets/whyUs/CIRCLE.svg'
+import Circle2 from '../../../../../public/BuyAndSellAssets/whyUs/CIRCLE.svg'
+import SportsCar from '../../../../../public/BuyAndSellAssets/whyUs/sports-car.svg'
 
 const WhyUs = () => {
 

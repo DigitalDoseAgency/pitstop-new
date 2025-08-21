@@ -17,6 +17,7 @@
 
 html {
   scroll-behavior: smooth;
+  height: 100%; /* ensure full height */
 }
 
 /* Body base styles */
@@ -26,6 +27,14 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+
+  display: flex; /* flex column for footer positioning */
+  flex-direction: column;
+  min-height: 100vh; /* full viewport height */
+}
+
+main {
+  flex: 1; /* push footer down */
 }
 
 /* Headings */

@@ -1,8 +1,8 @@
 .list-my-vehicle-section {
   width: 100vw;
-  height: 850px;
-  margin: 0;
+  height: 100vh; 
   padding: 0;
+  background-color: #f8f9fa;
 }
 
 .backgroundSvg {
@@ -14,31 +14,27 @@
 .heading-and-from {
   display: flex;
   text-align: center;
-
-  /* right: 150px; */
 }
+
 .heading-section {
   height: 100%;
   width: 50%;
   position: relative;
   bottom: 680px;
 }
+
 .form-container {
   height: 100%;
   width: 50%;
   position: relative;
-  /* bottom: 980px; */
 }
-
-/* .heading-section{
-    text-align: center;
-} */
 
 .heading-section h2 {
   font-size: 40px;
   font-weight: 600;
   color: black;
 }
+
 .heading-section h1 {
   font-size: 55px;
   font-weight: 600;
@@ -54,6 +50,7 @@
 #input {
   width: 900px;
 }
+
 .form-card {
   width: 610px;
   height: 737px;
@@ -72,7 +69,6 @@
   border: 2px solid #f4b000;
   border-radius: 15px;
   overflow: hidden;
-  /* width: fit-content; */
 }
 
 .toggle-container button {
@@ -116,11 +112,13 @@
   align-items: center;
   margin-top: 30px;
 }
+
 .input-group h1 {
   font-size: 20px;
   font-weight: 500;
   color: #696969;
 }
+
 .input-wrapper {
   width: 100%;
   height: 48px;
@@ -221,155 +219,337 @@
   display: none;
 }
 
-@media (max-width: 786px) {
+/* Mobile Responsive */
+@media (max-width: 768px) {
   .list-my-vehicle-section {
-    height: 700px;
     width: 100vw;
-    margin: 0;
+    min-height: 100vh;
     padding: 0;
+    background-color: #ffffff;
+    position: relative;
   }
   
   .heading-section {
     display: none;
   }
+  
   .backgroundSvg {
     display: none;
   }
 
   .heading-section-mobile {
     display: block;
-    margin-bottom: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100vw;
     text-align: center;
+    padding: 40px 20px 30px 20px;
+    background-color: #ffffff;
+    z-index: 10;
   }
 
   .heading-section-mobile h2 {
-    font-size: 22px;
+    font-size: 28px;
     font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+  }
+
+  .heading-section-mobile h2:last-child {
+    font-size: 28px;
+    font-weight: 600;
+    color: #f4b520 !important;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .heading-and-from {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    background-color: #ffffff;
+    padding-top: 160px; /* Add space for the heading */
   }
 
   #form-container {
     flex-direction: column;
     width: 100vw;
-    padding: 0 20px;
+    height: 75vh;
+    padding: 0 20px 40px 20px;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
   }
 
   .form-card {
     width: calc(100vw - 40px);
-    max-width: 350px;
-    height: 737px;
-    background-color: white;
+    max-width: 400px;
+    min-height: 580px;
+    background-color: #f8f9fa;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    border-radius: 20px;
-    position: relative;
-    top: -150px;
-    left: 0px;
-    bottom: 500px;
+    border-radius: 16px;
+    position: static;
     margin: 0 auto;
+    padding: 30px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .toggle-container {
+    margin-bottom: 20px;
+    border: 2px solid #f4b520;
+  }
+
+  .toggle-container button {
+    width: 120px;
+    height: 44px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .input-group {
-    width: calc(100% - 40px);
-    max-width: 306px;
+    width: 100%;
+    max-width: 320px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin-top: 30px;
+    margin-top: 20px;
+  }
+
+  .input-group h1 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #696969;
+    margin-bottom: 10px;
+  }
+
+  .input-wrapper {
+    height: 44px;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+  }
+
+  .input-wrapper input {
+    font-size: 14px;
+    background-color: white;
+  }
+
+  .list-btn {
+    width: 100%;
+    max-width: 320px;
+    height: 48px;
+    font-size: 16px;
+    margin-top: 25px;
   }
 
   .divider div {
     margin-top: 20px;
     height: 1px;
-    width: calc(100% - 40px);
-    max-width: 270px;
-    background-color: #696969;
+    width: 100%;
+    max-width: 300px;
+    background-color: #e2e8f0;
   }
 
-  .list-btn {
-    width: calc(100% - 40px);
-    max-width: 306px;
+  .divider span {
+    background-color: #f8f9fa;
+    padding: 0 10px;
+    color: #9ca3af;
   }
 
-  .heading-and-from {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100vw;
-  }
-
-  .toggle-container button {
-    width: 105px;
-    height: 48px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .input-group h1 {
-    font-size: 18px;
-    font-weight: 500;
-  }
-
-  .input-wrapper {
-    height: 38px;
-  }
-  .list-btn {
-    width: calc(100% - 40px);
-    max-width: 330px;
-    height: 42px;
-    font-size: 16px;
-  }
-
-  .logo-box img {
-    width: 62px;
-    height: 48px;
-  }
-
-  .view-all-box button {
-    width: 93px;
-    height: 35px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-}
-
-@media (max-width: 400px) {
-  .form-container {
-    max-width: 95%;
-    padding: 16px;
+  .select-text {
+    color: #6b7280;
   }
 
   .logo-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .logo-box {
+    background-color: white;
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid #f3f4f6;
+  }
+
+  .logo-box img {
+    width: 60px;
+    height: 45px;
+    object-fit: contain;
+  }
+
+  .view-all-box {
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #f3f4f6;
+  }
+
+  .view-all-box button {
+    width: 60px;
+    height: 30px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 8px;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  .list-my-vehicle-section {
+    padding: 0;
+    background-color: #ffffff;
+    min-height: 100vh;
+  }
+
+  .heading-section-mobile {
+    padding: 30px 16px 25px 16px;
+  }
+
+  .heading-section-mobile h2 {
+    font-size: 24px;
+  }
+
+  .heading-section-mobile h2:last-child {
+    font-size: 24px;
+  }
+
+  .heading-and-from {
+    padding-top: 140px;
+  }
+
+  #form-container {
+    padding: 0 16px 30px 16px;
   }
 
   .form-card {
-    width: 310px;
-    height: 737px;
-    background-color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-radius: 20px;
-    position: relative;
-    top: -150px;
-    left: 0px;
-    bottom: 500px;
+    width: calc(100vw - 32px);
+    max-width: 350px;
+    padding: 24px 16px;
+    background-color: #f8f9fa;
   }
 
   .toggle-container button {
-    width: 121px;
-    height: 50px;
+    width: 110px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .input-group {
+    max-width: 300px;
+  }
+
+  .input-group h1 {
+    font-size: 15px;
+  }
+
+  .input-wrapper {
+    height: 40px;
+  }
+
+  .list-btn {
+    max-width: 300px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .logo-grid {
+    max-width: 300px;
+    gap: 6px;
+  }
+
+  .logo-box img {
+    width: 55px;
+    height: 40px;
+  }
+
+  .view-all-box button {
+    width: 55px;
+    height: 28px;
+    font-size: 9px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .list-my-vehicle-section {
+    padding: 0;
+    background-color: #ffffff;
+    min-height: 100vh;
+  }
+
+  .heading-section-mobile {
+    padding: 25px 12px 20px 12px;
+  }
+
+  .heading-section-mobile h2 {
+    font-size: 22px;
+  }
+
+  .heading-section-mobile h2:last-child {
+    font-size: 22px;
+  }
+
+  .heading-and-from {
+    padding-top: 130px;
+  }
+
+  #form-container {
+    padding: 0 12px 25px 12px;
+  }
+
+  .form-card {
+    width: calc(100vw - 24px);
+    max-width: 320px;
+    padding: 20px 12px;
+    background-color: #f8f9fa;
+  }
+
+  .toggle-container button {
+    width: 100px;
+    height: 38px;
     font-size: 12px;
   }
-  .toggle-container span {
-    width: 121px;
-    height: 50px;
-    font-size: 12px;
-    position: relative;
+
+  .input-group {
+    max-width: 280px;
+  }
+
+  .list-btn {
+    max-width: 280px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .logo-grid {
+    max-width: 280px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .logo-box img {
+    width: 50px;
+    height: 35px;
+  }
+
+  .view-all-box button {
+    width: 50px;
+    height: 25px;
+    font-size: 8px;
+  }
+
+  .divider span {
+    background-color: #f8f9fa;
   }
 }

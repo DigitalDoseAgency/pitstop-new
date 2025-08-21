@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React, { useState } from "react";
 import style from "./stepTwo.module.css";
 import useRegistrationStore from "@/store/registrationStore";
@@ -10,19 +10,17 @@ const StepTwo = ({ heading, subHeading, options = [], submitLabel }) => {
   const nextStep = useRegistrationStore(state => state.nextStep);
 
   const formData = useRegistrationStore(state => state.getFormData(registrationType));
-  const [selectedOptions, setSelectedOptions] = useState(formData?.services || []);
+  // single selected option string, default empty string or from store
+  const [selectedOption, setSelectedOption] = useState(formData?.services || "");
 
-  const toggleOption = (option) => {
-    setSelectedOptions((prev) =>
-      prev.includes(option)
-        ? prev.filter((o) => o !== option)
-        : [...prev, option]
-    );
+  const selectOption = (option) => {
+    setSelectedOption(option);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    saveStepData(registrationType, { ...formData, services: selectedOptions });
+    // Save as string or single-item array, here saving string
+    saveStepData(registrationType, { ...formData, services: selectedOption });
     nextStep();
   };
 
@@ -39,9 +37,9 @@ const StepTwo = ({ heading, subHeading, options = [], submitLabel }) => {
               key={idx}
               type="button"
               className={`${style.optionBtn} ${
-                selectedOptions.includes(opt.value) ? style.selected : ""
+                selectedOption === opt.value ? style.selected : ""
               }`}
-              onClick={() => toggleOption(opt.value)}
+              onClick={() => selectOption(opt.value)}
             >
               {opt.label}
             </button>

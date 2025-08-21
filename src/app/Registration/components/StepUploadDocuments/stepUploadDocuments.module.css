@@ -189,3 +189,29 @@
   font-size: 0.95rem;
   line-height: 1.4;
 }
+.uploadedFilesList {
+  margin: 4px 0 0 0;
+  padding-left: 16px;
+  list-style-type: disc;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.uploadedFileItem {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.warningMessage {
+  color: red;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.noteMessage {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
