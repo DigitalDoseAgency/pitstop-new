@@ -4,19 +4,20 @@ import style from './AfterLogin.module.css';
 import { FaHeart, FaBell, FaFileInvoiceDollar } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 
-const AfterLogin = ({ closeNavbarSection, openLoginPopup }) => {
-  const router = useRouter()
+const AfterLogin = ({ closeNavbarSection, openLoginPopup, closeSlider }) => {
+  const router = useRouter();
 
   const navigateToTow = () => {
-    router.push('/Registration?type=towPartner'); // match store key exactly
-    closeNavbarSection();
+    router.push('/Registration?type=towPartner');
+    closeNavbarSection && closeNavbarSection();
+    closeSlider && closeSlider();   // ✅ ensure function is called
   };
 
   const navigateToBusiness = () => {
     router.push('/Registration?type=business');
-    closeNavbarSection();
+    closeNavbarSection && closeNavbarSection();
+    closeSlider && closeSlider();   // ✅ ensure function is called
   };
-
 
   return (
     <div className={style.AfterLogin}>
