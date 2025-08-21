@@ -30,7 +30,11 @@ const HowItWorks = () => {
   return (
     <section className={style.howItWorksSection}>
       <h1 className={style.heading}>
-        <span style={{ color: 'white' }}>How It</span> <span className={style.yellow}>Works</span>
+        <span className={style.HowItWorksTextBtn}>
+          How It
+        </span>
+        <span className={style.yellow}> Works</span>
+
       </h1>
       <div className={style.gridContainer}>
         {cardsData.map((card) => (
