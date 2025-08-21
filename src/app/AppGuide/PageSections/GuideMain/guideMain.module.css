@@ -1,0 +1,303 @@
+/* Main container for the whole component */
+.mainContainer {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =======================
+    Section 1: How It Works
+    ======================== */
+.howItWorksSection {
+  background-color: #f8f8f8;
+  padding: 5rem 2rem;
+  background-image: url('/GuideAssets/bgmain.png');
+  background-repeat: repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.guideContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: 1200px;
+  width: 100%;
+  gap: 2rem;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-end;
+  margin-top: -100px; /* Adjusting vertical position to match image */
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 100px; /* Adjusting vertical position to match image */
+}
+
+.stepBox {
+  width: 250px;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.stepNumber {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #ff9100;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stepTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.stepText {
+  font-size: 1rem;
+  color: #666;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.4;
+}
+
+.mobileImageContainer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.mobileAppImage {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+@media (max-width: 1024px) {
+  .guideContainer {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .leftColumn,
+  .rightColumn {
+    margin-top: 0;
+    position: static;
+    transform: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .mobileImageContainer {
+    order: 0;
+    margin: 2rem 0;
+  }
+  .stepBox {
+    width: 100%;
+  }
+}
+
+/* =======================
+    Section 2: Towing Made Easy
+    ======================== */
+.towingEasySection {
+  background-color: #fef4e5;
+  padding: 5rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.towingContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.towingTextContent {
+  flex: 1;
+  min-width: 300px;
+  text-align: left;
+}
+
+.towingTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.2;
+}
+
+.towingDescription {
+  font-size: 1rem;
+  color: #666;
+  margin: 1.5rem 0;
+  line-height: 1.6;
+}
+
+.towingImageContainer {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.truckImage {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+/* Buttons Section */
+.towingButtons {
+  display: flex;
+  margin-left:20%;
+  gap: 1rem;
+  justify-content: center; /* Centered for better mobile layout */
+  width: 100%;
+  max-width: 1200px;
+  flex-wrap: nowrap; /* Changed to wrap on smaller screens */
+}
+
+.towingButton {
+  background-color: #ffc74a;
+  border: none;
+  margin-top: 20%;
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #a66b20;
+  white-space: nowrap;
+}
+
+.towingButton:hover {
+  transform: translateY(-2px);
+}
+
+.buttonIcon {
+  font-size: 1.5rem;
+}
+
+/* =======================
+    Section 3: Download Now
+    ======================== */
+.downloadNowSection {
+  background-color: #ffffff;
+  padding: 5rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.downloadContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  gap: 0.5rem; /* Reduced gap between text and image */
+  flex-wrap: wrap;
+}
+
+.downloadTextContent {
+  flex: 1;
+  min-width: 300px;
+  text-align: left;
+}
+
+.downloadTitle {
+  font-size: 3rem; /* Increased font size */
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.appStoreLinks {
+  display: flex;
+  gap: 0.5rem; /* Reduced gap between buttons */
+}
+
+.appStoreButton {
+  height: 50px; /* Increased height */
+  width: auto;
+  border-radius: 8px;
+}
+
+.downloadImageContainer {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 400px;
+}
+
+/* Updated style for the mobile image in the download section */
+.downloadMobileImage {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* @media query for smaller screens */
+@media (max-width: 768px) {
+  .towingContent, .downloadContent {
+    flex-direction: column;
+    text-align: center;
+  }
+  .towingTextContent, .downloadTextContent {
+    text-align: center;
+  }
+  .towingButtons, .appStoreLinks, .phoneInputContainer {
+    justify-content: center;
+  }
+  .downloadMobileImage {
+    transform: none;
+    right: 0;
+  }
+  .downloadTitle {
+    font-size: 2rem; /* Adjusted font size for smaller screens */
+  }
+  .appStoreButton {
+    height: 40px; /* Adjusted icon height for smaller screens */
+  }
+}
