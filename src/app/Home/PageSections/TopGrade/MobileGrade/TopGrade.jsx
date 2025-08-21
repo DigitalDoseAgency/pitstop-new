@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react'
-import Part from './image.png'
+import Part from '../image.png'
 import { MdLocationPin } from "react-icons/md";
 import style from './topGrade.module.css'
 

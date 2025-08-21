@@ -5,7 +5,7 @@ import HowItWorks from './PageSections/How-it-Works/HowItWorks'
 import CarSlider from './PageSections/CarSlider/CarSlider'
 import Garage from './PageSections/Garage/Garage'
 import Testimonials from './PageSections/testimonials/testimonials'
-import TopGrade from './PageSections/TopGrade/TopGrade'
+import MainTopGrade from './PageSections/TopGrade/MainTopGrade'
 import Faq from './PageSections/faq/faq'
 import Banners from './PageSections/Banners/Banners'
 import 'antd/dist/reset.css'; 
@@ -19,7 +19,7 @@ const Home = () => {
         <CarSlider/>
         <Banners/>
         <Garage/>
-        <TopGrade/>
+        <MainTopGrade/>
         <Faq/>
         {/* <Testimonials/> */}
         </>

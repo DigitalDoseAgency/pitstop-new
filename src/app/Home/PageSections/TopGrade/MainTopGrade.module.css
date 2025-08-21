@@ -1,0 +1,17 @@
+/* Default: desktop visible, mobile hidden */
+.mobile {
+  display: none;
+}
+.desktop {
+  display: block;
+}
+
+/* At max-width 786px: switch visibility */
+@media (max-width: 786px) {
+  .mobile {
+    display: block;
+  }
+  .desktop {
+    display: none;
+  }
+}
