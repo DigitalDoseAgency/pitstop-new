@@ -1,13 +1,12 @@
-/* Add this new class */
+/* Desktop Styles */
 .searchAndFilterWrapper {
-  width: 100%;
+  width: 100vw;
   max-width: 100vw;
   background-color: rgba(229, 229, 229, 1);
   padding: 26px 99px;
   margin-bottom: 30px;
 }
 
-/* Update the main section */
 .carListingSection {
   display: flex;
   flex-direction: column;
@@ -15,6 +14,10 @@
   align-items: center;
   background-color: #f8f9fa;
   min-height: 100vh;
+  width: 100vw;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
 }
 
 .dreamCarSearchInput {
@@ -149,15 +152,13 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* First three filter boxes have equal width */
 .vehicleFilterPanel div:nth-child(1),
 .vehicleFilterPanel div:nth-child(2),
 .vehicleFilterPanel div:nth-child(3) {
   flex: 1;
-  max-width: calc((75% - 40px) / 3); /* 75% total width minus gaps, divided by 3 */
+  max-width: calc((75% - 40px) / 3);
 }
 
-/* Price range box matches the button width */
 .vehicleFilterPanel div:last-child {
   flex: 0 1 calc(25% - 10px);
   min-width: 200px;
@@ -216,13 +217,12 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 50px;
-  z-index: 1000;
-  gap: 20px; /* Match the gap of filter panel above */
+  z-index: 1;
+  gap: 20px;
 }
 
-/* Cars/Bikes toggle container - positioned to align with first filter box */
 .tabToggleContainer {
-  flex: 0 1 calc((75% - 40px) / 3); /* Match the width of Vehicle Type box */
+  flex: 0 1 calc((75% - 40px) / 3);
   max-width: calc((75% - 40px) / 3);
   display: flex;
   justify-content: flex-start;
@@ -265,17 +265,15 @@
   color: white;
 }
 
-/* Sort By button container - positioned to align with Price Range box */
 .sortByContainer {
-
   max-width: calc(25% - 10px);
   display: flex;
   justify-content: flex-end;
 }
 
 .sortBy {
-  width: 100%; /* Take full width of its container */
-  max-width: 280px; /* Prevent it from getting too wide */
+  width: 100%;
+  max-width: 280px;
   height: 60px;
   border: 2px solid #F4B520;
   display: flex;
@@ -304,27 +302,11 @@
   color: #F4B520;
 }
 
-.sortBy img {
+.sortBy svg {
   height: 20px;
   width: 20px;
   transition: transform 0.3s ease;
-}
-
-.sortBy::after {
-  content: '▼';
-  position: absolute;
-  right: 20px;
-  color: #F4B520;
-  font-size: 14px;
-  transition: transform 0.3s ease;
-}
-
-.SortByBtnAnimation img {
-  transform: rotate(180deg);
-}
-
-.SortByBtnAnimation::after {
-  transform: rotate(180deg);
+  transform-origin: center;
 }
 
 .SortByBtnAnimation {
@@ -336,8 +318,12 @@
   color: white;
 }
 
-.SortByBtnAnimation::after {
-  color: white;
+.SortByBtnAnimation svg {
+  transform: rotate(180deg);
+}
+
+.SortByBtnAnimation svg path {
+  stroke: white;
 }
 
 .sortByCompo {
@@ -356,6 +342,7 @@
 
 .toggleVisible {
   display: block;
+  right: 440px;
 }
 
 .filterCards {
@@ -375,6 +362,139 @@
   min-width: 280px;
 }
 
+/* Mobile Header Styles - Hidden on desktop */
+.mobileHeader {
+  display: none;
+}
+
+.mobileMainHeading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Mobile Search Section - Hidden on desktop */
+.mobileSearchSection {
+  display: none;
+}
+
+.mobileSearchContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mobileSearchInput {
+  flex: 1;
+  height: 48px;
+  border: 2px solid #F4B520;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 16px;
+  outline: none;
+}
+
+.mobileSearchInput::placeholder {
+  color: #9CA3AF;
+}
+
+.mobileSearchBtn {
+  width: 48px;
+  height: 48px;
+  background-color: #F4B520;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobileTabToggle {
+  display: flex;
+  background-color: white;
+  border: 2px solid #F4B520;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mobileTab {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: #F4B520;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobileTabActive {
+  background-color: #F4B520;
+  color: white;
+}
+
+/* Mobile Horizontal Scrollable Filters - Hidden on desktop */
+.mobileFilterScrollContainer {
+  display: none;
+}
+
+.mobileFilterPanel {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobileFilterPanel::-webkit-scrollbar {
+  display: none;
+}
+
+.mobileFilterItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: fit-content;
+}
+
+.mobileFilterItem span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #718096;
+}
+
+.mobileFilterItem svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mobileFilterSelected {
+  background-color: #F4B520;
+  border-color: #F4B520;
+}
+
+.mobileFilterSelected span {
+  color: white;
+}
+
+.mobileFilterSelected svg path {
+  stroke: white;
+}
+
 /* Hide mobile elements on desktop */
 .searchContainer,
 .mobileVehicleFilterPanel {
@@ -383,6 +503,133 @@
 
 .customArrow {
   display: none;
+}
+
+.mainHeading {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+/* Car Card Styles */
+.carCard {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: 24px;
+}
+
+.carCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.carImageContainer {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(135deg, #F4B520 0%, #E6A419 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favoriteIcon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favoriteIcon:hover {
+  background-color: white;
+  transform: scale(1.1);
+}
+
+.carCardContent {
+  padding: 20px;
+}
+
+.carTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+.carSpecs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.specItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #718096;
+}
+
+.specIcon {
+  width: 16px;
+  height: 16px;
+  color: #F4B520;
+}
+
+.carPriceSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.carPrice {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.viewDetailsBtn {
+  background-color: #F4B520;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewDetailsBtn:hover {
+  background-color: #E6A419;
+  transform: translateY(-1px);
 }
 
 /* Responsive styles */
@@ -425,6 +672,7 @@
   
   .sortBy {
     max-width: 300px;
+    margin-right: 0;
   }
   
   .vehicleFilterPanel {
@@ -434,9 +682,34 @@
   .vehicleFilterPanel div {
     min-width: 180px;
   }
+
+  .sortByCompo {
+    right: 0;
+    top: calc(100% + 8px);
+    transform: translateY(-10px);
+  }
+  
+  .toggleVisible {
+    transform: translateY(0);
+    right: 0;
+  }
 }
 
 @media (max-width: 786px) {
+  .searchAndFilterWrapper {
+    width: 100vw;
+    max-width: 100vw;
+    padding: 15px;
+    margin: 0;
+  }
+  
+  .carListingSection {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+  }
+  
   .filterHidden {
     display: none;
   }
@@ -465,6 +738,7 @@
     justify-content: center;
     gap: 15px;
     margin: 30px 20px;
+    width: calc(100vw - 40px);
   }
   
   .searchBox {
@@ -509,13 +783,14 @@
   }
   
   .mobileVehicleFilterPanel {
-    width: 100%;
+    width: 100vw;
     display: flex;
     overflow-x: auto;
     white-space: nowrap;
     padding: 15px 20px;
     gap: 12px;
     z-index: 1000;
+    margin: 0;
   }
   
   .mobileVehicleFilterPanel div {
@@ -549,16 +824,189 @@
   }
 }
 
-@media (max-width: 400px) {
-  .carListingSection {
-    padding: 40px 15px;
+/* Mobile Responsive - Complete Mobile Layout */
+@media (max-width: 768px) {
+  /* Hide desktop elements */
+  .searchAndFilterWrapper,
+  .toggleBtnSortBy,
+  .filterHidden {
+    display: none !important;
   }
   
+  /* Show mobile elements */
+  .mobileHeader {
+    display: block;
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    width: 100vw;
+    box-sizing: border-box;
+  }
+  
+  .mobileSearchSection {
+    display: block;
+    padding: 0 20px 20px 20px;
+    background-color: white;
+    width: 100vw;
+    box-sizing: border-box;
+  }
+  
+  .mobileFilterScrollContainer {
+    display: block;
+    padding: 0 0 16px 0;
+    background-color: white;
+    width: 100vw;
+    box-sizing: border-box;
+  }
+  
+  .carListingSection {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+  }
+  
+  /* Mobile Car Cards Container */
+  .filterCards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 16px 20px 40px 20px;
+    gap: 16px;
+    box-sizing: border-box;
+    background-color: white;
+  }
+  
+  /* Mobile Car Card Styling */
+  .carCard {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+  
+  .carImageContainer {
+    height: 200px;
+  }
+  
+  .carCardContent {
+    padding: 16px;
+  }
+  
+  .carTitle {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  
+  .carSpecs {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .specItem {
+    font-size: 13px;
+  }
+  
+  .carPrice {
+    font-size: 18px;
+  }
+  
+  .viewDetailsBtn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  /* Hide desktop search elements on mobile */
+  .dreamCarSearchInput,
+  .vehicleFilterPanel,
+  .searchContainer,
+  .mobileVehicleFilterPanel {
+    display: none;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  .mobileHeader {
+    padding: 16px;
+  }
+  
+  .mobileSearchSection {
+    padding: 0 16px 16px 16px;
+  }
+  
+  .mobileFilterScrollContainer .mobileFilterPanel {
+    padding: 0 16px;
+  }
+  
+  /* Mobile Car Cards - Smaller padding for small devices */
+  .filterCards {
+    padding: 12px 16px 40px 16px;
+    gap: 12px;
+  }
+  
+  .carCard {
+    border-radius: 12px;
+  }
+  
+  .carImageContainer {
+    height: 180px;
+  }
+  
+  .carCardContent {
+    padding: 14px;
+  }
+  
+  .carTitle {
+    font-size: 15px;
+  }
+  
+  .carPrice {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
   .mainHeading {
     font-size: 28px;
   }
   
-  .searchContainer {
-    margin: 20px 15px;
+  /* Mobile Car Cards - Even smaller padding for extra small devices */
+  .filterCards {
+    padding: 8px 12px 40px 12px;
+    gap: 10px;
+  }
+  
+  .carImageContainer {
+    height: 160px;
+  }
+  
+  .carCardContent {
+    padding: 12px;
+  }
+  
+  .carTitle {
+    font-size: 14px;
+  }
+  
+  .carSpecs {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  
+  .specItem {
+    font-size: 12px;
+  }
+  
+  .carPrice {
+    font-size: 15px;
+  }
+  
+  .viewDetailsBtn {
+    padding: 6px 12px;
+    font-size: 12px;
   }
 }
