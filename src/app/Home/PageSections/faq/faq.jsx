@@ -2,7 +2,7 @@
 import { Collapse } from "antd";
 const { Panel } = Collapse;
 import './faq.css';
-import plus from './assets/plus.webp';
+import plus from './assets/image 177.png';
 import { IoMdAdd } from "react-icons/io";
 
 function FAQ() {
