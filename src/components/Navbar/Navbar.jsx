@@ -66,7 +66,7 @@ const Navbar = () => {
         </ul>
 
         <div className={style.navBtns}>
-          <button className={style.towBtn}>
+          <button className={style.towBtn}  onClick={() => navigate.push('/AppGuide')} >
             <GiTowTruck className={style.truckIcon} />
             <span>Tow</span>
           </button>

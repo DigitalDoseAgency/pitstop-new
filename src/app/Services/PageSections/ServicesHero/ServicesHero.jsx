@@ -8,7 +8,7 @@ import ServiceCard from "../../ServiceCard/ServiceCard.jsx";
 const ServicesHero = () => {
   const router = useRouter();
 
-  // Dummy data (you might fetch this later)
+  // Dummy data (later you might fetch from API)
   const services = [
     {
       id: 1,
@@ -31,12 +31,7 @@ const ServicesHero = () => {
       address: "Dubai Marina, Dubai",
       timing: "9 AM – 10 PM",
       rating: 4,
-      features: [
-        "Oil Change",
-        "Brake Services",
-        "Tire Services",
-        "Battery Replacement",
-      ],
+      features: ["Oil Change", "Brake Services", "Tire Services", "Battery Replacement"],
     },
     {
       id: 3,
@@ -45,11 +40,7 @@ const ServicesHero = () => {
       address: "Deira, Dubai",
       timing: "7 AM – 9 PM",
       rating: 5,
-      features: [
-        "Diagnostics",
-        "Electrical System Services",
-        "Suspension Services",
-      ],
+      features: ["Diagnostics", "Electrical System Services", "Suspension Services"],
     },
   ];
 
@@ -58,8 +49,9 @@ const ServicesHero = () => {
     router.push(`/services/garagedetails/${id}`);
   };
 
-  const handleViewMap = (address) => {
-    window.open(`https://maps.google.com?q=${encodeURIComponent(address)}`, "_blank");
+  const handleBookAppointment = (id) => {
+    alert(`Booking appointment for Garage ID: ${id}`);
+    // Later replace with real booking flow
   };
 
   return (
@@ -103,11 +95,7 @@ const ServicesHero = () => {
             <option className={styles.filtertext}>Oil Change</option>
           </select>
 
-          <input
-            type="text"
-            placeholder="Search"
-            className={styles.filterInput}
-          />
+          <input type="text" placeholder="Search" className={styles.filterInput} />
 
           <button className={styles.filterButton}>
             VIEW ALL <span className={styles.filterArrow}>→</span>
@@ -124,8 +112,8 @@ const ServicesHero = () => {
               or <span className={styles.highlightMobile}>Service</span> at Trusted Garages!
             </h1>
             <p className={styles.subtextMobile}>
-              Choose the garage that best meets your needs, and book a service
-              in just a few clicks.
+              Choose the garage that best meets your needs, and book a service in just a few
+              clicks.
             </p>
           </div>
         </div>
@@ -134,11 +122,7 @@ const ServicesHero = () => {
 
         {/* Search Bar */}
         <div className={styles.mobileSearchBar}>
-          <input
-            type="text"
-            placeholder="Search"
-            className={styles.mobileSearchInput}
-          />
+          <input type="text" placeholder="Search" className={styles.mobileSearchInput} />
           <FaSearch className={styles.mobileSearchIcon} />
         </div>
 
@@ -165,9 +149,9 @@ const ServicesHero = () => {
             timing={service.timing}
             rating={service.rating}
             features={service.features}
-            // ✅ passing handlers down
-            onViewProfile={() => handleViewProfile(service.id)}
-            onViewMap={() => handleViewMap(service.address)}
+            // ✅ pass handlers properly
+            onViewProfile={handleViewProfile}
+            onBook={handleBookAppointment}
           />
         ))}
       </div>
