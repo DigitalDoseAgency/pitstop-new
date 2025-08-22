@@ -1,0 +1,119 @@
+.bannerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  margin: 120px 0;
+  flex-wrap: wrap;
+}
+
+.bannerCard {
+  position: relative;
+  flex: 1 1 45%;   
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+  max-width: 665px;  
+}
+
+
+.bannerImage {
+  width: 100%;
+  height: 360px; 
+  object-fit: cover;
+  display: block;
+  border-radius: 16px;
+}
+
+.bannerContent {
+  position: absolute;
+  left: 45px;
+  bottom: 40px;
+}
+
+.bannerButton {
+  background: linear-gradient(45deg, #FFD700, #FFC107);
+  color: #000;
+  border: none;
+  padding: 12px 22px;  
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.bannerButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75px;
+  width: 50px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: skewX(-25deg);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { left: -75px; }
+  100% { left: 125%; }
+}
+
+.bannerButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.bannerButton:active {
+  transform: scale(0.92);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+.bannerContainer {
+    display: flex;
+    flex-wrap: nowrap;   
+    gap: 8px;
+    margin: 15px 0;
+    justify-content: space-between;
+  }
+
+  .bannerCard {
+    flex: 1 1 48%;       
+    max-width: 48%;
+    border-radius: 10px;
+  }
+
+  .bannerImage {
+    height: 150px;       
+    object-fit: cover;
+  }
+
+  .bannerContent {
+    left: 8px;
+    bottom: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+  .bannerButton {
+    padding: 8px 16px; 
+    font-size: 12px;
+    border-radius: 6px;
+    margin-left: -4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .bannerButton:hover {
+    transform: none;
+  }
+
+  .bannerButton:active {
+    transform: scale(0.9);
+  }
+
