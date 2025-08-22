@@ -103,7 +103,7 @@
 
 /* Tab Content Area styles */
 .tabContent {
-  margin-top: 1.5rem; /* Space above tab content */
+  margin-top: 4rem; /* Space above tab content */
   background-color: #ffffff;
 }
 
@@ -131,5 +131,7 @@
 @media (max-width: 767px) {
   .cardsGrid {
     grid-template-columns: repeat(1, 1fr); /* 1 card per row on mobile */
+      row-gap: 4px;   /* Vertical gap between rows */
+
   }
 }
