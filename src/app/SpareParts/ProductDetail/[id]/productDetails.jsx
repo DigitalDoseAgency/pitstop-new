@@ -1,18 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import styles from './productDetails.module.css';
-import { 
-  FaHeart, FaShare, FaStar, FaPhone, FaWhatsapp, FaChevronRight, FaChevronLeft, FaCheckCircle, 
-  FaMapMarkerAlt, FaSearchPlus, FaCarSide, FaShieldAlt, FaTools, FaTruck, FaBoxes, FaUserCheck, FaCar, FaArrowRight 
+import {
+  FaHeart, FaShare, FaStar, FaPhone, FaWhatsapp, FaChevronRight, FaChevronLeft, FaCheckCircle,
+  FaMapMarkerAlt, FaSearchPlus, FaCarSide, FaShieldAlt, FaTools, FaTruck, FaBoxes, FaUserCheck, FaCar, FaArrowRight
 } from 'react-icons/fa';
 import { IoIosStarHalf, IoIosPricetags } from 'react-icons/io';
 
-const ProductDetails = () => {
+const ProductDetails = ({ productId }) => {
   const [activeImage, setActiveImage] = useState('/HomeAssets/SpareParts/ProductDetails/MainImg.png');
   const [quantity, setQuantity] = useState(1);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+
+  useEffect(() => {
+    console.log("Fetch product with ID:", productId);
+    // Example: fetch(`/api/products/${productId}`)
+    //   .then(res => res.json())
+    //   .then(data => setProduct(data));
+  }, [productId]);
 
   const breadcrumbs = ['Home', 'Spare parts', 'Genuine BMW 5-Series Front Bumper - 2023'];
 
@@ -80,7 +88,7 @@ const ProductDetails = () => {
                 height={500}
                 className={styles.mainImage}
               />
-              
+
               <button
                 className={styles.prevButton}
                 onClick={() => {
@@ -122,6 +130,8 @@ const ProductDetails = () => {
             </div>
           </section>
 
+
+          <h2 className={styles.productId}>Currently viewing product ID: {productId}</h2>
           {/* Product Details */}
           <section className={styles.productDetails}>
             <div className={styles.titlePriceRow}>
@@ -220,137 +230,137 @@ const ProductDetails = () => {
             <button className={styles.checkButton}>Check</button>
           </section>
         </div>
-      </div> 
-
-  {/* Reviews Section */}
-<section className={styles.reviewsSection}>
-  <h2 className={styles.reviewsTitle}>Customer Reviews</h2>
-  <div className={styles.reviewsGrid}>
-    {reviews.map((review, index) => (
-      <div key={index} className={styles.reviewCard}>
-        <div className={styles.reviewHeader}>
-          <div className={styles.reviewUserInfo}>
-            {/* Customer avatar */}
-            <div className={styles.reviewAvatar}>
-              <Image
-                src="/HomeAssets/SpareParts/ProductDetails/ReviewImg.jpg"
-                alt={review.name}
-                width={60}
-                height={60}
-                className={styles.avatarImage}
-              />
-            </div>
-
-            {/* Rating placeholder */}
-            <div className={styles.reviewRating}></div>
-
-            {/* Styled Loved It! */}
-            <div
-              className={styles.highlightReview}
-              style={{
-                fontSize: "1.5rem",
-                fontWeight: "bold",
-                color: "black",
-              }}
-            >
-              Loved The Product !
-            </div>
-          </div>
-        </div>
-
-        <p className={styles.reviewComment}>{review.comment}</p>
-
-        <div className={styles.reviewFooter}>
-          <span className={styles.reviewerName}>{review.name}</span>
-        </div>
       </div>
-    ))}
-  </div>
-</section>
 
-{/* Add Review Section */}
-<section className={styles.addReviewSection}>
-  <textarea
-    className={styles.reviewTextarea}
-    placeholder="Add Review"
-  ></textarea>
-  <div className={styles.submitContainer}>
-    <button className={styles.submitButton}>Submit</button>
-  </div>
-</section>
+      {/* Reviews Section */}
+      <section className={styles.reviewsSection}>
+        <h2 className={styles.reviewsTitle}>Customer Reviews</h2>
+        <div className={styles.reviewsGrid}>
+          {reviews.map((review, index) => (
+            <div key={index} className={styles.reviewCard}>
+              <div className={styles.reviewHeader}>
+                <div className={styles.reviewUserInfo}>
+                  {/* Customer avatar */}
+                  <div className={styles.reviewAvatar}>
+                    <Image
+                      src="/HomeAssets/SpareParts/ProductDetails/ReviewImg.jpg"
+                      alt={review.name}
+                      width={60}
+                      height={60}
+                      className={styles.avatarImage}
+                    />
+                  </div>
 
-{/* Similar Listings Section */}
-<section className={styles.similarListingsSection}>
-  <h2 className={styles.similarListingsTitle}>Similar Listings</h2>
-  <div className={styles.listingsGrid}>
-    {similarListings.map((listing, index) => {
-      let imageSrc = listing.image || "/HomeAssets/SpareParts/ProductDetails/Listingimg2.png";
+                  {/* Rating placeholder */}
+                  <div className={styles.reviewRating}></div>
 
-      // Custom image for card 1 and card 4
-      if (index === 0) {
-        imageSrc = "/HomeAssets/SpareParts/ProductDetails/Listingimg2.png";
-      } else if (index === 3) {
-        imageSrc = "/HomeAssets/SpareParts/ProductDetails/Listingimg1.png";
-      }
+                  {/* Styled Loved It! */}
+                  <div
+                    className={styles.highlightReview}
+                    style={{
+                      fontSize: "1.5rem",
+                      fontWeight: "bold",
+                      color: "black",
+                    }}
+                  >
+                    Loved The Product !
+                  </div>
+                </div>
+              </div>
 
-      return (
-        <div key={index} className={styles.listingCard}>
-          {/* Image */}
-          <div className={styles.listingImageContainer}>
-            <Image
-              src={imageSrc}
-              alt={listing.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-              className={styles.listingImage}
-            />
-          </div>
+              <p className={styles.reviewComment}>{review.comment}</p>
 
-          {/* Ratings and reviews */}
-          <div className={styles.listingRatingRow}>
-            <div className={styles.ratingStars}>
-              {[...Array(5)].map((_, i) => (
-                <FaStar key={i} className={styles.starIcon} />
-              ))}
+              <div className={styles.reviewFooter}>
+                <span className={styles.reviewerName}>{review.name}</span>
+              </div>
             </div>
-            <span className={styles.reviewCount}>(23)</span>
-          </div>
-
-          {/* Title */}
-          <h3 className={styles.listingTitle}>{listing.title}</h3>
-
-          {/* Price details */}
-          <div className={styles.priceRow}>
-            <span className={styles.oldPrice}>AED 500.00</span>
-            <span className={styles.discountBadge}>10% OFF</span>
-          </div>
-
-          {/* Footer */}
-          <div className={styles.listingFooter}>
-            <span className={styles.listingPrice}>{listing.price}</span>
-            <button className={styles.arrowButton}>
-              <FaArrowRight />
-            </button>
-          </div>
+          ))}
         </div>
-      );
-    })}
-  </div>
-</section>
+      </section>
+
+      {/* Add Review Section */}
+      <section className={styles.addReviewSection}>
+        <textarea
+          className={styles.reviewTextarea}
+          placeholder="Add Review"
+        ></textarea>
+        <div className={styles.submitContainer}>
+          <button className={styles.submitButton}>Submit</button>
+        </div>
+      </section>
+
+      {/* Similar Listings Section */}
+      <section className={styles.similarListingsSection}>
+        <h2 className={styles.similarListingsTitle}>Similar Listings</h2>
+        <div className={styles.listingsGrid}>
+          {similarListings.map((listing, index) => {
+            let imageSrc = listing.image || "/HomeAssets/SpareParts/ProductDetails/Listingimg2.png";
+
+            // Custom image for card 1 and card 4
+            if (index === 0) {
+              imageSrc = "/HomeAssets/SpareParts/ProductDetails/Listingimg2.png";
+            } else if (index === 3) {
+              imageSrc = "/HomeAssets/SpareParts/ProductDetails/Listingimg1.png";
+            }
+
+            return (
+              <div key={index} className={styles.listingCard}>
+                {/* Image */}
+                <div className={styles.listingImageContainer}>
+                  <Image
+                    src={imageSrc}
+                    alt={listing.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    className={styles.listingImage}
+                  />
+                </div>
+
+                {/* Ratings and reviews */}
+                <div className={styles.listingRatingRow}>
+                  <div className={styles.ratingStars}>
+                    {[...Array(5)].map((_, i) => (
+                      <FaStar key={i} className={styles.starIcon} />
+                    ))}
+                  </div>
+                  <span className={styles.reviewCount}>(23)</span>
+                </div>
+
+                {/* Title */}
+                <h3 className={styles.listingTitle}>{listing.title}</h3>
+
+                {/* Price details */}
+                <div className={styles.priceRow}>
+                  <span className={styles.oldPrice}>AED 500.00</span>
+                  <span className={styles.discountBadge}>10% OFF</span>
+                </div>
+
+                {/* Footer */}
+                <div className={styles.listingFooter}>
+                  <span className={styles.listingPrice}>{listing.price}</span>
+                  <button className={styles.arrowButton}>
+                    <FaArrowRight />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
 
-{/* Empty big box below Similar Listings */}
-<div 
-  style={{
-    width: "100%",
-    height: "300px",
-    backgroundColor: "#fff",
-    borderRadius: "10px",
-    border: "1px solid #ccc",
-    marginTop: "40px",
-    marginBottom: "60px"
-  }}
-></div>
+      {/* Empty big box below Similar Listings */}
+      <div
+        style={{
+          width: "100%",
+          height: "300px",
+          backgroundColor: "#fff",
+          borderRadius: "10px",
+          border: "1px solid #ccc",
+          marginTop: "40px",
+          marginBottom: "60px"
+        }}
+      ></div>
 
     </div>
   );

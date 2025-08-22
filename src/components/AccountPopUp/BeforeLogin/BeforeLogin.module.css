@@ -1,0 +1,168 @@
+.AfterLogin {
+  width: 301px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+/* Popup Container */
+.popupContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Profile Box */
+.profileBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.profileBox h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.profileBox p {
+  margin: 0;
+  font-size: 13px;
+  color: #999;
+}
+
+.editIcon {
+  font-size: 18px;
+  color: #555;
+  cursor: pointer;
+}
+
+/* Options Box */
+.optionsBox {
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #555;
+  border-bottom: 1px solid #eee;
+}
+
+.option:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  font-size: 18px;
+  color: #444;
+}
+
+/* Link List */
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.linkList li {
+  width: 100%;
+  text-align: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #333 !important;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.linkList li:last-child {
+  border-bottom: none;
+}
+
+/* Logout Button */
+.logoutBtn {
+  margin-top: auto;
+  background-color: #f8b920;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background-color: #e0a815;
+}
+
+/* Responsive */
+@media (max-width: 786px) {
+  .AfterLogin {
+    width: 100%;
+    padding: 12px;
+    background-color: #000;
+  }
+
+  .profileBox {
+    background: #222;
+  }
+
+  .profileBox h3 {
+    color: #fff;
+  }
+
+  .profileBox p {
+    color: #bbb;
+  }
+
+  .editIcon {
+    color: #fff;
+  }
+
+  .option {
+    font-size: 14px;
+    color: #eee;
+  }
+
+  .linkList li {
+    font-size: 14px !important;
+    color: #ffffff !important;
+  }
+
+  .logoutBtn {
+    font-size: 14px;
+  }
+}

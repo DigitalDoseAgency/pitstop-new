@@ -8,6 +8,7 @@ import { GiTowTruck } from "react-icons/gi";
 import { FaRegUserCircle } from "react-icons/fa";
 import { IoMdArrowDropdown } from "react-icons/io";
 import AfterLogin from '../AccountPopUp/AfterLogin/AfterLogin';
+import BeforeLogin from '../AccountPopUp/BeforeLogin/BeforeLogin';
 import AuthFlow from '../../app/AuthFlow/AuthFlow';
 import { RxHamburgerMenu } from "react-icons/rx";
 import { IoLocationOutline, IoSearchOutline, IoFilterOutline } from "react-icons/io5";
@@ -82,7 +83,7 @@ const Navbar = () => {
 
             {showPopupSection && (
               <div className={style.popupWrapper}>
-                <AfterLogin
+                <BeforeLogin
                   closeNavbarSection={() => setShowPopupSection(false)}
                   openLoginPopup={() => {
                     setShowLoginPopup(true);

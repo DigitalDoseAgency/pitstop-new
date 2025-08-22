@@ -1,33 +1,41 @@
 "use client";
 import React, { useState } from 'react';
+import { useRouter } from "next/navigation";
 import styles from './spareMain.module.css';
-import Image from "next/image";
 import SidebarFilter from '../../../../components/SidebarFilter/SidebarFilter';
 import { RiArrowDropDownLine } from "react-icons/ri";
 
 import SparePartsCard from '../../../../components/ResuableCards/SparePartsCard/SparePartsCard'; 
 
 const SparePartsMain = () => {
+  const router = useRouter();
   const [activeToggle, setActiveToggle] = useState('cars');
   const [isSortByOpen, setIsSortByOpen] = useState(false);
   const [sortOption, setSortOption] = useState('Relevance');
 
-  const sortOptions = ['Relevance', 'Price (low to high)', 'Price (high to low)', 'Newest first', 'Oldest first'];
+  const sortOptions = [
+    'Relevance', 
+    'Price (low to high)', 
+    'Price (high to low)', 
+    'Newest first', 
+    'Oldest first'
+  ];
   
   const cardsData = [
-    { id: 1 },
-    { id: 2 },
-    { id: 3 },
-    { id: 4 },
-    { id: 5 },
-    { id: 6 },
-    { id: 7 },
-    { id: 8 },
-    { id: 9 }
+    { id: 1, partName: "BMW Bumper", price: "AED 2500" },
+    { id: 2, partName: "Audi Headlight", price: "AED 1800" },
+    { id: 3, partName: "Mercedes Mirror", price: "AED 900" },
+    { id: 4, partName: "Toyota Grill", price: "AED 600" },
+    { id: 5, partName: "Honda Taillight", price: "AED 700" },
+    { id: 6, partName: "Nissan Bonnet", price: "AED 1200" },
+    { id: 7, partName: "Kia Door Handle", price: "AED 250" },
+    { id: 8, partName: "Ford Alloy Wheel", price: "AED 1500" },
+    { id: 9, partName: "Chevrolet Fender", price: "AED 950" },
   ];
 
   return (
     <div>
+      {/* Header Section */}
       <div className={styles.headerControls}>
         <div className={styles.toggleContainer}>
           <button 
@@ -71,6 +79,7 @@ const SparePartsMain = () => {
         </div>
       </div>
 
+      {/* Main Content */}
       <div className={styles.mainContent}>
         <div className={styles.sideFilterBox}>
           <SidebarFilter />
@@ -80,19 +89,15 @@ const SparePartsMain = () => {
           {cardsData.map(card => (
             <SparePartsCard 
               key={card.id}
-              image={card.image}
-              title={card.title}
+              partName={card.partName}
               price={card.price}
-              condition={card.condition}
-              compatible={card.compatible}
-              location={card.location}
-              dealer={card.dealer}
-              tags={card.tags}
+              onViewDetails={() => router.push(`/SpareParts/ProductDetail/${card.id}`)}
             />
           ))}
         </div>
       </div>
 
+      {/* Info Banner */}
       <div className={styles.infoBanner}>
         <p className={styles.infoText}>
           Whether you need to replace a broken part or upgrade your car, 

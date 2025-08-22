@@ -17,9 +17,8 @@ const SparePartsCard = ({
   Seller = "Car Zilla Auto Service",
   QuickTags = ["OEM", "Genuine", "Fast Delivery", "Genuine", "Fast Delivery", "Genuine", "Fast Delivery"],
   onViewDetails = () => { },
-
-
 }) => {
+
   return (
     <div className={style.sparePartsCard}>
       <section className={style.CardImageSection}>
@@ -77,7 +76,7 @@ const SparePartsCard = ({
 
 
 
-        <button className={style.cardBtn}>View Details</button>
+        <button className={style.cardBtn} onClick={onViewDetails}>View Details</button>
       </section>
     </div>
   )
