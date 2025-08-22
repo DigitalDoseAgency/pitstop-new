@@ -117,6 +117,8 @@ const CarSlider = () => {
   ];
 
   return (
+    <main className={styles.sliderMain}>
+
     <div className={styles['car-slider-container']}>
       <Swiper
         modules={[Autoplay]}
@@ -194,6 +196,8 @@ const CarSlider = () => {
         ))}
       </Swiper>
     </div>
+    </main>
+
   );
 };
 

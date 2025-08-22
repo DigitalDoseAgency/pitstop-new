@@ -213,7 +213,7 @@
   .car-slider-container :global(.swiper-slide) .car-card {
     width: 260px;
   }
-  
+
   .car-slider-container {
     min-height: 450px;
   }
@@ -224,22 +224,67 @@
     opacity: 1;
     transform: scale(1);
   }
-  
+
   .car-slider-container :global(.swiper-slide-active) {
     transform: scale(1);
   }
-  
+
   .car-card,
   .car-slider-container :global(.swiper-slide) .car-card {
     width: 250px;
   }
-  
+
   .car-image-container {
     height: 160px;
   }
-  
+
   .car-slider-container {
     padding: 40px 0;
     min-height: 400px;
+    width: 100% !important;
+  }
+}
+
+.sliderMain {
+  width: 100% !important;
+}
+
+@media (max-width: 786px) {
+  .sliderMain {
+    width: 100% !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .car-card,
+  .car-slider-container :global(.swiper-slide) .car-card {
+    /* Change from fixed width to a more responsive approach */
+    width: 90%; /* Let the card take 90% of the parent width */
+    max-width: 250px; /* Keep a maximum size to maintain design */
+    margin: 0 auto; /* Center the card horizontally */
+  }
+
+  .car-slider-container {
+    padding: 40px 0;
+    min-height: 400px;
+    width: 100%; /* No need for !important here, it's already a good practice */
+    overflow: hidden; /* CRITICAL: This hides the overflowing content */
+  }
+
+  /*
+  The Swiper breakpoints in your JSX already handle the slidesPerView for mobile.
+  We just need to make sure the container and slides don't overflow.
+  */
+  .car-slider-container :global(.swiper-slide) {
+    /* You already set transform: scale(1) in your existing CSS for mobile, which is good */
+    transform: scale(1);
+    /* No need for opacity transitions on mobile for this fix */
+  }
+
+  /* Make sure the Swiper container itself is properly contained */
+  .car-slider-container :global(.swiper) {
+    overflow: hidden; /* Ensures the Swiper container doesn't overflow */
+    height: auto;
   }
 }
