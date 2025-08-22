@@ -1,5 +1,7 @@
 import React from 'react';
 import styles from './guideMain.module.css';
+import { FaClock, FaTruckTow, FaPhone } from 'react-icons/fa'; 
+import { GiTowTruck } from "react-icons/gi";
 
 const GuideMain = () => {
   return (
@@ -65,15 +67,16 @@ const GuideMain = () => {
             {/* The buttons are now inside the main content section */}
             <div className={styles.towingButtons}>
               <button className={styles.towingButton}>
-                <span className={styles.buttonIcon}>&#x23F1;</span>
+                <span className={styles.buttonIcon}><FaClock/></span>
                 Less than 30 MIN to reach at your place
               </button>
               <button className={styles.towingButton}>
-                <span className={styles.buttonIcon}>&#x1F504;</span>
+                <span className={styles.buttonIcon}><GiTowTruck />
+</span>
                 24x7 EMERGENCY Towing Service
               </button>
               <button className={styles.towingButton}>
-                <span className={styles.buttonIcon}>&#x1F4DE;</span>
+                <span className={styles.buttonIcon}><FaPhone/></span>
                 EMERGENCY CALL
               </button>
             </div>

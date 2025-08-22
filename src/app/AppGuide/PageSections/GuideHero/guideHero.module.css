@@ -1,3 +1,4 @@
+/* Hero section styles */
 .heroContainer {
   position: relative;
   width: 100%;
@@ -6,7 +7,8 @@
   align-items: center;
   justify-content: flex-start;
   color: #fff;
-  background-image: url('/GuideAssets/bgimg.png'); /* Placeholder image */
+  /* Use a proper image URL or a placeholder */
+  background-image: url('/GuideAssets/bgimg.png'); 
   background-size: cover;
   background-position: center;
 }
@@ -37,12 +39,12 @@
 .subtitle {
   font-size: 3.5rem;
   font-weight: 700;
-  color: #FFC107; /* The yellow color from the image */
+  color: #ffb700; /* Adjusted to a more orange-yellow to match the image */
   margin-bottom: 1.5rem;
 }
 
 .description {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   line-height: 1.6;
   margin-bottom: 2rem;
 }
@@ -50,15 +52,16 @@
 .ctaButton {
   display: flex;
   align-items: center;
-  padding: 1rem 2rem;
-  background-color: #FFC107;
+  padding: 1rem 3rem; /* Increased horizontal padding */
+  background-color: #ffb700; /* Adjusted to a more orange-yellow to match the image */
   color: #000;
   border: none;
-  border-radius: 50px;
-  font-size: 1rem;
+  border-radius: 12px; /* Adjusted to a more rectangular shape */
+  font-size: 1.2rem; /* Increased font size */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .ctaButton:hover {
