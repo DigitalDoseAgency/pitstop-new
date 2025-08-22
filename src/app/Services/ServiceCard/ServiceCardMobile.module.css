@@ -119,7 +119,7 @@
 .mobilebuttonsContainer {
   display: flex;
   justify-content: flex-end;
-  gap: 3rem;
+  gap: 1rem;
   padding: 1rem;
   padding-bottom: 0rem;
   }

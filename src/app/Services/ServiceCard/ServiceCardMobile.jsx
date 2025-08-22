@@ -43,8 +43,8 @@ function CarServiceTop({ image, name, address, timing, price, features }) {
 
 
       <div className={styles.mobilebuttonsContainer}>
-  <button className={styles.mobileoutlinedButton}>View on Maps</button>
-  <button className={styles.mobilefilledButton}>View Profile</button>
+  <button className={styles.mobileoutlinedButton}>View&nbsp;on&nbsp;Maps</button>
+  <button className={styles.mobilefilledButton}>View&nbsp;Profile</button>
 </div>
     </div>
   );
