@@ -84,7 +84,7 @@
 }
 
 .searchSection button {
-  padding: 0.40rem 3rem;
+  padding: 0.4rem 3rem;
   background-color: var(--color-primary);
   border: none;
   color: white;
@@ -102,3 +102,9 @@
   color: var(--color-primary);
   transform: scale(1.02);
 } */
+
+@media (max-width: 786px) {
+  .heroSection {
+    display: none;
+  }
+}

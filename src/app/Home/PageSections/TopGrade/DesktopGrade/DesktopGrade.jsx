@@ -1,10 +1,10 @@
 'use client'
 import React from 'react'
-import Part from './image.png'
+import Part from '../image.png'
 import { MdLocationPin } from "react-icons/md";
-import style from './topGrade.module.css'
+import style from './DesktopGrade.module.css'
 
-const TopGrade = () => {
+const DesktopGrade = () => {
 
     const spareParts =
     {
@@ -155,4 +155,4 @@ const TopGrade = () => {
     )
 }
 
-export default TopGrade
+export default DesktopGrade
