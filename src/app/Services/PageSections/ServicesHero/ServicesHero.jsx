@@ -1,13 +1,70 @@
 "use client";
 import React from "react";
 import styles from "./ServicesHero.module.css";
-// import bannerImage from '/ServicesAssets/bg.png'
 import { FaSearch } from "react-icons/fa";
+import { useRouter } from "next/navigation"; // ✅ navigation hook
 import ServiceCard from "../../ServiceCard/ServiceCard.jsx";
 
 const ServicesHero = () => {
+  const router = useRouter();
+
+  // Dummy data (you might fetch this later)
+  const services = [
+    {
+      id: 1,
+      image: "/ServicesAssets/car.png",
+      name: "Carzilla Auto Service",
+      address: "Al Wahda Road, Sharjah",
+      timing: "8 AM – 11 PM",
+      rating: 5,
+      features: [
+        "Engine & Transmission Services",
+        "Body & Paint Services",
+        "Routine Maintenance Services",
+        "AC & Heating System Services",
+      ],
+    },
+    {
+      id: 2,
+      image: "/ServicesAssets/car.png",
+      name: "Speedy Motors",
+      address: "Dubai Marina, Dubai",
+      timing: "9 AM – 10 PM",
+      rating: 4,
+      features: [
+        "Oil Change",
+        "Brake Services",
+        "Tire Services",
+        "Battery Replacement",
+      ],
+    },
+    {
+      id: 3,
+      image: "/ServicesAssets/car.png",
+      name: "QuickFix Garage",
+      address: "Deira, Dubai",
+      timing: "7 AM – 9 PM",
+      rating: 5,
+      features: [
+        "Diagnostics",
+        "Electrical System Services",
+        "Suspension Services",
+      ],
+    },
+  ];
+
+  // ✅ Handlers
+  const handleViewProfile = (id) => {
+    router.push(`/services/garagedetails/${id}`);
+  };
+
+  const handleViewMap = (address) => {
+    window.open(`https://maps.google.com?q=${encodeURIComponent(address)}`, "_blank");
+  };
+
   return (
     <div className={styles.main}>
+      {/* ===== Desktop View ===== */}
       <div className={styles.desktopView}>
         <div
           className={styles.banner}
@@ -29,6 +86,8 @@ const ServicesHero = () => {
             </div>
           </div>
         </div>
+
+        {/* Filters */}
         <div className={styles.filterWrapper}>
           <select className={styles.filterSelect}>
             <option className={styles.filtertext}>Location</option>
@@ -56,22 +115,20 @@ const ServicesHero = () => {
         </div>
       </div>
 
+      {/* ===== Mobile View ===== */}
       <div className={styles.mobileView}>
-
-
         <div className={styles.bannerContainer}>
-      <div className={styles.textOverlay}>
-        <h1 className={styles.headingMobile}>
-          Book an <span className={styles.highlightMobile}>Inspection</span> or{" "}
-          <span className={styles.highlightMobile}>Service</span> at Trusted Garages!
-        </h1>
-        <p className={styles.subtextMobile}>
-          Choose the garage that best meets your needs, and book a service in
-          just a few clicks.
-        </p>
-      </div>
-    </div>
-
+          <div className={styles.textOverlay}>
+            <h1 className={styles.headingMobile}>
+              Book an <span className={styles.highlightMobile}>Inspection</span>{" "}
+              or <span className={styles.highlightMobile}>Service</span> at Trusted Garages!
+            </h1>
+            <p className={styles.subtextMobile}>
+              Choose the garage that best meets your needs, and book a service
+              in just a few clicks.
+            </p>
+          </div>
+        </div>
 
         <h2 className={styles.mobileHeading}>Find The Best Garage</h2>
 
@@ -96,52 +153,23 @@ const ServicesHero = () => {
         </div>
       </div>
 
+      {/* ===== Cards Section (Shared) ===== */}
       <div className={styles.cardsSection}>
-        <ServiceCard
-          image="/ServicesAssets/car.png"
-          name="Carzilla Auto Service"
-          address="Al Wahda Road, Sharjah"
-          timing="8 AM – 11 PM"
-          rating={5}
-          features={[
-            "Engine & Transmission Services",
-            "Body & Paint Services",
-            "Routine Maintenance Services",
-            "AC & Heating System Services",
-            "Engine & Transmission Services",
-            "Engine & Transmission Services",
-          ]}
-        />
-        <ServiceCard
-          image="/ServicesAssets/car.png"
-          name="Carzilla Auto Service"
-          address="Al Wahda Road, Sharjah"
-          timing="8 AM – 11 PM"
-          rating={5}
-          features={[
-            "Engine & Transmission Services",
-            "Body & Paint Services",
-            "Routine Maintenance Services",
-            "AC & Heating System Services",
-            "Engine & Transmission Services",
-            "Engine & Transmission Services",
-          ]}
-        />
-        <ServiceCard
-          image="/ServicesAssets/car.png"
-          name="Carzilla Auto Service"
-          address="Al Wahda Road, Sharjah"
-          timing="8 AM – 11 PM"
-          rating={5}
-          features={[
-            "Engine & Transmission Services",
-            "Body & Paint Services",
-            "Routine Maintenance Services",
-            "AC & Heating System Services",
-            "Engine & Transmission Services",
-            "Engine & Transmission Services",
-          ]}
-        />
+        {services.map((service) => (
+          <ServiceCard
+            key={service.id}
+            id={service.id}
+            image={service.image}
+            name={service.name}
+            address={service.address}
+            timing={service.timing}
+            rating={service.rating}
+            features={service.features}
+            // ✅ passing handlers down
+            onViewProfile={() => handleViewProfile(service.id)}
+            onViewMap={() => handleViewMap(service.address)}
+          />
+        ))}
       </div>
     </div>
   );

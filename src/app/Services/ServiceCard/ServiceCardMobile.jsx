@@ -2,7 +2,18 @@ import React from "react";
 import styles from "./ServiceCardMobile.module.css";
 import { FaMapMarkerAlt, FaClock } from "react-icons/fa";
 
-function CarServiceTop({ image, name, address, timing, price, features }) {
+function CarServiceMobile({
+  id,
+  image,
+  name,
+  address,
+  timing,
+  price,
+  features,
+  onViewProfile, // ✅ prop
+  onViewMap,     // ✅ prop
+  onBook,        // optional (if needed)
+}) {
   return (
     <div className={styles.mobilecard}>
       {/* Top Section */}
@@ -31,23 +42,36 @@ function CarServiceTop({ image, name, address, timing, price, features }) {
           </div>
 
           {/* Price */}
-          <div className={styles.mobileprice}>{price}</div>
+          {price && <div className={styles.mobileprice}>{price}</div>}
         </div>
       </div>
 
       {/* Services Section */}
       <div className={styles.mobileservicesBox}>
         <span className={styles.mobileservicesLabel}>Services</span>
-        <p className={styles.mobileservicesText}>{features && features.join(" | ")}</p>
+        <p className={styles.mobileservicesText}>
+          {features && features.join(" | ")}
+        </p>
       </div>
 
-
+      {/* Buttons */}
       <div className={styles.mobilebuttonsContainer}>
-  <button className={styles.mobileoutlinedButton}>View on Maps</button>
-  <button className={styles.mobilefilledButton}>View Profile</button>
-</div>
+        <button
+          className={styles.mobileoutlinedButton}
+          onClick={() => onViewMap?.(id)}   // ✅ callback
+        >
+          View on Maps
+        </button>
+
+        <button
+          className={styles.mobilefilledButton}
+          onClick={() => onViewProfile?.(id)} // ✅ callback
+        >
+          View Profile
+        </button>
+      </div>
     </div>
   );
 }
 
-export default CarServiceTop;
+export default CarServiceMobile;
