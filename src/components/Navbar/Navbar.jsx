@@ -148,7 +148,7 @@ const Navbar = () => {
           <RxCross2 />
         </button>
 
-        <AfterLogin 
+        <BeforeLogin 
           closeSlider={closeSlider}   // ✅ Pass close function here too
           closeNavbarSection={() => setShowPopupSection(false)}
           openLoginPopup={() => setShowLoginPopup(true)}

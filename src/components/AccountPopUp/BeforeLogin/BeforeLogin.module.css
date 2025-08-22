@@ -156,6 +156,10 @@
     font-size: 14px;
     color: #eee;
   }
+  .option span{
+    font-size: 14px;
+    color: #222;
+  }
 
   .linkList li {
     font-size: 14px !important;
