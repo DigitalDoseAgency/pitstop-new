@@ -78,7 +78,7 @@ const Navbar = () => {
             >
               <FaRegUserCircle className={style.truckIcon} />
               <span>Account</span>
-              <IoMdArrowDropdown className={style.truckIcon} />
+              <IoMdArrowDropdown className={style.ArrowIcon} />
             </button>
 
             {showPopupSection && (

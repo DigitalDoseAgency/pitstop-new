@@ -10,15 +10,22 @@ export default function RootLayout({ children }) {
   const pathname = usePathname();
   const [loading, setLoading] = useState(true);
 
+  // Initial loader
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 
+  // When route changes
   useEffect(() => {
     if (!loading) {
       setLoading(true);
-      const timer = setTimeout(() => setLoading(false), 800);
+      const timer = setTimeout(() => {
+        setLoading(false);
+        if (typeof window !== "undefined") {
+          window.scrollTo(0, 0);
+        }
+      }, 800);
       return () => clearTimeout(timer);
     }
   }, [pathname]);

@@ -79,6 +79,10 @@
   width: 30px;
   height: 30px;
 }
+.truckIcon {
+  width: 30px;
+  height: 30px;
+}
 
 /* Flash Animation */
 .towBtn::after {
