@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './guideMain.module.css';
-import { FaClock, FaTruckTow, FaPhone } from 'react-icons/fa'; 
+import { FaClock, FaTruckTow, FaPhone } from 'react-icons/fa';
 import { GiTowTruck } from "react-icons/gi";
 
 const GuideMain = () => {
@@ -16,39 +16,56 @@ const GuideMain = () => {
             {/* Step 1 */}
             <div className={styles.stepBox}>
               <div className={styles.stepNumber}>1</div>
-              <h3 className={styles.stepTitle}>Download Pitstop App</h3>
-              <p className={styles.stepText}>Enter your vehicle's location and issue.</p>
+              <div className={styles.stepContent}>
+                <h3 className={styles.stepTitle}>Download Pitstop App</h3>
+                <p className={styles.stepText}>
+                  Enter your vehicle's location and issue.
+                </p>
+              </div>
             </div>
             {/* Step 3 */}
             <div className={styles.stepBox}>
               <div className={styles.stepNumber}>3</div>
-              <h3 className={styles.stepTitle}>Track Your Tow</h3>
-              <p className={styles.stepText}>See the driver's ETA in real-time.</p>
+              <div className={styles.stepContent}>
+                <h3 className={styles.stepTitle}>Track Your Tow</h3>
+                <p className={styles.stepText}>
+                  See the driver's ETA in real-time.
+                </p>
+              </div>
             </div>
           </div>
-          
+
           {/* The main mobile phone image in the center */}
           <div className={styles.mobileImageContainer}>
-            <img 
-              src="GuideAssets/mobile.png" 
-              alt="Mobile app screen showing a tow car service interface." 
+            <img
+              src="GuideAssets/mobile.png"
+              alt="Mobile app screen showing a tow car service interface."
               className={styles.mobileAppImage}
             />
           </div>
-          
+
           {/* Column for steps 2 and 4 */}
           <div className={styles.rightColumn}>
             {/* Step 2 */}
             <div className={styles.stepBox}>
               <div className={styles.stepNumber}>2</div>
-              <h3 className={styles.stepTitle}>Request a Tow</h3>
-              <p className={styles.stepText}>Enter your vehicle's location and issue.</p>
+              <div className={styles.stepContent}>
+                <h3 className={styles.stepTitle}>Request a Tow</h3>
+                <p className={styles.stepText}>
+                  Enter your vehicle’s location and issue.
+                </p>
+              </div>
             </div>
+
             {/* Step 4 */}
             <div className={styles.stepBox}>
               <div className={styles.stepNumber}>4</div>
-              <h3 className={styles.stepTitle}>Get Help</h3>
-              <p className={styles.stepText}>Driver arrives and takes your car to the desired location.</p>
+              <div className={styles.stepContent}>
+                <h3 className={styles.stepTitle}>Get Help</h3>
+                <p className={styles.stepText}>
+                  Driver arrives and takes your car to the desired location.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -67,24 +84,24 @@ const GuideMain = () => {
             {/* The buttons are now inside the main content section */}
             <div className={styles.towingButtons}>
               <button className={styles.towingButton}>
-                <span className={styles.buttonIcon}><FaClock/></span>
+                <span className={styles.buttonIcon}><FaClock /></span>
                 Less than 30 MIN to reach at your place
               </button>
               <button className={styles.towingButton}>
                 <span className={styles.buttonIcon}><GiTowTruck />
-</span>
+                </span>
                 24x7 EMERGENCY Towing Service
               </button>
               <button className={styles.towingButton}>
-                <span className={styles.buttonIcon}><FaPhone/></span>
+                <span className={styles.buttonIcon}><FaPhone /></span>
                 EMERGENCY CALL
               </button>
             </div>
           </div>
           <div className={styles.towingImageContainer}>
-            <img 
-              src="GuideAssets/truck.png" 
-              alt="A towing truck with a car on its platform." 
+            <img
+              src="GuideAssets/truck.png"
+              alt="A towing truck with a car on its platform."
               className={styles.truckImage}
             />
           </div>
@@ -100,15 +117,15 @@ const GuideMain = () => {
             <h2 className={styles.downloadTitle}>Download Now!!</h2>
             <div className={styles.appStoreLinks}>
               <a href="#">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" 
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
                   alt="Download on the App Store"
                   className={styles.appStoreButton}
                 />
               </a>
               <a href="#">
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
                   alt="Get it on Google Play"
                   className={styles.appStoreButton}
                 />
@@ -116,9 +133,9 @@ const GuideMain = () => {
             </div>
           </div>
           <div className={styles.downloadImageContainer}>
-            <img 
-              src="GuideAssets/mobile.png" 
-              alt="Mobile phone with app screenshots." 
+            <img
+              src="GuideAssets/mobile.png"
+              alt="Mobile phone with app screenshots."
               className={styles.downloadMobileImage}
             />
           </div>
