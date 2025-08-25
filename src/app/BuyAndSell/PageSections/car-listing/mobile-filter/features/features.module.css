@@ -1,0 +1,267 @@
+.featuresContainer {
+  padding: 16px 0;
+  width: 100%;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.featureItem {
+  width: 100%;
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  min-height: 140px;
+  position: relative;
+}
+
+.featureCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #d1d5db;
+}
+
+.featureCardSelected {
+  border-color: #f59e0b !important;
+  background: #fefbf0 !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2) !important;
+}
+
+.featureCardSelected:hover {
+  border-color: #f59e0b !important;
+  background: #fefbf0 !important;
+}
+
+.checkboxContainer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.customCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.featureCard:hover .customCheckbox {
+  border-color: #f59e0b;
+}
+
+.customCheckboxSelected {
+  background: #f59e0b !important;
+  border-color: #f59e0b !important;
+}
+
+.checkIcon {
+  width: 12px;
+  height: 12px;
+  color: white;
+}
+
+.featureIconContainer {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureIcon {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.iconText {
+  font-size: 24px;
+  color: white;
+  filter: brightness(1.2);
+}
+
+.featureLabelContainer {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.hiddenCheckbox {
+  display: none;
+}
+
+.applyContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-bottom: 24px;
+}
+
+.applyButton {
+  background: transparent;
+  color: #f59e0b;
+  border: 2px solid #f59e0b;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.applyButton:hover {
+  background: #f59e0b;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.featuresContainer {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .featuresGrid {
+    gap: 12px;
+  }
+  
+  .featureCard {
+    padding: 16px 12px;
+    min-height: 120px;
+  }
+  
+  .featureIcon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .iconText {
+    font-size: 20px;
+  }
+  
+  .featureLabel {
+    font-size: 13px;
+  }
+  
+  .customCheckbox {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .checkIcon {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featuresGrid {
+    gap: 8px;
+  }
+  
+  .featureCard {
+    padding: 12px 8px;
+    min-height: 100px;
+  }
+  
+  .featureIcon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .iconText {
+    font-size: 18px;
+  }
+  
+  .featureLabel {
+    font-size: 12px;
+  }
+  
+  .customCheckbox {
+    width: 16px;
+    height: 16px;
+    top: 8px;
+    right: 8px;
+  }
+  
+  .checkIcon {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .featureCard {
+    padding: 16px 12px;
+    min-height: 80px;
+    flex-direction: row;
+    text-align: left;
+  }
+  
+  .featureIconContainer {
+    margin-bottom: 0;
+    margin-right: 12px;
+  }
+  
+  .featureLabelContainer {
+    text-align: left;
+    justify-content: flex-start;
+  }
+  
+  .checkboxContainer {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,259 @@
+.colorsContainer {
+  padding: 16px 0;
+  width: 100%;
+}
+
+.colorsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.colorItem {
+  width: 100%;
+}
+
+.colorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  height: 140px;
+  position: relative;
+}
+
+.colorCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #d1d5db;
+}
+
+.colorCardSelected {
+  border-color: #f59e0b !important;
+  background: #fefbf0 !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2) !important;
+}
+
+.colorCardSelected:hover {
+  border-color: #f59e0b !important;
+  background: #fefbf0 !important;
+}
+
+.checkboxContainer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.customCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.colorCard:hover .customCheckbox {
+  border-color: #f59e0b;
+}
+
+.customCheckboxSelected {
+  background: #f59e0b !important;
+  border-color: #f59e0b !important;
+}
+
+.checkIcon {
+  width: 12px;
+  height: 12px;
+  color: white;
+}
+
+.carImageContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.carImage {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.carIcon {
+  font-size: 40px;
+  transition: all 0.2s ease;
+}
+
+.colorCard:hover .carIcon {
+  transform: scale(1.05);
+}
+
+.colorLabelContainer {
+  text-align: center;
+  margin-top: auto;
+}
+
+.colorLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.hiddenCheckbox {
+  display: none;
+}
+
+.applyContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+  padding-bottom: 24px;
+}
+
+.applyButton {
+  background: transparent;
+  color: #f59e0b;
+  border: 2px solid #f59e0b;
+  padding: 12px 48px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.applyButton:hover {
+  background: #f59e0b;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Special styling for different color cars */
+.colorCard[data-color="white"] .carImage {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.colorCard[data-color="black"] .carImage {
+  filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.2));
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.colorsContainer {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .colorsGrid {
+    gap: 12px;
+  }
+  
+  .colorCard {
+    padding: 16px 12px;
+    height: 120px;
+  }
+  
+  .carImage {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .carIcon {
+    font-size: 32px;
+  }
+  
+  .colorLabel {
+    font-size: 13px;
+  }
+  
+  .customCheckbox {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .checkIcon {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .colorsGrid {
+    gap: 8px;
+  }
+  
+  .colorCard {
+    padding: 12px 8px;
+    height: 100px;
+  }
+  
+  .carImage {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .carIcon {
+    font-size: 28px;
+  }
+  
+  .colorLabel {
+    font-size: 12px;
+  }
+  
+  .customCheckbox {
+    width: 16px;
+    height: 16px;
+    top: 8px;
+    right: 8px;
+  }
+  
+  .checkIcon {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* Grid adjustments for odd number of items */
+.colorsGrid .colorItem:last-child:nth-child(odd) {
+  grid-column: 1 / 2;
+}
+
+@media (max-width: 360px) {
+  .colorsGrid .colorItem:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
