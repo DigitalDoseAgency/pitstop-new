@@ -45,7 +45,6 @@ function NotificationPage() {
     <>
     <div className="page-container"> {/* New wrapper for layout fix */}
       <main className='notification-page'>
-
         {/* Breadcrumb */}
         <div className="breadcrumb-container">
           <FaHome className="breadcrumb-icon" />
@@ -100,17 +99,13 @@ function NotificationPage() {
             onMarkSeen={markAsSeen}
             />
         </div>
-        
-          
       </main>
-   
-
       {/* Footer stays at bottom now */}
     </div>
     <div className="_footet_for_notification">
       <Footer/>
     </div>
-            </>
+  </>
   );
 }
 

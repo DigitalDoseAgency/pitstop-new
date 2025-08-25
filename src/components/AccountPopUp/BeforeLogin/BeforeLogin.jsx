@@ -38,6 +38,13 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
     closeSlider && closeSlider();
   };
 
+    const navigateToNotifications = () => {
+    router.push('/Notifications'); 
+    closeNavbarSection && closeNavbarSection();
+    closeSlider && closeSlider();
+  };
+
+
   return (
     <div className={style.AfterLogin}>
       {/* Profile Section */}
@@ -59,7 +66,7 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
           <FaFileInvoiceDollar className={style.icon} />
           <span>Evaluate price</span>
         </div>
-        <div className={style.option}>
+        <div className={style.option} onClick={navigateToNotifications}>
           <FaBell className={style.icon} />
           <span>Notifications</span>
         </div>

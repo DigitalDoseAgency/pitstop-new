@@ -136,9 +136,11 @@
 
   .notification-page {
     position: relative !important;
-    padding: 84px 5% 0;
+    padding: 89px 5% 0;
     min-height: 100vh;
     display: flex;
+    flex: 1; 
+    padding-bottom: 40px;
     flex-direction: column;
     gap: 12px;
     box-sizing: border-box;
@@ -210,12 +212,15 @@
 
 /* Ensure full height layout */
 .page-container {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100vh - 80px); /* Adjust based on footer height */
 }
 
 /* Stick footer at bottom for desktop */
 ._footet_for_notification {
   position: relative;
+  
 }
 
 @media (min-width: 1351px) {

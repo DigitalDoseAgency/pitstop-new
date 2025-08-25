@@ -19,6 +19,12 @@ const AfterLogin = ({ closeNavbarSection, openLoginPopup, closeSlider }) => {
     closeSlider && closeSlider();   // ✅ ensure function is called
   };
 
+   const navigateToNotifications = () => {
+    router.push('/Notifications'); 
+    closeNavbarSection && closeNavbarSection();
+    closeSlider && closeSlider();
+  };
+
   return (
     <div className={style.AfterLogin}>
       <button
@@ -37,7 +43,7 @@ const AfterLogin = ({ closeNavbarSection, openLoginPopup, closeSlider }) => {
           <FaFileInvoiceDollar className={style.icon} />
           <span>Evaluate price</span>
         </div>
-        <div className={style.option}>
+        <div className={style.option} onClick={navigateToNotifications}>
           <FaBell className={style.icon} />
           <span>Notifications</span>
         </div>
