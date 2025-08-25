@@ -1,0 +1,229 @@
+.notification-page {
+  padding-top: 122px;
+  padding-left: 82px;
+  position: absolute;
+  
+}
+
+.breadcrumb-container {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #7a8aa0; /* light grayish blue */
+
+  font-family: sans-serif;
+}
+
+.breadcrumb-icon {
+  font-size: 20px;
+  margin-right: 6px;
+}
+
+.breadcrumb-separator {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.breadcrumb-text {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/*Notification */ 
+
+.notification-box {
+  border: 1px solid #e2e8f0; /* Light gray border */
+  border-radius: 12px; /* Rounded corners */
+  padding: 21px 24px;
+  width: fit-content; /* Shrink to fit content */
+  background-color: #ffffff; /* Optional: white background */
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.05); /* Very subtle shadow */
+  width: 969px;
+  height: 79px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.notification-text {
+  color: var(--Text-Content-title, #1e2d3e);
+  font-family: Inter;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%;
+}
+
+
+/* Buttons Css  */
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-wrapper {
+  position: relative;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #f1f5f9; /* light gray */
+  color: #334155; /* slate text */
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #fee2e2; /* light red */
+  color: #b91c1c; /* red text */
+  border: 1px solid #f87171; /* red border */
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.clear-btn {
+  margin-left: auto;
+  color: #b91c1c;
+  font-weight: 600;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+/* Hides or shows based on screen size */
+.desktop-only {
+  display: block;
+}
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 1350px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+
+  .breadcrumb-container {
+    display: none !important;
+  }
+
+  .notification-page {
+    position: relative !important;
+    padding: 84px 5% 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .clear-btn {
+    color: white;
+    display: none;
+  }
+
+  .notification-box-mobile {
+    padding: 12px 16px;
+    background-color: #fff;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
+    margin: 0;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+
+     height: auto !important;
+  min-height: unset !important;
+  max-height: unset !important;
+  }
+
+  .notification-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .notification-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e2d3e;
+  }
+
+  .notification-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  .notification-count {
+    font-weight: 600;
+    color: #b91c1c;
+  }
+
+  .delete-icon {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+  
+}
+
+
+
+/* Scroll area only for the notification list */
+.notification-scroll-wrapper {
+  max-height: calc(100vh - 310px); /* Adjust this value if needed */
+  overflow-y: auto;
+  padding-right: 6px; /* optional: avoid scrollbar over text */
+}
+
+
+/* Ensure full height layout */
+.page-container {
+  min-height: calc(100vh - 80px); /* Adjust based on footer height */
+}
+
+/* Stick footer at bottom for desktop */
+._footet_for_notification {
+  position: relative;
+}
+
+@media (min-width: 1351px) {
+  ._footet_for_notification {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    top: 800px;
+    width: 100%;
+  }
+}
