@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@iconify/react": "^6.0.0",
-    "antd": "^5.27.0",
+    "antd": "^5.27.1",
     "bootstrap": "^5.3.7",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.534.0",

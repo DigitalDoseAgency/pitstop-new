@@ -4,11 +4,12 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import { ArrowRight } from 'lucide-react';
+// Replace static icon imports with React icons
+import { FaUser } from "react-icons/fa6";
+import { PiSpeedometerFill } from "react-icons/pi";
+import { BsFillFuelPumpFill } from "react-icons/bs";
+import { GiGearStickPattern } from "react-icons/gi";
 import carImg1 from './assets/carImg1.webp'
-import gauge from './assets/gauge.svg'
-import pump from './assets/pump.svg'
-import profile from './assets/profile.svg'
-import automatic from './assets/automatic.svg'
 import Image from 'next/image';
 import styles from './carSlider.module.css';
 
@@ -26,6 +27,7 @@ const CarSlider = () => {
       price: 'AED 855,000',
       image: carImg1
     },
+    // ...existing car data...
     {
       id: 2,
       model: 'Lamborghini Huracan',
@@ -120,9 +122,17 @@ const CarSlider = () => {
     <main className={styles.sliderMain}>
 
     <div className={styles['car-slider-container']}>
+      {/* Header Section */}
+      <div className={styles['section-header']}>
+        <h1 className={styles['main-heading']}>Most Popular</h1>
+        <p className={styles['sub-heading']}>
+          "Find Your Favorite Cars & Bikes Here"
+        </p>
+      </div>
+
       <Swiper
         modules={[Autoplay]}
-        spaceBetween={30} // Increased for equal gaps
+        spaceBetween={30}
         slidesPerView={5}
         centeredSlides={true}
         autoplay={{
@@ -165,21 +175,21 @@ const CarSlider = () => {
               <div className={styles['car-details']}>
                 <div className={styles['car-specs']}>
                   <div className={styles['spec']}>
-                    <img src={gauge} className={styles['spec-icon']} alt="km" />
+                    <PiSpeedometerFill className={styles['spec-icon']} />
                     <span>{car.km}</span>
                   </div>
                   <div className={styles['spec']}>
-                    <img src={pump} className={styles['spec-icon']} alt="fuel" />
+                    <BsFillFuelPumpFill className={styles['spec-icon']} />
                     <span>{car.fuel}</span>
                   </div>
                   <div className={styles['spec']}>
-                    <img src={automatic} className={styles['spec-icon']} alt="transmission" />
+                    <GiGearStickPattern className={styles['spec-icon']} />
                     <span>{car.transmission}</span>
                   </div>
                 </div>
                 <div className={styles['car-ownership']}>
                   <div className={styles['owner-info']}>
-                    <img src={profile} className={styles['owner-icon']} alt="owner" />
+                    <FaUser className={styles['owner-icon']} />
                     <span>{car.owner}</span>
                   </div>
                   <div className={styles['car-price']}>{car.price}</div>

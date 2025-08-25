@@ -1,0 +1,203 @@
+.fuelContainer {
+  padding: 16px 0;
+  width: 100%;
+}
+
+.fuelList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.fuelItem {
+  width: 100%;
+}
+
+.fuelOption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.fuelOption:hover {
+  background: #f1f5f9;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fuelCheckbox {
+  display: none;
+}
+
+.customCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fuelOption:hover .customCheckbox {
+  border-color: #f59e0b;
+}
+
+.fuelCheckbox:checked + .customCheckbox {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.checkIcon {
+  width: 12px;
+  height: 12px;
+  color: white;
+}
+
+.fuelIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.iconText {
+  font-size: 20px;
+  filter: brightness(1.2);
+}
+
+.fuelLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
+  flex: 1;
+}
+
+.fuelCount {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.applyContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-bottom: 24px;
+}
+
+.applyButton {
+  background: transparent;
+  color: #f59e0b;
+  border: 2px solid #f59e0b;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.applyButton:hover {
+  background: #f59e0b;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fuelContainer {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .fuelOption {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  
+  .fuelIcon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .iconText {
+    font-size: 18px;
+  }
+  
+  .fuelLabel {
+    font-size: 15px;
+  }
+  
+  .customCheckbox {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .checkIcon {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fuelOption {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  
+  .fuelIcon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .iconText {
+    font-size: 16px;
+  }
+  
+  .fuelLabel {
+    font-size: 14px;
+  }
+  
+  .fuelCount {
+    font-size: 13px;
+  }
+  
+  .customCheckbox {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .checkIcon {
+    width: 9px;
+    height: 9px;
+  }
+}

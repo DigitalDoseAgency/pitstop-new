@@ -1,4 +1,6 @@
-.mobileFilterOverlay {
+
+
+.overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -9,17 +11,25 @@
   overflow-y: auto;
 }
 
-.mobileFilterPage {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
   background-color: white;
 }
 
-/* Back Arrow Row - Top */
-.backArrowRow {
-  padding: 16px 20px 8px 20px;
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
   background-color: white;
+  z-index: 10;
 }
 
 .backButton {
@@ -30,103 +40,149 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
 }
 
-/* Header Row - Title and Search */
-.filterHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 20px 16px 20px;
-  border-bottom: 1px solid #e2e8f0;
-  background-color: white;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.filterTitle {
-  font-size: 20px;
-  font-weight: 600;
-  color: #2d3748;
-  margin: 0;
-}
-
-.searchContainer {
-  position: relative;
-  display: flex;
-  align-items: center;
+.backButton:hover {
   background-color: #f7fafc;
-  border-radius: 12px;
-  padding: 0 16px;
-  height: 40px;
-  max-width: 200px;
-  min-width: 180px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+  margin-left: 16px;
+}
+
+/* Search container */
+.searchContainer {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 320px;
 }
 
 .searchInput {
-  border: none;
-  background: transparent;
-  outline: none;
-  flex: 1;
-  margin-left: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
   font-size: 14px;
-  color: #4a5568;
+  background-color: #f9fafb;
+  outline: none;
 }
 
 .searchInput::placeholder {
-  color: #a0aec0;
+  color: #9ca3af;
 }
 
-/* Content Area */
-.filterContent {
+.searchIcon {
+  position: absolute;
+  right: 12px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Main Layout Container */
+.layoutContainer {
   display: flex;
-  flex: 1;
+  height: calc(100vh - 80px);
   overflow: hidden;
 }
 
-/* Left Sidebar */
-.filterSidebar {
-  width: 140px;
-  background-color: #f7fafc;
-  border-right: 1px solid #e2e8f0;
+/* Left Navigation Sidebar */
+.leftNavbar {
+  width: 200px;
+  height: 77vh;
+  margin-top: 40px;
+  background: linear-gradient(180deg, #fef3cd 0%, #fef3cd 100%);
+  overflow: hidden;
+  flex-shrink: 0;
   overflow-y: auto;
+  border-right: 1px solid #f1e6c9;
 }
 
-.filterSidebarItem {
-  padding: 16px 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #4a5568;
+.navItem {
+  display: block;
+  width: 100%;
+  height: 65px;
+  text-align: left;
+  padding: 16px 16px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: #111827;
   cursor: pointer;
-  border-bottom: 1px solid #e2e8f0;
-  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1e6c9;
+  transition: background-color 0.2s ease;
+  line-height: 1.2;
+  font-weight: 500;
+  border-radius: 0;
 }
 
-.activeSidebarItem {
-  background-color: #F4B520;
-  color: white;
-  font-weight: 600;
+/* First navigation item - top-right rounded corner */
+.navItem:first-child {
+  border-top-right-radius: 14px;
 }
 
-.filterSidebarItem:hover:not(.activeSidebarItem) {
-  background-color: #edf2f7;
+/* Last navigation item - bottom-right rounded corner */
+.navItem:last-child {
+  border-bottom-right-radius: 14px;
+  border-bottom: none;
 }
 
-/* Main Content Area */
-.filterMainContent {
+.navItem:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.navItemActive {
+  background-color: #f59e0b !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+/* Active state border radius */
+.navItemActive:first-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 0;
+}
+
+.navItemActive:last-child {
+  border-bottom-right-radius: 14px;
+  border-top-right-radius: 0;
+}
+
+.navItemActive:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+/* Right Main Content */
+.mainContent {
   flex: 1;
-  padding: 20px;
+  padding: 24px;
   overflow-y: auto;
   background-color: white;
-  padding-bottom: 80px; /* Space for floating apply button */
 }
 
+/* Content Area */
+.contentArea {
+  max-width: 100%;
+}
+
+.mobileNavigation {
+  display: none;
+}
+
+/* Section Titles */
 .sectionTitle {
-  font-size: 18px;
-  font-weight: 600;
-  color: #2d3748;
+  font-size: 20px;
+  font-weight: 700;
   margin: 0 0 20px 0;
+  color: #111827;
 }
 
 /* Body Type Grid */
@@ -141,304 +197,471 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px 12px;
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
+  padding: 20px 16px;
+  background: white;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  gap: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: white;
-  min-height: 100px;
-  justify-content: center;
+  transition: all 0.2s ease;
 }
 
 .bodyTypeCard:hover {
-  border-color: #F4B520;
-  background-color: #fefcf3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.selectedBodyType {
-  border-color: #F4B520;
-  background-color: #F4B520;
-  color: white;
+.bodyTypeCardActive {
+  border-color: #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
 }
 
-.bodyTypeIcon {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.carIcon {
-  width: 32px;
-  height: 20px;
-  background-color: #cbd5e0;
+.carImage {
+  width: 100px;
+  height: 50px;
+  background: linear-gradient(180deg, #f5f7fb, #eef2f7);
   border-radius: 4px;
-  position: relative;
+  border: 1px solid #e6e9ee;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.04);
 }
 
-.carIcon::before {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: 6px;
-  right: 6px;
-  height: 8px;
-  background-color: #cbd5e0;
-  border-radius: 2px 2px 0 0;
-}
-
-.selectedBodyType .carIcon,
-.selectedBodyType .carIcon::before {
-  background-color: white;
-}
-
-.bodyTypeName {
-  font-size: 12px;
+.bodyTypeLabel {
+  color: #374151;
+  font-size: 14px;
   font-weight: 500;
   text-align: center;
-  color: #4a5568;
 }
 
-.selectedBodyType .bodyTypeName {
-  color: white;
+/* Brands */
+.brandsTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 32px 0 20px 0;
+  color: #111827;
 }
 
-/* Brands Grid - Updated with Two Columns */
 .brandsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
-.brandItem {
+.brandsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brandOption {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  background-color: white;
-  min-height: 56px;
 }
 
-.brandItem:hover {
-  border-color: #F4B520;
-  background-color: #fefcf3;
-}
-
-.selectedBrand {
-  border-color: #F4B520;
-  background-color: #fefcf3;
-}
-
-/* Custom Checkbox */
 .brandCheckbox {
   width: 18px;
   height: 18px;
-  border: 2px solid #cbd5e0;
-  border-radius: 50%;
-  background-color: white;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-  position: relative;
 }
 
-.selectedBrand .brandCheckbox {
-  background-color: #F4B520;
-  border-color: #F4B520;
+.brandLabel {
+  font-size: 16px;
+  color: #111827;
+  cursor: pointer;
+  font-weight: 500;
 }
 
-.brandCheckbox::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: white;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.selectedBrand .brandCheckbox::after {
-  opacity: 1;
-}
-
-/* Brand Logo Container */
-.brandLogoContainer {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  background-color: #f7fafc;
-  flex-shrink: 0;
-}
-
-.brandLogo {
+.brandIcon {
   width: 24px;
   height: 24px;
+  margin-right: 4px;
+}
+
+/* Apply Button */
+.applyContainer {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-}
-
-/* Brand Name */
-.brandName {
-  font-size: 16px;
-  font-weight: 500;
-  color: #2d3748;
-  flex: 1;
-}
-
-.selectedBrand .brandName {
-  color: #2d3748;
-  font-weight: 600;
-}
-
-/* Other Filter Sections */
-.filterSection {
-  padding: 20px 0;
-}
-
-.yearOptions,
-.fuelOptions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.yearOption,
-.fuelOption {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.yearOption:hover,
-.fuelOption:hover {
-  border-color: #F4B520;
-  background-color: #fefcf3;
-}
-
-.yearOption input,
-.fuelOption input {
-  margin: 0;
-  accent-color: #F4B520;
-}
-
-.yearOption label,
-.fuelOption label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #4a5568;
-  cursor: pointer;
-}
-
-/* Footer - Floating Apply Button */
-.filterFooter {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 100;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-bottom: 24px;
 }
 
 .applyButton {
-  width: 100px;
-  height: 36px;
-  background-color: #F4B520;
-  color: white;
-  border: none;
+  background: transparent;
+  color: #f59e0b;
+  border: 2px solid #f59e0b;
+  padding: 12px 32px;
   border-radius: 8px;
-  font-size: 14px;
   font-weight: 600;
+  font-size: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(244, 181, 32, 0.3);
+  transition: all 0.2s ease;
 }
 
 .applyButton:hover {
-  background-color: #E6A419;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(244, 181, 32, 0.4);
+  background: #f59e0b;
+  color: white;
 }
 
-.applyButton:active {
-  transform: translateY(0);
+/* Placeholder */
+.placeholderText {
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 12px;
 }
 
-/* Mobile optimizations */
-@media (max-width: 480px) {
-  .filterSidebar {
-    width: 120px;
+/* Filter Section Wrapper */
+.filterSection {
+  padding: 16px 0;
+}
+
+/* Vertical Slider Styles */
+.sliderContainer {
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(77vh - 100px);
+}
+
+.sliderContentWrapper {
+  display: flex;
+  align-items: stretch;
+  height: calc(77vh - 100px);
+  padding: 20px 0;
+  width: 100%;
+  justify-content: center;
+}
+
+.sliderValues {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-right: 20px;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.sliderValue {
+  background: #f59e0b;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+}
+
+.sliderValue::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #f59e0b;
+}
+
+.sliderWrapper {
+  position: relative;
+  width: 60px;
+  height: 100%;
+  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sliderTrack {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  transform: translateX(-50%);
+}
+
+.sliderRange {
+  position: absolute;
+  width: 100%;
+  background: #f59e0b;
+  border-radius: 3px;
+  left: 0;
+}
+
+/* Improved Slider Input - Enable Interaction */
+.sliderInput {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 60px;
+  height: 100%;
+  background: transparent;
+  pointer-events: all;
+  -webkit-appearance: none;
+  appearance: none;
+  transform: translateX(-50%);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  outline: none;
+  border: none;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* WebKit browsers (Chrome, Safari, Edge) */
+.sliderInput::-webkit-slider-track {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  height: 6px;
+}
+
+.sliderInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sliderInput::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.sliderInput::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Firefox */
+.sliderInput::-moz-range-track {
+  background: transparent;
+  border: none;
+  outline: none;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.sliderInput::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sliderInput::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.sliderInput::-moz-range-thumb:active {
+  transform: scale(1.2);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Remove focus styles that might interfere */
+.sliderInput:focus {
+  outline: none;
+}
+
+.sliderInput:focus::-webkit-slider-thumb {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.sliderInput:focus::-moz-range-thumb {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Remove visual thumbs since we're using the input ones */
+.sliderThumb {
+  display: none;
+}
+
+/* Bullet Points for Slider */
+.sliderBullets {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sliderBullet {
+  width: 10px;
+  height: 10px;
+  background: #d1d5db;
+  border-radius: 50%;
+  position: relative;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sliderBullet::after {
+  content: attr(data-value);
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  font-weight: 500;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sliderBulletActive {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.sliderBulletActive::after {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contentArea {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Scrollbar styling for webkit browsers */
+.leftNavbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.leftNavbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.leftNavbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.leftNavbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.mainContent::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mainContent::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.mainContent::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.mainContent::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .searchContainer {
+    width: 280px;
   }
   
-  .filterSidebarItem {
-    padding: 14px 8px;
-    font-size: 12px;
+  .leftNavbar {
+    width: 160px;
   }
   
-  .filterMainContent {
+  .navItem {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .navItem:first-child {
+    border-top-right-radius: 14px;
+  }
+  
+  .navItem:last-child {
+    border-bottom-right-radius: 14px;
+    border-bottom: none;
+  }
+  
+  .navItemActive:first-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 0;
+  }
+  
+  .navItemActive:last-child {
+    border-bottom-right-radius: 14px;
+    border-top-right-radius: 0;
+  }
+  
+  .navItemActive:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+  
+  .mainContent {
     padding: 16px;
-    padding-bottom: 80px;
   }
   
   .bodyTypeGrid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
   
+  .carImage {
+    width: 80px;
+    height: 40px;
+  }
+  
   .bodyTypeCard {
-    padding: 12px 8px;
-    min-height: 80px;
+    padding: 16px 12px;
   }
   
-  .sectionTitle {
-    font-size: 16px;
-    margin-bottom: 16px;
-  }
-  
-  .searchContainer {
-    min-width: 150px;
-    max-width: 150px;
-  }
-  
-  .filterFooter {
-    bottom: 15px;
-    right: 15px;
-  }
-  
-  .applyButton {
-    width: 90px;
-    height: 34px;
-    font-size: 13px;
-  }
-  
-  /* Mobile brands grid - single column on very small screens */
   .brandsGrid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
   }
   
-  .brandItem {
-    padding: 10px;
+  .brandOption {
     gap: 8px;
-    min-height: 48px;
   }
   
   .brandCheckbox {
@@ -446,18 +669,223 @@
     height: 16px;
   }
   
-  .brandLogoContainer {
-    width: 28px;
-    height: 28px;
+  .brandLabel {
+    font-size: 14px;
   }
   
-  .brandLogo {
+  .sliderContentWrapper {
+    height: calc(60vh - 80px);
+  }
+  
+  .sliderContainer {
+    height: calc(60vh - 80px);
+  }
+  
+  .sliderWrapper {
+    width: 50px;
+  }
+  
+  .sliderInput {
+    width: 50px;
+  }
+  
+  .sliderInput::-webkit-slider-thumb {
     width: 20px;
     height: 20px;
-    font-size: 14px;
   }
   
-  .brandName {
-    font-size: 14px;
+  .sliderInput::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 16px;
+  }
+  
+  .title {
+    font-size: 20px;
+    margin-left: 12px;
+  }
+  
+  .searchContainer {
+    width: 240px;
+  }
+  
+  .leftNavbar {
+    width: 140px;
+  }
+  
+  .navItem {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  
+  .navItem:first-child {
+    border-top-right-radius: 14px;
+  }
+  
+  .navItem:last-child {
+    border-bottom-right-radius: 14px;
+    border-bottom: none;
+  }
+  
+  .navItemActive:first-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 0;
+  }
+  
+  .navItemActive:last-child {
+    border-bottom-right-radius: 14px;
+    border-top-right-radius: 0;
+  }
+  
+  .navItemActive:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+  
+  .mainContent {
+    padding: 12px;
+  }
+  
+  .bodyTypeGrid {
+    gap: 8px;
+  }
+  
+  .carImage {
+    width: 70px;
+    height: 35px;
+  }
+  
+  .bodyTypeCard {
+    padding: 12px 8px;
+  }
+  
+  .bodyTypeLabel {
+    font-size: 12px;
+  }
+  
+  .sectionTitle, .brandsTitle {
+    font-size: 18px;
+  }
+  
+  .brandLabel {
+    font-size: 13px;
+  }
+  
+  .brandCheckbox {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .sliderContentWrapper {
+    height: calc(50vh - 60px);
+  }
+  
+  .sliderContainer {
+    height: calc(50vh - 60px);
+  }
+  
+  .sliderWrapper {
+    width: 45px;
+  }
+  
+  .sliderInput {
+    width: 45px;
+  }
+  
+  .sliderInput::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .sliderInput::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Very small mobile devices */
+@media (max-width: 360px) {
+  .searchContainer {
+    display: none;
+  }
+  
+  .leftNavbar {
+    width: 120px;
+  }
+  
+  .navItem {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  
+  .navItem:first-child {
+    border-top-right-radius: 14px;
+  }
+  
+  .navItem:last-child {
+    border-bottom-right-radius: 14px;
+    border-bottom: none;
+  }
+  
+  .navItemActive:first-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 0;
+  }
+  
+  .navItemActive:last-child {
+    border-bottom-right-radius: 14px;
+    border-top-right-radius: 0;
+  }
+  
+  .navItemActive:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+  
+  .mainContent {
+    padding: 8px;
+  }
+  
+  .bodyTypeGrid {
+    gap: 6px;
+  }
+  
+  .carImage {
+    width: 60px;
+    height: 30px;
+  }
+  
+  .bodyTypeLabel {
+    font-size: 11px;
+  }
+  
+  .sliderContentWrapper {
+    height: calc(45vh - 50px);
+  }
+  
+  .sliderContainer {
+    height: calc(45vh - 50px);
+  }
+  
+  .sliderWrapper {
+    width: 40px;
+  }
+  
+  .sliderInput {
+    width: 40px;
+  }
+  
+  .sliderInput::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .sliderInput::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
   }
 }

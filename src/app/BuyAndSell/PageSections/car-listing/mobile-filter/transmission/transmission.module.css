@@ -1,0 +1,219 @@
+.transmissionContainer {
+  padding: 16px 0;
+  width: 100%;
+}
+
+.transmissionList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.transmissionItem {
+  width: 100%;
+}
+
+.transmissionOption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.transmissionOption:hover {
+  background: #f1f5f9;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.transmissionOptionSelected {
+  background: #fef3cd !important;
+  border: 2px solid #f59e0b !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+}
+
+.transmissionOptionSelected:hover {
+  background: #fef3cd !important;
+  border-color: #f59e0b !important;
+}
+
+.radioContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customRadio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.transmissionOption:hover .customRadio {
+  border-color: #f59e0b;
+}
+
+.customRadioSelected {
+  border-color: #f59e0b !important;
+}
+
+.radioDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+.customRadioSelected .radioDot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.transmissionIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.iconText {
+  font-size: 20px;
+  color: white;
+  filter: brightness(1.2);
+}
+
+.transmissionLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
+  flex: 1;
+}
+
+.hiddenRadio {
+  display: none;
+}
+
+.applyContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-bottom: 24px;
+}
+
+.applyButton {
+  background: transparent;
+  color: #f59e0b;
+  border: 2px solid #f59e0b;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.applyButton:hover {
+  background: #f59e0b;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.transmissionContainer {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .transmissionOption {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  
+  .transmissionIcon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .iconText {
+    font-size: 18px;
+  }
+  
+  .transmissionLabel {
+    font-size: 15px;
+  }
+  
+  .customRadio {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .radioDot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .transmissionOption {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  
+  .transmissionIcon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .iconText {
+    font-size: 16px;
+  }
+  
+  .transmissionLabel {
+    font-size: 14px;
+  }
+  
+  .customRadio {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .radioDot {
+    width: 6px;
+    height: 6px;
+  }
+}
