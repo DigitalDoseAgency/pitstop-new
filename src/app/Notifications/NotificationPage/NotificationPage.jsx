@@ -93,17 +93,13 @@ function NotificationPage() {
         </div>
 
         {/* Notification List */}
-        <div className="notification-scroll-wrapper">
+       <div className="notification-scroll-wrapper">
           <NotificationList
             notifications={notifications}
             onMarkSeen={markAsSeen}
-            />
-        </div>
+          />
+       </div>
       </main>
-      {/* Footer stays at bottom now */}
-    </div>
-    <div className="_footet_for_notification">
-      <Footer/>
     </div>
   </>
   );

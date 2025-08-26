@@ -1,15 +1,13 @@
 .notification-page {
   padding-top: 122px;
   padding-left: 82px;
-  position: absolute;
-  
 }
 
 .breadcrumb-container {
   display: flex;
   align-items: center;
   font-size: 14px;
-  color: #7a8aa0; /* light grayish blue */
+  color: #7a8aa0; 
 
   font-family: sans-serif;
 }
@@ -200,13 +198,13 @@
   
 }
 
-
-
 /* Scroll area only for the notification list */
 .notification-scroll-wrapper {
-  max-height: calc(100vh - 310px); /* Adjust this value if needed */
-  overflow-y: auto;
-  padding-right: 6px; /* optional: avoid scrollbar over text */
+  flex: 1 1 auto;          /* take up remaining space */
+  overflow-y: auto;        /* scroll only here */
+  overflow-x: hidden;
+  padding-right: 8px;      /* avoids scrollbar overlap */
+  box-sizing: border-box;
 }
 
 
