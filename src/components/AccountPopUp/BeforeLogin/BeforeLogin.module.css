@@ -177,40 +177,35 @@
 /* Overlay */
 .contactOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.6);
+  inset: 0;
+  background: rgba(0,0,0,0.6);
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 9999; /* ensure it's on top */
+  align-items: center;
+  z-index: 1000;
 }
 
-/* Popup */
 .contactPopup {
   background: #fff;
-  border-radius: 16px;
-  padding: 2rem;
+  padding: 20px;
+  border-radius: 12px;
   width: 90%;
-  max-width: 500px;  
+  max-width: 500px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
   text-align: center;
   position: relative;
-  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
-  animation: scaleIn 0.3s ease-in-out;
 }
 
-/* Close button */
 .closeBtn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   background: transparent;
   border: none;
-  font-size: 1.5rem;
+  font-size: 20px;
   cursor: pointer;
 }
+
 
 /* Title */
 .contactTitle {
@@ -291,3 +286,4 @@
     right: 8px;
   }
 }
+
