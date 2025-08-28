@@ -5,10 +5,11 @@ import { FaHeart, FaBell, FaFileInvoiceDollar, FaEdit } from 'react-icons/fa';
 import { FaChevronRight } from 'react-icons/fa6';
 import { useRouter } from 'next/navigation';
 import useRegistrationStore from '@/store/registrationStore';
+import ContactPopup from '../../ContactPopup/ContactPopup'; 
 
 const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
   const router = useRouter();
-  const [showContact, setShowContact] = useState(false);
+  const [showContact, setShowContact] = useState(false); 
 
   // ✅ Pull state from registration store
   const registrationType = useRegistrationStore((state) => state.registrationType);
@@ -41,16 +42,6 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
     router.push('/Notifications');
     closeNavbarSection && closeNavbarSection();
     closeSlider && closeSlider();
-  };
-
-  const openContactPopup = () => {
-    closeNavbarSection && closeNavbarSection();
-    closeSlider && closeSlider();
-    setShowContact(true);
-  };
-
-  const closeContactPopup = () => {
-    setShowContact(false);
   };
 
   return (
@@ -97,7 +88,7 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
         <li>
           FAQ <FaChevronRight />
         </li>
-        <li onClick={openContactPopup}>
+        <li onClick={() => setShowContact(true)}> 
           Contact Us <FaChevronRight />
         </li>
       </ul>
@@ -105,28 +96,8 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
       {/* Logout */}
       <button className={style.logoutBtn}>Logout</button>
 
-      {/* Contact Us Popup */}
-      {showContact && (
-        <div className={style.contactOverlay}>
-          <div className={style.contactPopup}>
-            <button className={style.closeBtn} onClick={closeContactPopup}>✖</button>
-            <h2 className={style.contactTitle}>Contact us</h2>
-            <p className={style.contactText}>
-              Anything on your mind? Just reach out! <br />
-              Pitstop support team is available <b>9am to 9pm</b> <br />
-              <span className={style.contactDays}>Mon – Sun</span>
-            </p>
-            <div className={style.contactBox}>
-              <span className={style.contactIcon}>📧</span>
-              <span>Dinegfy@gmail.com</span>
-            </div>
-            <div className={style.contactBox}>
-              <span className={style.contactIcon}>📞</span>
-              <span>85859658545</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Contact Popup */}
+      <ContactPopup isOpen={showContact} onClose={() => setShowContact(false)} />
     </div>
   );
 };
