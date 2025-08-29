@@ -7,14 +7,16 @@ import style from './testCards.module.css'
 
 import React from 'react'
 import ProgressBar from '../Registration/components/ProgessBar/ProgressBar'
+import EstimatePrice from '../BuyAndSell/FormFlow/EstimatePrice'
 
 const CardShow = () => {
     return (
         <div className={style.testCards}>
-            <BuyAndSellCard />
+            {/* <BuyAndSellCard />
             <RentCard />
-            <ProgressBar />
+            <ProgressBar /> */}
             {/* <SparePartsCard /> */}
+           
         </div>
     )
 }

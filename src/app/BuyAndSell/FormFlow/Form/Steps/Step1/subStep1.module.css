@@ -1,0 +1,67 @@
+.wrapper {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.searchWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.sectionTitle {
+  margin: 1.5rem 0 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brandCard {
+  background: #f8f8f8;
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.brandCard:hover {
+  background: #eaeaea;
+  transform: scale(1.05);
+}
+
+.brandCard img {
+  max-width: 60px;
+  height: auto;
+}
+
+.noResults {
+  margin-top: 2rem;
+  color: #888;
+}

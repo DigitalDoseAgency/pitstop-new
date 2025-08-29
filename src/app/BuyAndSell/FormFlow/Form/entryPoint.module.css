@@ -1,0 +1,25 @@
+.EntryPoint {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.StepContent {
+  width: 90%;
+  max-width: 500px;   /* white box width */
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.NavbarWrapper {
+  margin-bottom: 20px; /* spacing below navbar */
+}
+
+.InnerContent {
+  width: 100%;
+}

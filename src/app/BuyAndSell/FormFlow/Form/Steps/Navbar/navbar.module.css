@@ -1,0 +1,86 @@
+.navbarContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.arrowBtn {
+  background: #fff;
+  color: #1d7f43;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.arrowBtn:hover {
+  background: #ff9900;
+  border-color: #a9e5c7;
+}
+
+.navbarWrapper {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 12px;
+  flex: 1;
+  scrollbar-width: none; /* Firefox */
+}
+
+.navbarWrapper::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.navItem {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 90px;
+  text-align: center;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Active Step (Orange) */
+.active {
+  background: #ff9900;
+  color: white;
+  border-color: #ff9900;
+}
+
+/* Completed Step (Green) */
+.completed {
+  background: #d7f5e9;
+  color: #1d7f43;
+  border-color: #a9e5c7;
+}
+
+/* Pending Step (White) */
+.pending {
+  background: #fff;
+  color: #555;
+  border: 1px solid #ddd;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .navItem {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+
+  .arrowBtn {
+    padding: 4px;
+  }
+}

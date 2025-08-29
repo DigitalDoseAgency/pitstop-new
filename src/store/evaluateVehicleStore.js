@@ -1,42 +1,243 @@
-// src/store/evaluateVehicleStore.js
 import { create } from "zustand";
+import dummyModels from "./data/dummyModels";
 
+// Step IDs
+export const STEP_IDS = {
+  BRAND: "brand",
+  YEAR: "year",
+  MODEL: "model",
+  VARIANT: "variant",
+  REG_STATE: "regState",
+  KMS: "kmsDriven",
+  LOCATION: "location",
+  ESTIMATE: "estimate",
+};
+
+// Static steps config
+const steps = [
+  { id: STEP_IDS.BRAND, label: "Brand", subSteps: ["viewAll", "select"], showNavbar: false },
+  { id: STEP_IDS.YEAR, label: "Year", showNavbar: true },
+  { id: STEP_IDS.MODEL, label: "Model", showNavbar: true },
+  { id: STEP_IDS.VARIANT, label: "Variant", showNavbar: true },
+  { id: STEP_IDS.REG_STATE, label: "Reg. State", subSteps: ["viewAll", "select"], showNavbar: true },
+  { id: STEP_IDS.KMS, label: "Kms Driven", showNavbar: true },
+  { id: STEP_IDS.LOCATION, label: "Location", showNavbar: true },
+  { id: STEP_IDS.ESTIMATE, label: "Estimate", showNavbar: false },
+];
+
+// ✅ Recreating brands from dummyModels (cars + bikes)
+const allBrandsData = {
+  cars: Object.keys(dummyModels.cars).map((brand, index) => ({
+    id: index + 1,
+    name: brand,
+    img: `/brands/${brand.toLowerCase()}.png`, // Placeholder path
+  })),
+  bikes: Object.keys(dummyModels.bikes).map((brand, index) => ({
+    id: 101 + index,
+    name: brand,
+    img: `/brands/${brand.toLowerCase()}.png`, // Placeholder path
+  })),
+};
+
+// ✅ Store
 const useEvaluateVehicleStore = create((set, get) => ({
-  // --- Step Management ---
-  currentStep: "vehicleType", // vehicleType -> brand -> year -> model -> ...
-  steps: ["vehicleType", "brand", "year", "model", "variant", "regState", "kmsDriven", "location"],
-  goNext: () => {
-    const { steps, currentStep } = get();
-    const idx = steps.indexOf(currentStep);
-    if (idx < steps.length - 1) {
-      set({ currentStep: steps[idx + 1] });
-    }
-  },
-  goBack: () => {
-    const { steps, currentStep } = get();
-    const idx = steps.indexOf(currentStep);
-    if (idx > 0) {
-      set({ currentStep: steps[idx - 1] });
-    }
-  },
-  goToStep: (step) => {
-    const { steps } = get();
-    if (steps.includes(step)) set({ currentStep: step });
-  },
+  // ---- Navigation state
+  steps,
+  currentStepId: steps[0].id,
+  currentSubStepIndex: 0,
 
-  // --- Vehicle Info State ---
-  vehicleType: "normal", // or "accident"
-  setVehicleType: (type) => set({ vehicleType: type }),
+  // ---- Global vehicle condition
+  vehicleCondition: "normal",
+  setVehicleCondition: (cond) => set({ vehicleCondition: cond }),
 
+  // ---- Form data
+  allBrands: [],
+  models: [],
+  popularModels: [],
+  variants: [],
+  selectedType: "cars", // ✅ Added to track type (cars/bikes)
   selectedBrand: null,
+  selectedYear: null,
+  selectedModel: null,
+  selectedVariant: null,
+  selectedFuel: null,
+  selectedTransmission: null,
+  regState: null,
+  kmsDriven: null,
+  location: null,
+  finalEstimate: null,
+
+  // ---- Setters
+  setSelectedType: (type) => set({ selectedType: type }),
   setSelectedBrand: (brand) => set({ selectedBrand: brand }),
+  setSelectedYear: (year) => set({ selectedYear: year }),
+  setSelectedModel: (model) => set({ selectedModel: model }),
+  setSelectedVariant: (variant) => set({ selectedVariant: variant }),
+  setSelectedFuel: (fuel) => set({ selectedFuel: fuel }),
+  setSelectedTransmission: (t) => set({ selectedTransmission: t }),
+  setRegState: (state) => set({ regState: state }),
+  setKmsDriven: (kms) => set({ kmsDriven: kms }),
+  setLocation: (loc) => set({ location: loc }),
+  setFinalEstimate: (price) => set({ finalEstimate: price }),
 
-  allBrands: [], // list from backend
-  setAllBrands: (brands) => set({ allBrands: brands }),
-
-  // To track if "View All Brands" mode is open (UI step)
   viewAllBrands: false,
   toggleViewAllBrands: () => set((s) => ({ viewAllBrands: !s.viewAllBrands })),
+
+  // ---- Data loaders
+  fetchBrands: async () => {
+    set({ allBrands: allBrandsData });
+  },
+
+  // ✅ Fetch Models (works with cars + bikes)
+  fetchModels: async (brand) => {
+    const { selectedType } = get();
+
+    let brandModels = [];
+    if (selectedType === "cars") {
+      brandModels = Object.keys(dummyModels.cars[brand] || {});
+    } else {
+      // bikes: already variants array, treat each as model
+      brandModels = dummyModels.bikes[brand]?.map((m) => m.variant) || [];
+    }
+
+    const popular = brandModels.slice(0, 4);
+
+    set((state) => {
+      const brandChanged = state.selectedBrand !== brand;
+
+      return {
+        models: brandModels,
+        popularModels: popular,
+        selectedModel: brandChanged ? null : state.selectedModel,
+        selectedBrand: brand,
+      };
+    });
+  },
+
+  // ✅ Fetch Variants (works with cars + bikes)
+  fetchVariants: async (model) => {
+    const { selectedBrand, selectedType } = get();
+    if (!selectedBrand || !model) {
+      set({ variants: [], selectedVariant: null });
+      return;
+    }
+
+    let modelVariants = [];
+    if (selectedType === "cars") {
+      modelVariants = dummyModels.cars[selectedBrand]?.[model] || [];
+    } else {
+      // bikes: already a flat array
+      modelVariants = dummyModels.bikes[selectedBrand] || [];
+    }
+
+    const variantNames = modelVariants.map((v) => v.variant);
+    set({ variants: variantNames, selectedVariant: null });
+  },
+
+  // ---- Navigation
+  goNext: () => {
+    const { steps, currentStepId, currentSubStepIndex } = get();
+    const i = steps.findIndex((s) => s.id === currentStepId);
+    const step = steps[i];
+    if (step?.subSteps && currentSubStepIndex < step.subSteps.length - 1) {
+      set({ currentSubStepIndex: currentSubStepIndex + 1 });
+      return;
+    }
+    if (i < steps.length - 1) {
+      set({ currentStepId: steps[i + 1].id, currentSubStepIndex: 0 });
+    }
+  },
+
+  goBack: () => {
+    const { steps, currentStepId, currentSubStepIndex } = get();
+    const i = steps.findIndex((s) => s.id === currentStepId);
+    const step = steps[i];
+    if (step?.subSteps && currentSubStepIndex > 0) {
+      set({ currentSubStepIndex: currentSubStepIndex - 1 });
+      return;
+    }
+    if (i > 0) {
+      const prev = steps[i - 1];
+      set({
+        currentStepId: prev.id,
+        currentSubStepIndex: Math.max(0, (prev.subSteps?.length || 1) - 1),
+      });
+    }
+  },
+
+  goToStep: (id, subIndex = 0) => {
+    const { steps } = get();
+    if (steps.some((s) => s.id === id)) {
+      set({ currentStepId: id, currentSubStepIndex: subIndex });
+    }
+  },
+
+  goToSubStep: (stepId, subIndex) => {
+    const { steps } = get();
+    const step = steps.find((s) => s.id === stepId);
+    if (step && step.subSteps && subIndex < step.subSteps.length) {
+      set({ currentStepId: stepId, currentSubStepIndex: subIndex });
+    }
+  },
+
+  // ---- Helpers
+  isFirst: () => {
+    const { steps, currentStepId, currentSubStepIndex } = get();
+    const i = steps.findIndex((s) => s.id === currentStepId);
+    return i === 0 && currentSubStepIndex === 0;
+  },
+
+  isLast: () => {
+    const { steps, currentStepId, currentSubStepIndex } = get();
+    const i = steps.findIndex((s) => s.id === currentStepId);
+    const step = steps[i];
+    const atLastSub =
+      !step?.subSteps || currentSubStepIndex === step.subSteps.length - 1;
+    return i === steps.length - 1 && atLastSub;
+  },
+
+  progress: () => {
+    const { steps, currentStepId, currentSubStepIndex } = get();
+    const total = steps.reduce(
+      (sum, s) => sum + (s.subSteps ? s.subSteps.length : 1),
+      0
+    );
+    let done = 0;
+    for (let k = 0; k < steps.length; k++) {
+      const s = steps[k];
+      if (s.id === currentStepId) {
+        done += s.subSteps ? currentSubStepIndex : 0;
+        break;
+      }
+      done += s.subSteps ? s.subSteps.length : 1;
+    }
+    const percent = Math.round((done / total) * 100);
+    return { done, total, percent };
+  },
+
+  // ---- Reset everything
+  reset: () =>
+    set({
+      currentStepId: steps[0].id,
+      currentSubStepIndex: 0,
+      vehicleCondition: "normal",
+      allBrands: [],
+      models: [],
+      popularModels: [],
+      variants: [],
+      selectedType: "cars",
+      selectedBrand: null,
+      selectedYear: null,
+      selectedModel: null,
+      selectedVariant: null,
+      selectedFuel: null,
+      selectedTransmission: null,
+      regState: null,
+      kmsDriven: null,
+      location: null,
+      finalEstimate: null,
+      viewAllBrands: false,
+    }),
 }));
 
 export default useEvaluateVehicleStore;

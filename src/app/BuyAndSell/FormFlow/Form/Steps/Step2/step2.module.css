@@ -1,0 +1,70 @@
+.wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.heading {
+  font-size: 2.2vh;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1vh;
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #ff9900;
+  font-size: 1.6vh;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 1.2vh 1.2vh 1.2vh 3.5vh;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1.8vh;
+  outline: none;
+}
+
+.yearList {
+  width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.yearItem {
+  width: 100%;
+  padding: 1.6vh;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 2vh;
+  font-weight: 500;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yearItem:hover {
+  background: #f8f8f8;
+}
+
+.active {
+  background: #fff6e6;
+  color: #ff9900;
+  border-color: #ff9900;
+  font-weight: 600;
+}

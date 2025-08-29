@@ -130,9 +130,6 @@ const Navbar = () => {
             <button className={style.searchIcon}>
               <IoSearchOutline />
             </button>
-            <button className={style.filterIcon}>
-              <IoFilterOutline />
-            </button>
           </div>
         </div>
       </nav>

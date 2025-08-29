@@ -1,9 +1,9 @@
-import CardShow from "./CardShow";
+import EstimatePrice from "../BuyAndSell/FormFlow/EstimatePrice";
 
 export default function Page() {
     return (
         <div>
-            <CardShow/>
+           <EstimatePrice />
         </div>
     );
 }
