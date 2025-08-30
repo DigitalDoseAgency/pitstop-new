@@ -25,21 +25,20 @@ const steps = [
   { id: STEP_IDS.ESTIMATE, label: "Estimate", showNavbar: false },
 ];
 
-// ✅ Recreating brands from dummyModels (cars + bikes)
+// ✅ Brands list
 const allBrandsData = {
   cars: Object.keys(dummyModels.cars).map((brand, index) => ({
     id: index + 1,
     name: brand,
-    img: `/brands/${brand.toLowerCase()}.png`, // Placeholder path
+    img: `/brands/${brand.toLowerCase()}.png`,
   })),
   bikes: Object.keys(dummyModels.bikes).map((brand, index) => ({
     id: 101 + index,
     name: brand,
-    img: `/brands/${brand.toLowerCase()}.png`, // Placeholder path
+    img: `/brands/${brand.toLowerCase()}.png`,
   })),
 };
 
-// ✅ Store
 const useEvaluateVehicleStore = create((set, get) => ({
   // ---- Navigation state
   steps,
@@ -55,7 +54,7 @@ const useEvaluateVehicleStore = create((set, get) => ({
   models: [],
   popularModels: [],
   variants: [],
-  selectedType: "cars", // ✅ Added to track type (cars/bikes)
+  selectedType: "cars",
   selectedBrand: null,
   selectedYear: null,
   selectedModel: null,
@@ -88,33 +87,41 @@ const useEvaluateVehicleStore = create((set, get) => ({
     set({ allBrands: allBrandsData });
   },
 
-  // ✅ Fetch Models (works with cars + bikes)
+  // ✅ Fetch Models (cars + bikes)
   fetchModels: async (brand) => {
     const { selectedType } = get();
-
-    let brandModels = [];
-    if (selectedType === "cars") {
-      brandModels = Object.keys(dummyModels.cars[brand] || {});
-    } else {
-      // bikes: already variants array, treat each as model
-      brandModels = dummyModels.bikes[brand]?.map((m) => m.variant) || [];
+    if (!brand) {
+      set({ models: [], popularModels: [] });
+      return;
     }
 
-    const popular = brandModels.slice(0, 4);
+    const brandKey = brand?.name ?? brand;
+    const typeData = dummyModels[selectedType];
+    const matchedBrand = Object.keys(typeData).find(
+      (b) => b.toLowerCase() === brandKey.toLowerCase()
+    );
 
-    set((state) => {
-      const brandChanged = state.selectedBrand !== brand;
+    const brandData = matchedBrand ? typeData[matchedBrand] : {};
+    let allModels = [];
 
-      return {
-        models: brandModels,
-        popularModels: popular,
-        selectedModel: brandChanged ? null : state.selectedModel,
-        selectedBrand: brand,
-      };
+    if (selectedType === "cars") {
+      // cars: brand -> model -> variants[]
+      allModels = Object.keys(brandData);
+    } else if (selectedType === "bikes") {
+      // bikes: brand -> family -> model -> variants[]
+      Object.keys(brandData).forEach((family) => {
+        const modelsInFamily = Object.keys(brandData[family]);
+        allModels.push(...modelsInFamily);
+      });
+    }
+
+    set({
+      models: allModels,
+      popularModels: allModels.slice(0, 5),
     });
   },
 
-  // ✅ Fetch Variants (works with cars + bikes)
+  // ✅ Fetch Variants (cars + bikes)
   fetchVariants: async (model) => {
     const { selectedBrand, selectedType } = get();
     if (!selectedBrand || !model) {
@@ -122,17 +129,38 @@ const useEvaluateVehicleStore = create((set, get) => ({
       return;
     }
 
+    const brandKey = selectedBrand?.name ?? selectedBrand;
+    const typeData = dummyModels[selectedType];
+    const matchedBrand = Object.keys(typeData).find(
+      (b) => b.toLowerCase() === brandKey.toLowerCase()
+    );
+
+    const brandData = matchedBrand ? typeData[matchedBrand] : {};
+
     let modelVariants = [];
+
     if (selectedType === "cars") {
-      modelVariants = dummyModels.cars[selectedBrand]?.[model] || [];
+      // 🚗 Car: direct lookup
+      modelVariants = brandData[model] || [];
     } else {
-      // bikes: already a flat array
-      modelVariants = dummyModels.bikes[selectedBrand] || [];
+      // 🏍 Bike: need to search inside categories
+      for (const category of Object.values(brandData)) {
+        if (category[model]) {
+          modelVariants = category[model];
+          break;
+        }
+      }
     }
 
-    const variantNames = modelVariants.map((v) => v.variant);
+    // Some variants might not have `variant` field (like bikes now)
+    const variantNames =
+      modelVariants.length > 0
+        ? modelVariants.map((v) => v.variant || model)
+        : [];
+
     set({ variants: variantNames, selectedVariant: null });
   },
+
 
   // ---- Navigation
   goNext: () => {
@@ -215,7 +243,7 @@ const useEvaluateVehicleStore = create((set, get) => ({
     return { done, total, percent };
   },
 
-  // ---- Reset everything
+  // ---- Reset
   reset: () =>
     set({
       currentStepId: steps[0].id,

@@ -3,7 +3,7 @@ import style from "./subStep1.module.css";
 import useEvaluateVehicleStore from "@/store/evaluateVehicleStore";
 
 const SubStep1 = () => {
-  const { allBrands, setSelectedBrand, goToStep, goToSubStep, fetchBrands } =
+  const { allBrands, setSelectedBrand, setSelectedType, goToStep, goToSubStep, fetchBrands } =
     useEvaluateVehicleStore();
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -12,7 +12,6 @@ const SubStep1 = () => {
   const CAR_LIMIT = 6;
   const BIKE_LIMIT = 6;
 
-  // Debounce search
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedTerm(searchTerm);
@@ -20,14 +19,12 @@ const SubStep1 = () => {
     return () => clearTimeout(handler);
   }, [searchTerm]);
 
-  // Load brands from store (if empty)
   useEffect(() => {
     if (!(allBrands.cars?.length) && !(allBrands.bikes?.length)) {
       fetchBrands();
     }
   }, [allBrands, fetchBrands]);
 
-  // Fallback logos for demo
   const fallbackBrands = [
     { id: 1, name: "Bugatti", logo: "/brands/bugatti.png" },
     { id: 2, name: "BMW", logo: "/brands/bmw.png" },
@@ -41,10 +38,9 @@ const SubStep1 = () => {
     { id: 10, name: "Porsche", logo: "/brands/porsche.png" },
   ];
 
-  // Merge store brands and tag with type
   const mergedBrands = [
-    ...(allBrands.cars || []).map((b) => ({ ...b, type: "car" })),
-    ...(allBrands.bikes || []).map((b) => ({ ...b, type: "bike" })),
+    ...(allBrands.cars || []).map((b) => ({ ...b, type: "cars" })),
+    ...(allBrands.bikes || []).map((b) => ({ ...b, type: "bikes" })),
   ];
 
   const baseBrands = mergedBrands.length
@@ -56,31 +52,27 @@ const SubStep1 = () => {
       }))
     : fallbackBrands.map((b, i) => ({
         ...b,
-        type: i % 2 === 0 ? "car" : "bike",
+        type: i % 2 === 0 ? "cars" : "bikes",
       }));
 
-  // Apply search filter
   const filtered = debouncedTerm
     ? baseBrands.filter((b) =>
         b.name.toLowerCase().includes(debouncedTerm.toLowerCase())
       )
     : baseBrands;
 
-  // Split into cars and bikes
   const filteredCars = debouncedTerm
-    ? filtered.filter((b) => b.type === "car")
-    : filtered.filter((b) => b.type === "car").slice(0, CAR_LIMIT);
+    ? filtered.filter((b) => b.type === "cars")
+    : filtered.filter((b) => b.type === "cars").slice(0, CAR_LIMIT);
 
   const filteredBikes = debouncedTerm
-    ? filtered.filter((b) => b.type === "bike")
-    : filtered.filter((b) => b.type === "bike").slice(0, BIKE_LIMIT);
+    ? filtered.filter((b) => b.type === "bikes")
+    : filtered.filter((b) => b.type === "bikes").slice(0, BIKE_LIMIT);
 
   return (
     <div className={style.wrapper}>
-      {/* Title */}
       <h2 className={style.title}>Select Car / Bike Brand</h2>
 
-      {/* Search */}
       <div className={style.searchWrapper}>
         <input
           type="text"
@@ -91,7 +83,6 @@ const SubStep1 = () => {
         />
       </div>
 
-      {/* Car Brands */}
       {filteredCars.length > 0 && (
         <>
           <h3 className={style.sectionTitle}>Car Brands</h3>
@@ -102,6 +93,7 @@ const SubStep1 = () => {
                 className={style.brandCard}
                 onClick={() => {
                   setSelectedBrand(b.name);
+                  setSelectedType(b.type);
                   goToStep("year");
                 }}
                 title={b.name}
@@ -113,7 +105,6 @@ const SubStep1 = () => {
         </>
       )}
 
-      {/* Bike Brands */}
       {filteredBikes.length > 0 && (
         <>
           <h3 className={style.sectionTitle}>Bike Brands</h3>
@@ -124,6 +115,7 @@ const SubStep1 = () => {
                 className={style.brandCard}
                 onClick={() => {
                   setSelectedBrand(b.name);
+                  setSelectedType(b.type);
                   goToStep("year");
                 }}
                 title={b.name}
@@ -135,12 +127,10 @@ const SubStep1 = () => {
         </>
       )}
 
-      {/* Empty state */}
       {filteredCars.length === 0 && filteredBikes.length === 0 && (
         <p className={style.noResults}>No brands found</p>
       )}
 
-      {/* Back button */}
       <button
         className={style.backBtn}
         onClick={() => goToSubStep("brand", 0)}

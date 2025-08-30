@@ -1,5 +1,6 @@
 .EntryPoint {
   width: 100%;
+  height: 730px;
   display: flex;
   justify-content: center;
   padding: 20px 0;
@@ -7,6 +8,7 @@
 
 .StepContent {
   width: 90%;
+  /* height: 730px !important; */
   max-width: 500px;   /* white box width */
   background: #fff;
   border-radius: 12px;

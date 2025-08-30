@@ -4,6 +4,7 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  height: 730px;
 }
 
 /* Toggle */
