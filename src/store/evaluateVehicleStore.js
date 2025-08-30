@@ -49,6 +49,16 @@ const useEvaluateVehicleStore = create((set, get) => ({
   vehicleCondition: "normal",
   setVehicleCondition: (cond) => set({ vehicleCondition: cond }),
 
+  // ---- Fuel & Transmission Options
+  fuelTypes: {
+    cars: ["Petrol", "Diesel", "CNG", "Electric"],
+    bikes: ["Petrol", "Electric"], // no diesel bikes
+  },
+  transmissions: {
+    cars: ["Manual", "Automatic"],
+    bikes: ["Manual"], // bikes usually manual
+  },
+
   // ---- Form data
   allBrands: [],
   models: [],
@@ -122,17 +132,17 @@ const useEvaluateVehicleStore = create((set, get) => ({
   },
 
   // ✅ Fetch Variants (cars + bikes)
-  fetchVariants: async (model) => {
+fetchVariants: async (model) => {
     const { selectedBrand, selectedType } = get();
     if (!selectedBrand || !model) {
-      set({ variants: [], selectedVariant: null });
-      return;
+        set({ variants: [], selectedVariant: null });
+        return;
     }
 
     const brandKey = selectedBrand?.name ?? selectedBrand;
     const typeData = dummyModels[selectedType];
     const matchedBrand = Object.keys(typeData).find(
-      (b) => b.toLowerCase() === brandKey.toLowerCase()
+        (b) => b.toLowerCase() === brandKey.toLowerCase()
     );
 
     const brandData = matchedBrand ? typeData[matchedBrand] : {};
@@ -140,27 +150,18 @@ const useEvaluateVehicleStore = create((set, get) => ({
     let modelVariants = [];
 
     if (selectedType === "cars") {
-      // 🚗 Car: direct lookup
-      modelVariants = brandData[model] || [];
+        modelVariants = brandData[model] || [];
     } else {
-      // 🏍 Bike: need to search inside categories
-      for (const category of Object.values(brandData)) {
-        if (category[model]) {
-          modelVariants = category[model];
-          break;
+        for (const category of Object.values(brandData)) {
+            if (category[model]) {
+                modelVariants = category[model];
+                break;
+            }
         }
-      }
     }
-
-    // Some variants might not have `variant` field (like bikes now)
-    const variantNames =
-      modelVariants.length > 0
-        ? modelVariants.map((v) => v.variant || model)
-        : [];
-
-    set({ variants: variantNames, selectedVariant: null });
-  },
-
+    // Return the full variant object array
+    set({ variants: modelVariants, selectedVariant: null });
+},
 
   // ---- Navigation
   goNext: () => {
