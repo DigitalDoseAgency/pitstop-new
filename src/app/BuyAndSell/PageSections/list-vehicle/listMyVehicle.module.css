@@ -53,7 +53,7 @@
 
 .form-card {
   width: 610px;
-  height: 737px;
+  height: 90vh;
   background-color: #fbfbfb;
   display: flex;
   flex-direction: column;

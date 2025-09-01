@@ -3,6 +3,18 @@ import styles from './howItWorks.module.css'
 import Image from 'next/image'
 import car1 from '../../../../../public/BuyAndSellAssets/how-it-works/car1.jpg'
 import car2 from '../../../../../public/BuyAndSellAssets/how-it-works/car2.jpg'
+
+// React icons for yellow step icons
+import { FaSearch, FaBalanceScale, FaPhoneAlt, FaCalendarAlt, FaHandshake, FaListAlt, FaEnvelopeOpenText, FaComments, FaCheckCircle } from "react-icons/fa";
+
+const iconStyle = {
+  color: "#FFf", // yellow
+  background: "transparent",
+  width: "30px",
+  height: "30px",
+  display: "block"
+};
+
 const HowItWorks = () => {
   return (
     <div className={styles['how-it-works-section']}>
@@ -27,12 +39,7 @@ const HowItWorks = () => {
             <div className={styles['steps-container']}>
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/search-icon.svg" 
-                    alt="Search & Filter"
-                    width={40}
-                    height={40}
-                  />
+                  <FaSearch style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Search & Filter</h3>
@@ -42,27 +49,17 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/compare-icon.svg" 
-                    alt="View & Compare"
-                    width={40}
-                    height={40}
-                  />
+                  <FaBalanceScale style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>View & Compare</h3>
-                  <p>Compare Multiple listings to make an informed decision</p>
+                  <p>Compare multiple listings to make an informed decision</p>
                 </div>
               </div>
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/contact-icon.svg" 
-                    alt="Contact Seller"
-                    width={40}
-                    height={40}
-                  />
+                  <FaPhoneAlt style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Contact Seller</h3>
@@ -72,12 +69,7 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/schedule-icon.svg" 
-                    alt="Schedule Viewing"
-                    width={40}
-                    height={40}
-                  />
+                  <FaCalendarAlt style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Schedule Viewing</h3>
@@ -87,12 +79,7 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/deal-icon.svg" 
-                    alt="Complete the deal"
-                    width={40}
-                    height={40}
-                  />
+                  <FaHandshake style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Complete the deal</h3>
@@ -112,12 +99,7 @@ const HowItWorks = () => {
             <div className={styles['steps-container']}>
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/list-icon.svg" 
-                    alt="List Your Vehicle"
-                    width={40}
-                    height={40}
-                  />
+                  <FaListAlt style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>List Your Vehicle</h3>
@@ -127,12 +109,7 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/enquiries-icon.svg" 
-                    alt="Receive Enquiries"
-                    width={40}
-                    height={40}
-                  />
+                  <FaEnvelopeOpenText style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Receive Enquiries</h3>
@@ -142,12 +119,7 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/negotiate-icon.svg" 
-                    alt="Chat & Negotiate"
-                    width={40}
-                    height={40}
-                  />
+                  <FaComments style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Chat & Negotiate</h3>
@@ -157,12 +129,7 @@ const HowItWorks = () => {
 
               <div className={styles.step}>
                 <div className={styles['step-icon']}>
-                  <Image 
-                    src="/icons/finalize-icon.svg" 
-                    alt="Finalize the Sale"
-                    width={40}
-                    height={40}
-                  />
+                  <FaCheckCircle style={iconStyle} />
                 </div>
                 <div className={styles['step-content']}>
                   <h3>Finalize the Sale</h3>
@@ -186,4 +153,4 @@ const HowItWorks = () => {
   )
 }
 
-export default HowItWorks
+export default HowItWorks;
