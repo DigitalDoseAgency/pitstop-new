@@ -126,4 +126,22 @@
   .wrapper { padding: 5%; gap: 2vh; }
   .chip { min-width: 120px; padding: 10px 14px; }
   .variantItem { font-size: 0.9rem; padding: 10px 12px; }
+}.skipWrapper {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.skipBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ccc;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.skipBtn:hover {
+  background-color: #aaa;
 }

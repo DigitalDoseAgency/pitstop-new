@@ -14,7 +14,6 @@ export const STEP_IDS = {
   ESTIMATE: "estimate",
 };
 
-// Static steps config
 const steps = [
   { id: STEP_IDS.BRAND, label: "Brand", subSteps: ["viewAll", "select"], showNavbar: false },
   { id: STEP_IDS.YEAR, label: "Year", showNavbar: true },

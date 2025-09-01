@@ -29,7 +29,7 @@ const Step5 = () => {
           uaeEmirates.filter((e) => e.name.toLowerCase().includes(lower))
         );
       }
-      // ⚡ Log filtered list after search
+      //Log filtered list after search
       console.log("Step5 filteredEmirates:", filteredEmirates);
     }, 300);
     return () => clearTimeout(handler);
