@@ -21,6 +21,7 @@ const Step1 = () => {
 
   const DEFAULT_LIMIT = 8;
 
+  // Debounce search
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedTerm(searchTerm);
@@ -28,6 +29,7 @@ const Step1 = () => {
     return () => clearTimeout(handler);
   }, [searchTerm]);
 
+  // Fetch brands
   useEffect(() => {
     if (!(allBrands.cars?.length) && !(allBrands.bikes?.length)) {
       fetchBrands();
@@ -48,6 +50,7 @@ const Step1 = () => {
     { id: 11, name: "Porsche", logo: "/brands/porsche.png" },
   ];
 
+  // Prepare merged brands
   const brands = useMemo(() => {
     const cars = (allBrands.cars || []).map(b => ({
       ...b,
@@ -72,6 +75,7 @@ const Step1 = () => {
         }));
   }, [allBrands]);
 
+  // Filter brands
   useEffect(() => {
     if (!debouncedTerm) {
       setFilteredBrands(brands.slice(0, DEFAULT_LIMIT));
@@ -84,14 +88,22 @@ const Step1 = () => {
     }
   }, [debouncedTerm, brands]);
 
+  const handleBrandSelect = (brand) => {
+    setSelectedBrand(brand.name);
+    setSelectedType(brand.type);
+
+    console.log("✅ Brand selected:", brand.name);
+    console.log("✅ Type selected:", brand.type);
+
+    goToStep("year");
+  };
+
   const handleSearchSelect = () => {
     if (filteredBrands.length > 0) {
       const firstMatch = filteredBrands[0];
       const selected = brands.find(b => b.name === firstMatch.name);
       if (selected) {
-        setSelectedBrand(selected.name);
-        setSelectedType(selected.type);
-        goToStep("year");
+        handleBrandSelect(selected);
       }
     } else {
       alert("No matching brand found");
@@ -100,6 +112,7 @@ const Step1 = () => {
 
   return (
     <div className={style.wrapper}>
+      {/* Vehicle condition toggle */}
       <div className={style.toggleContainer}>
         <button
           className={`${style.toggleBtn} ${vehicleCondition === "normal" ? style.active : ""}`}
@@ -115,6 +128,7 @@ const Step1 = () => {
         </button>
       </div>
 
+      {/* Search input */}
       <div className={style.searchWrapper}>
         <input
           type="text"
@@ -123,29 +137,28 @@ const Step1 = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           className={style.searchInput}
         />
-        <button className={style.searchBtn}>
+        <button className={style.searchBtn} onClick={handleSearchSelect}>
           🔍
         </button>
       </div>
 
+      {/* Search button */}
       <button className={style.bigSearchBtn} onClick={handleSearchSelect}>
         Search
       </button>
 
+      {/* OR divider */}
       <div className={style.divider}>
         <span>OR</span>
       </div>
 
+      {/* Brands Grid */}
       <div className={style.brandGrid}>
         {filteredBrands.map((b) => (
           <div
             key={b.id}
             className={style.brandCard}
-            onClick={() => {
-              setSelectedBrand(b.name);
-              setSelectedType(b.type);
-              goToStep("year");
-            }}
+            onClick={() => handleBrandSelect(b)}
             title={b.name}
           >
             <img src={b.logo} alt={b.name} />
@@ -153,6 +166,7 @@ const Step1 = () => {
         ))}
       </div>
 
+      {/* View All */}
       {!debouncedTerm && (
         <button
           className={style.viewAllBtn}

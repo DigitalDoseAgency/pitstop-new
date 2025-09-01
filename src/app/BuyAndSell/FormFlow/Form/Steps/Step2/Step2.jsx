@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import style from "./step2.module.css";
 import { FaSearch } from "react-icons/fa";
 import useEvaluateVehicleStore from "@/store/evaluateVehicleStore";
@@ -17,9 +17,21 @@ const Step2 = () => {
   );
 
   const handleSelect = (year) => {
+    console.log("[Step2] Year clicked:", year);
     setSelectedYear(year);
+    console.log("[Step2] Store selectedYear set to:", year);
     goNext(); // jump to next step (Model)
   };
+
+  // 🔍 Log on mount
+  useEffect(() => {
+    console.log("[Step2] Mounted. Current store selectedYear:", selectedYear);
+  }, []);
+
+  // 🔍 Log whenever selectedYear changes
+  useEffect(() => {
+    console.log("[Step2] Store selectedYear updated:", selectedYear);
+  }, [selectedYear]);
 
   return (
     <div className={style.wrapper}>

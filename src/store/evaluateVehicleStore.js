@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import dummyModels from "./data/dummyModels";
+import UaeEmiratesSeries from '@/store/data/uaeEmiratesSeries.js'
 
 // Step IDs
 export const STEP_IDS = {
@@ -52,11 +53,11 @@ const useEvaluateVehicleStore = create((set, get) => ({
   // ---- Fuel & Transmission Options
   fuelTypes: {
     cars: ["Petrol", "Diesel", "CNG", "Electric"],
-    bikes: ["Petrol", "Electric"], // no diesel bikes
+    bikes: ["Petrol", "Electric"],
   },
   transmissions: {
     cars: ["Manual", "Automatic"],
-    bikes: ["Manual"], // bikes usually manual
+    bikes: ["Manual"],
   },
 
   // ---- Form data
@@ -76,9 +77,27 @@ const useEvaluateVehicleStore = create((set, get) => ({
   location: null,
   finalEstimate: null,
 
-  // ---- Setters
+  // ✅ UAE-specific fields
+  uaeEmirates: UaeEmiratesSeries.emirates,
+  selectedEmirate: null,
+  emirateSeries: [],
+  selectedSeries: null,
+
+  // ---- UAE setters
+  setSelectedEmirate: (emirateId) => {
+    const emirates = UaeEmiratesSeries.emirates;
+    const found = emirates.find((e) => e.id === emirateId);
+    set({
+      selectedEmirate: found || null,
+      emirateSeries: found ? found.series : [],
+      selectedSeries: null,
+    });
+  },
+  setSelectedSeries: (series) => set({ selectedSeries: series, regState: series }),
+
+  // ---- Setters (now store primitives)
   setSelectedType: (type) => set({ selectedType: type }),
-  setSelectedBrand: (brand) => set({ selectedBrand: brand }),
+  setSelectedBrand: (brand) => set({ selectedBrand: brand?.name ?? brand }),
   setSelectedYear: (year) => set({ selectedYear: year }),
   setSelectedModel: (model) => set({ selectedModel: model }),
   setSelectedVariant: (variant) => set({ selectedVariant: variant }),
@@ -93,17 +112,11 @@ const useEvaluateVehicleStore = create((set, get) => ({
   toggleViewAllBrands: () => set((s) => ({ viewAllBrands: !s.viewAllBrands })),
 
   // ---- Data loaders
-  fetchBrands: async () => {
-    set({ allBrands: allBrandsData });
-  },
+  fetchBrands: async () => set({ allBrands: allBrandsData }),
 
-  // ✅ Fetch Models (cars + bikes)
   fetchModels: async (brand) => {
     const { selectedType } = get();
-    if (!brand) {
-      set({ models: [], popularModels: [] });
-      return;
-    }
+    if (!brand) return set({ models: [], popularModels: [] });
 
     const brandKey = brand?.name ?? brand;
     const typeData = dummyModels[selectedType];
@@ -114,54 +127,41 @@ const useEvaluateVehicleStore = create((set, get) => ({
     const brandData = matchedBrand ? typeData[matchedBrand] : {};
     let allModels = [];
 
-    if (selectedType === "cars") {
-      // cars: brand -> model -> variants[]
-      allModels = Object.keys(brandData);
-    } else if (selectedType === "bikes") {
-      // bikes: brand -> family -> model -> variants[]
-      Object.keys(brandData).forEach((family) => {
-        const modelsInFamily = Object.keys(brandData[family]);
-        allModels.push(...modelsInFamily);
+    if (selectedType === "cars") allModels = Object.keys(brandData);
+    else if (selectedType === "bikes") {
+      Object.values(brandData).forEach((family) => {
+        allModels.push(...Object.keys(family));
       });
     }
 
-    set({
-      models: allModels,
-      popularModels: allModels.slice(0, 5),
-    });
+    set({ models: allModels, popularModels: allModels.slice(0, 5) });
   },
 
-  // ✅ Fetch Variants (cars + bikes)
-fetchVariants: async (model) => {
+  fetchVariants: async (model) => {
     const { selectedBrand, selectedType } = get();
-    if (!selectedBrand || !model) {
-        set({ variants: [], selectedVariant: null });
-        return;
-    }
+    if (!selectedBrand || !model) return set({ variants: [], selectedVariant: null });
 
-    const brandKey = selectedBrand?.name ?? selectedBrand;
+    const brandKey = selectedBrand;
     const typeData = dummyModels[selectedType];
     const matchedBrand = Object.keys(typeData).find(
-        (b) => b.toLowerCase() === brandKey.toLowerCase()
+      (b) => b.toLowerCase() === brandKey.toLowerCase()
     );
 
     const brandData = matchedBrand ? typeData[matchedBrand] : {};
-
     let modelVariants = [];
 
-    if (selectedType === "cars") {
-        modelVariants = brandData[model] || [];
-    } else {
-        for (const category of Object.values(brandData)) {
-            if (category[model]) {
-                modelVariants = category[model];
-                break;
-            }
+    if (selectedType === "cars") modelVariants = brandData[model] || [];
+    else {
+      for (const category of Object.values(brandData)) {
+        if (category[model]) {
+          modelVariants = category[model];
+          break;
         }
+      }
     }
-    // Return the full variant object array
+
     set({ variants: modelVariants, selectedVariant: null });
-},
+  },
 
   // ---- Navigation
   goNext: () => {
@@ -172,11 +172,8 @@ fetchVariants: async (model) => {
       set({ currentSubStepIndex: currentSubStepIndex + 1 });
       return;
     }
-    if (i < steps.length - 1) {
-      set({ currentStepId: steps[i + 1].id, currentSubStepIndex: 0 });
-    }
+    if (i < steps.length - 1) set({ currentStepId: steps[i + 1].id, currentSubStepIndex: 0 });
   },
-
   goBack: () => {
     const { steps, currentStepId, currentSubStepIndex } = get();
     const i = steps.findIndex((s) => s.id === currentStepId);
@@ -193,20 +190,14 @@ fetchVariants: async (model) => {
       });
     }
   },
-
   goToStep: (id, subIndex = 0) => {
     const { steps } = get();
-    if (steps.some((s) => s.id === id)) {
-      set({ currentStepId: id, currentSubStepIndex: subIndex });
-    }
+    if (steps.some((s) => s.id === id)) set({ currentStepId: id, currentSubStepIndex: subIndex });
   },
-
   goToSubStep: (stepId, subIndex) => {
     const { steps } = get();
     const step = steps.find((s) => s.id === stepId);
-    if (step && step.subSteps && subIndex < step.subSteps.length) {
-      set({ currentStepId: stepId, currentSubStepIndex: subIndex });
-    }
+    if (step && step.subSteps && subIndex < step.subSteps.length) set({ currentStepId: stepId, currentSubStepIndex: subIndex });
   },
 
   // ---- Helpers
@@ -215,22 +206,16 @@ fetchVariants: async (model) => {
     const i = steps.findIndex((s) => s.id === currentStepId);
     return i === 0 && currentSubStepIndex === 0;
   },
-
   isLast: () => {
     const { steps, currentStepId, currentSubStepIndex } = get();
     const i = steps.findIndex((s) => s.id === currentStepId);
     const step = steps[i];
-    const atLastSub =
-      !step?.subSteps || currentSubStepIndex === step.subSteps.length - 1;
+    const atLastSub = !step?.subSteps || currentSubStepIndex === step.subSteps.length - 1;
     return i === steps.length - 1 && atLastSub;
   },
-
   progress: () => {
     const { steps, currentStepId, currentSubStepIndex } = get();
-    const total = steps.reduce(
-      (sum, s) => sum + (s.subSteps ? s.subSteps.length : 1),
-      0
-    );
+    const total = steps.reduce((sum, s) => sum + (s.subSteps ? s.subSteps.length : 1), 0);
     let done = 0;
     for (let k = 0; k < steps.length; k++) {
       const s = steps[k];
@@ -245,28 +230,30 @@ fetchVariants: async (model) => {
   },
 
   // ---- Reset
-  reset: () =>
-    set({
-      currentStepId: steps[0].id,
-      currentSubStepIndex: 0,
-      vehicleCondition: "normal",
-      allBrands: [],
-      models: [],
-      popularModels: [],
-      variants: [],
-      selectedType: "cars",
-      selectedBrand: null,
-      selectedYear: null,
-      selectedModel: null,
-      selectedVariant: null,
-      selectedFuel: null,
-      selectedTransmission: null,
-      regState: null,
-      kmsDriven: null,
-      location: null,
-      finalEstimate: null,
-      viewAllBrands: false,
-    }),
+  reset: () => set({
+    currentStepId: steps[0].id,
+    currentSubStepIndex: 0,
+    vehicleCondition: "normal",
+    allBrands: [],
+    models: [],
+    popularModels: [],
+    variants: [],
+    selectedType: "cars",
+    selectedBrand: null,
+    selectedYear: null,
+    selectedModel: null,
+    selectedVariant: null,
+    selectedFuel: null,
+    selectedTransmission: null,
+    regState: null,
+    kmsDriven: null,
+    location: null,
+    finalEstimate: null,
+    viewAllBrands: false,
+    selectedEmirate: null,
+    emirateSeries: [],
+    selectedSeries: null,
+  }),
 }));
 
 export default useEvaluateVehicleStore;

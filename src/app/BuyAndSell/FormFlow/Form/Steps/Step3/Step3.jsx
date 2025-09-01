@@ -12,7 +12,7 @@ const Step3 = () => {
     models = [],
     popularModels = [],
     fetchModels,
-    fetchVariants,      // ✅ also bring in variants loader
+    fetchVariants,
     selectedModel,
     setSelectedModel,
     goNext,
@@ -25,10 +25,21 @@ const Step3 = () => {
 
   // ✅ Load models when brand/type changes
   useEffect(() => {
+    console.log("[Step3] Mounted. selectedBrand:", selectedBrand, "→ brandKey:", brandKey, "selectedType:", selectedType);
     if (brandKey) {
+      console.log("[Step3] Fetching models for brand:", brandKey);
       fetchModels(brandKey);
     }
   }, [brandKey, selectedType, fetchModels]);
+
+  // 🔍 Watch models & popular models
+  useEffect(() => {
+    console.log("[Step3] Models updated:", models);
+  }, [models]);
+
+  useEffect(() => {
+    console.log("[Step3] Popular models updated:", popularModels);
+  }, [popularModels]);
 
   const filteredModels = models.filter((m) =>
     m.toLowerCase().includes(searchTerm.toLowerCase())
@@ -36,13 +47,20 @@ const Step3 = () => {
 
   const handleSelect = (model) => {
     if (!model) return;
+    console.log("[Step3] Model clicked:", model);
     setSelectedModel(model);
+    console.log("[Step3] Store selectedModel set to:", model);
 
-    // ✅ fetch variants before moving forward
+    console.log("[Step3] Fetching variants for model:", model);
     fetchVariants(model);
 
     goNext(); // jump to Variant step
   };
+
+  // 🔍 Watch selectedModel in store
+  useEffect(() => {
+    console.log("[Step3] Store selectedModel updated:", selectedModel);
+  }, [selectedModel]);
 
   return (
     <div className={style.wrapper}>

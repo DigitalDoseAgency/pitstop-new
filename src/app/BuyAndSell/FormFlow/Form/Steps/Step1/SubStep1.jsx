@@ -3,8 +3,14 @@ import style from "./subStep1.module.css";
 import useEvaluateVehicleStore from "@/store/evaluateVehicleStore";
 
 const SubStep1 = () => {
-  const { allBrands, setSelectedBrand, setSelectedType, goToStep, goToSubStep, fetchBrands } =
-    useEvaluateVehicleStore();
+  const {
+    allBrands,
+    setSelectedBrand,
+    setSelectedType,
+    goToStep,
+    goToSubStep,
+    fetchBrands,
+  } = useEvaluateVehicleStore();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedTerm, setDebouncedTerm] = useState("");
@@ -12,6 +18,7 @@ const SubStep1 = () => {
   const CAR_LIMIT = 6;
   const BIKE_LIMIT = 6;
 
+  // Debounce search input
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedTerm(searchTerm);
@@ -19,6 +26,7 @@ const SubStep1 = () => {
     return () => clearTimeout(handler);
   }, [searchTerm]);
 
+  // Fetch brands if empty
   useEffect(() => {
     if (!(allBrands.cars?.length) && !(allBrands.bikes?.length)) {
       fetchBrands();
@@ -38,6 +46,7 @@ const SubStep1 = () => {
     { id: 10, name: "Porsche", logo: "/brands/porsche.png" },
   ];
 
+  // Merge cars and bikes
   const mergedBrands = [
     ...(allBrands.cars || []).map((b) => ({ ...b, type: "cars" })),
     ...(allBrands.bikes || []).map((b) => ({ ...b, type: "bikes" })),
@@ -69,6 +78,16 @@ const SubStep1 = () => {
     ? filtered.filter((b) => b.type === "bikes")
     : filtered.filter((b) => b.type === "bikes").slice(0, BIKE_LIMIT);
 
+  const handleSelect = (b) => {
+    setSelectedBrand(b.name);
+    setSelectedType(b.type);
+
+    console.log("✅ Brand selected in SubStep1:", b.name);
+    console.log("✅ Type selected in SubStep1:", b.type);
+
+    goToStep("year");
+  };
+
   return (
     <div className={style.wrapper}>
       <h2 className={style.title}>Select Car / Bike Brand</h2>
@@ -91,11 +110,7 @@ const SubStep1 = () => {
               <div
                 key={b.id}
                 className={style.brandCard}
-                onClick={() => {
-                  setSelectedBrand(b.name);
-                  setSelectedType(b.type);
-                  goToStep("year");
-                }}
+                onClick={() => handleSelect(b)}
                 title={b.name}
               >
                 <img src={b.logo} alt={b.name} />
@@ -113,11 +128,7 @@ const SubStep1 = () => {
               <div
                 key={b.id}
                 className={style.brandCard}
-                onClick={() => {
-                  setSelectedBrand(b.name);
-                  setSelectedType(b.type);
-                  goToStep("year");
-                }}
+                onClick={() => handleSelect(b)}
                 title={b.name}
               >
                 <img src={b.logo} alt={b.name} />
@@ -131,10 +142,7 @@ const SubStep1 = () => {
         <p className={style.noResults}>No brands found</p>
       )}
 
-      <button
-        className={style.backBtn}
-        onClick={() => goToSubStep("brand", 0)}
-      >
+      <button className={style.backBtn} onClick={() => goToSubStep("brand", 0)}>
         ⬅ Back
       </button>
     </div>
