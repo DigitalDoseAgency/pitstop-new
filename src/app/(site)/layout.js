@@ -1,9 +1,9 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Navbar from "../components/Navbar/Navbar";
-import Footer from "../components/Footer/footer";
-import Loader from "./loader"; 
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/footer";
+import Loader from ".././loader"; 
 import "./globals.css";
 
 export default function RootLayout({ children }) {
