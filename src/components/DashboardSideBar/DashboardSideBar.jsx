@@ -12,6 +12,7 @@ const DashboardSideBar = ({
 }) => {
   const [isOpen, setIsOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [activeItem, setActiveItem] = useState("overview");
 
   useEffect(() => {
     const handleResize = () => {
@@ -30,60 +31,66 @@ const DashboardSideBar = ({
   }, []);
 
   return (
-    <aside
-      className={`${style.sidebar} ${isOpen ? style.open : style.closed}`}
-    >
-      {/* Header (logo or hamburger / close) */}
-      <div className={style.header}>
-        {!isOpen && isMobile && (
-          <button
-            className={style.iconBtn}
-            onClick={() => setIsOpen(true)}
-          >
-            <FiMenu size={20} />
-          </button>
-        )}
+    <>
+      {/* Overlay for mobile */}
+      {isOpen && isMobile && (
+        <div className={style.overlay} onClick={() => setIsOpen(false)} />
+      )}
 
-        {isOpen && (
-          <>
-            <div className={style.logo}>
-              <span className={style.logoIcon}>⛽</span>
-              <span className={style.logoText}>pitstop</span>
-            </div>
-            {isMobile && (
-              <button
-                className={style.iconBtn}
-                onClick={() => setIsOpen(false)}
-              >
-                <FiX size={20} />
-              </button>
-            )}
-          </>
-        )}
-      </div>
+      <aside
+        className={`${style.sidebar} ${isOpen ? style.open : style.closed}`}
+      >
+        {/* Header (logo or hamburger / close) */}
+        <div className={style.header}>
+          {!isOpen && isMobile && (
+            <button className={style.iconBtn} onClick={() => setIsOpen(true)}>
+              <FiMenu size={20} />
+            </button>
+          )}
 
-      {/* Menu */}
-      <nav className={style.menu}>
-        {menuItems.map((item) => (
-          <button
-            key={item.id}
-            className={style.menuItem}
-            onClick={item.onClick}
-          >
-            <span className={style.icon}>
-              {typeof item.icon === "string" ? item.icon : item.icon}
-            </span>
-            {isOpen && <span className={style.label}>{item.label}</span>}
-          </button>
-        ))}
-      </nav>
+          {isOpen && (
+            <>
+              <div className={style.logo}>
+                <span className={style.logoIcon}>⛽</span>
+                <span className={style.logoText}>pitstop</span>
+              </div>
+              {isMobile && (
+                <button className={style.iconBtn} onClick={() => setIsOpen(false)}>
+                  <FiX size={20} />
+                </button>
+              )}
+            </>
+          )}
+        </div>
 
-      {/* Logout */}
-      <button className={style.logout} onClick={onLogout}>
-        <FiLogOut size={18} />
-        {isOpen && <span>Logout</span>}
-      </button>
-    </aside>
+        {/* Menu */}
+        <nav className={style.menu}>
+          {menuItems.map((item) => (
+            <button
+              key={item.id}
+              className={`${style.menuItem} ${
+                activeItem === item.id ? style.active : ""
+              }`}
+              onClick={() => {
+                setActiveItem(item.id);
+                item.onClick();
+              }}
+            >
+              <span className={style.icon}>
+                {typeof item.icon === "string" ? item.icon : item.icon}
+              </span>
+              {isOpen && <span className={style.label}>{item.label}</span>}
+            </button>
+          ))}
+        </nav>
+
+        {/* Logout */}
+        <button className={style.logout} onClick={onLogout}>
+          <FiLogOut size={18} />
+          {isOpen && <span>Logout</span>}
+        </button>
+      </aside>
+    </>
   );
 };
 

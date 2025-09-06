@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* === Sidebar (already styled in Sidebar.css, so keep only layout rules here) === */
+.DashboardSideBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px; /* default width */
+  height: 100vh;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+}
+
+/* === Content Area === */
+.content {
+  flex: 1;
+  margin-left: 250px; /* same as sidebar width */
+  padding: 20px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+/* === Responsive (collapsed sidebar) === */
+@media (max-width: 768px) {
+  .DashboardSideBar {
+    width: 70px !important; /* collapsed sidebar */
+  }
+
+  .content {
+    margin-left: 70px; /* shift content accordingly */
+  }
+}
