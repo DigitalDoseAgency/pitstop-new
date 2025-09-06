@@ -1,6 +1,13 @@
 "use client";
 import DashboardSideBar from "@/components/DashboardSideBar/DashboardSideBar";
-import { MdDashboard, MdOutlineViewList, MdAssessment } from "react-icons/md";
+import {
+    MdDashboard, MdOutlineViewList, MdAssessment,
+    MdAccountBalanceWallet,
+    MdCreditCard,
+    MdDescription,
+    MdSettings,
+    MdHelpOutline,
+} from "react-icons/md";
 import { useRouter } from "next/navigation"; // use next/navigation in App Router
 import style from "./dealershipDashboard.module.css";
 
@@ -12,49 +19,57 @@ export default function DealershipDashboardLayout({ children }) {
             id: "overview",
             label: "Overview",
             icon: <MdDashboard />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Overview"),
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Overview"),
         },
         {
             id: "myListings",
             label: "My Listings",
             icon: <MdOutlineViewList />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/MyListings"),
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/MyListings"),
         },
         {
             id: "report",
             label: "Report",
             icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Report"),
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Report"),
         },
         {
             id: "wallet",
             label: "Wallet",
-            icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Wallet"),
+            icon: <MdAccountBalanceWallet />,
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Wallet"),
         },
         {
             id: "credits",
             label: "Credits",
-            icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Credits"),
+            icon: <MdCreditCard />,
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Credits"),
         },
         {
             id: "documents",
             label: "Documents",
-            icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Documents"),
+            icon: <MdDescription />,
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Documents"),
         },
         {
             id: "settings",
             label: "Settings",
-            icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Settings"),
+            icon: <MdSettings />,
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Settings"),
         },
         {
             id: "help",
             label: "Help",
-            icon: <MdAssessment />,
-            onClick: () => router.push("/Dashboard/dealershipDashboard/Help"),
+            icon: <MdHelpOutline />,
+            onClick: () =>
+                router.push("/Dashboard/dealershipDashboard/Help"),
         },
     ];
 
