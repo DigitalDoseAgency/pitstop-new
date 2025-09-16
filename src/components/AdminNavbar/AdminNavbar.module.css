@@ -355,3 +355,76 @@
     gap: 12px;
   }
 }
+
+
+@media (hover: none) {
+  .userProfile:hover .dropdownArrow {
+    transform: none;
+  }
+}
+
+/* Mobile-centered dropdown & backdrop */
+@media (max-width: 768px) {
+  /* Make the dropdown act like a centered card */
+  .notificationDropdown.mobileCenterDropdown,
+  .profileDropdown.mobileCenterDropdown {
+    position: fixed !important;
+    left: 50% !important;
+    top: 16vh; /* ~16% from top, adjust as needed */
+    transform: translateX(-50%) !important;
+    width: min(90vw, 360px) !important;
+    max-height: 70vh;
+    overflow: auto;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 40px rgba(16,24,40,0.3);
+    border: 1px solid rgba(15,23,42,0.06);
+    z-index: 2000;
+    margin-top: 0;
+    right: auto;
+    left: 50%;
+    padding: 0;
+  }
+
+  /* Slightly reduce paddings inside dropdown on mobile */
+  .notificationDropdown.mobileCenterDropdown .notificationItem,
+  .profileDropdown.mobileCenterDropdown .profileDropdownItem {
+    padding: 12px 14px;
+  }
+
+  .notificationDropdown.mobileCenterDropdown .dropdownHeader {
+    padding: 12px 14px;
+  }
+
+  .notificationDropdown.mobileCenterDropdown .dropdownFooter {
+    padding: 10px 14px;
+  }
+
+  /* Backdrop that dims the page */
+  .dropdownBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1500;
+    backdrop-filter: blur(2px);
+  }
+
+  /* ensure badge still shows */
+  .notificationBadge {
+    z-index: 2100;
+  }
+}
+@media (max-width: 768px) {
+  .notificationDropdown,
+  .profileDropdown {
+    position: fixed !important;
+    left: 50% !important;
+    top: 15vh !important;
+    transform: translateX(-50%) !important;
+    width: min(85vw, 320px) !important; /* smaller width */
+    max-height: 70vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    z-index: 9999; /* above sidebar */
+  }
+}

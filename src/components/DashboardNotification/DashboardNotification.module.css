@@ -13,7 +13,8 @@
 /* Tabs */
 .tabs {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap; /* allow wrapping on small screens */
+  gap: 12px;
   margin-bottom: 20px;
   border-bottom: 1px solid #e5e7eb;
 }
@@ -25,6 +26,7 @@
   cursor: pointer;
   font-weight: 500;
   position: relative;
+  white-space: nowrap; /* prevent text breaking */
 }
 
 .activeTab {
@@ -42,18 +44,22 @@
 
 .notificationItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   border-bottom: 1px solid #f1f1f1;
   padding-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap; /* stack content if needed */
 }
 
 .avatar {
   margin-right: 10px;
+  flex-shrink: 0;
 }
 
 .notificationContent {
   flex: 1;
+  min-width: 200px;
 }
 
 .title {
@@ -79,6 +85,7 @@
   background: #fff;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 /* Pagination */
@@ -86,6 +93,7 @@
   display: flex;
   justify-content: center;
   gap: 8px;
+  flex-wrap: wrap; /* pagination buttons wrap */
 }
 
 .pagination button {
@@ -99,4 +107,60 @@
 .activePage {
   background: #f59e0b;
   color: #fff;
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+@media (max-width: 1024px) {
+  .heading {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .heading {
+    font-size: 18px;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tabButton {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .notificationItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actionButton {
+    margin-top: 8px;
+    width: 100%; /* full width buttons on mobile */
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    font-size: 16px;
+  }
+
+  .tabButton {
+    font-size: 13px;
+    padding: 6px;
+  }
+
+  .message {
+    font-size: 13px;
+  }
+
+  .time {
+    font-size: 11px;
+  }
 }
