@@ -12,8 +12,10 @@ import {
   MdSettings,
   MdHelpOutline,
 } from "react-icons/md";
-import { useRouter, usePathname } from "next/navigation"; 
-import style from "./dealershipDashboard.module.css";
+import { useRouter, usePathname } from "next/navigation";
+import AdminNavbar from "@/components/AdminNavbar/AdminNavbar";
+
+import style from "./sparepartsDashboard.module.css";
 
 export default function DealershipDashboardLayout({ children }) {
   const router = useRouter();
@@ -21,8 +23,8 @@ export default function DealershipDashboardLayout({ children }) {
 
   // Redirect to Overview by default if no subpath
   useEffect(() => {
-    if (pathname === "/Dashboard/dealershipDashboard") {
-      router.replace("/Dashboard/dealershipDashboard/Overview");
+    if (pathname === "/Dashboard/sparepartsDashboard") {
+      router.replace("/Dashboard/sparepartsDashboard/Overview");
     }
   }, [pathname, router]);
 
@@ -31,49 +33,49 @@ export default function DealershipDashboardLayout({ children }) {
       id: "overview",
       label: "Overview",
       icon: <MdDashboard />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Overview"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Overview"),
     },
     {
       id: "myListings",
       label: "My Listings",
       icon: <MdOutlineViewList />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/MyListings"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/MyListings"),
     },
     {
       id: "report",
       label: "Report",
       icon: <MdAssessment />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Report"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Report"),
     },
     {
       id: "wallet",
       label: "Wallet",
       icon: <MdAccountBalanceWallet />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Wallet"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Wallet"),
     },
     {
       id: "credits",
       label: "Credits",
       icon: <MdCreditCard />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Credits"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Credits"),
     },
     {
       id: "documents",
       label: "Documents",
       icon: <MdDescription />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Documents"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Documents"),
     },
     {
       id: "settings",
       label: "Settings",
       icon: <MdSettings />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Settings"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Settings"),
     },
     {
       id: "help",
       label: "Help",
       icon: <MdHelpOutline />,
-      onClick: () => router.push("/Dashboard/dealershipDashboard/Help"),
+      onClick: () => router.push("/Dashboard/sparepartsDashboard/Help"),
     },
   ];
 
@@ -87,7 +89,14 @@ export default function DealershipDashboardLayout({ children }) {
       </aside>
 
       {/* Page Content */}
-      <div className={style.content}>{children}</div>
+      <div className={style.content}>
+        <nav className={style.dashboardNav}>
+          <AdminNavbar notificationPath="/Dashboard/sparepartsDashboard/Notification" />
+        </nav>
+
+        {/* children wrapped so navbar stays fixed at top of content area */}
+        <div className={style.pageContent}>{children}</div>
+      </div>
     </main>
   );
 }

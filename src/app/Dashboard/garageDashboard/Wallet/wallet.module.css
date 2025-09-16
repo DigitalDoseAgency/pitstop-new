@@ -1,0 +1,21 @@
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1rem;
+}
+
+.tabButton {
+    margin-right: 2rem;
+    padding-bottom: 0.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #555;
+}
+
+.activeTab {
+    border-bottom: 2px solid black;
+    font-weight: 500;
+    color: black;
+}

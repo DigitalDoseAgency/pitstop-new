@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.outerWrapper {
+  max-width: 979px;
+  max-height: calc(100vh - 100px); /* 32px top margin + 10px bottom margin */
+  height: auto;
+  margin: 32px auto 10px auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabRow {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px 14px 0 0;
+  padding: 0 0 0 24px;
+  border-bottom: 1px solid #e5e7eb;
+  min-height: 56px;
+  gap: 0;
+  position: relative;
+  margin-top: 5px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: 'Poppins';
+  line-height: 27px;
+  color: rgba(96, 96, 96, 1);
+  padding: 5px 32px 8px 0;
+  cursor: pointer;
+  border-radius: 0;
+  border-bottom: 2.5px solid transparent;
+  transition: color 0.2s, border-bottom 0.2s;
+  outline: none;
+  margin-right: 8px;
+}
+
+.activeTabBtn {
+  color: rgba(183, 28, 28, 1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tabBtn:not(.activeTabBtn):hover {
+  background: none;
+  color: rgba(183, 28, 28, 1);
+}
+
+.tabMenuIcon {
+  margin-left: auto;
+  margin-right: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.container {
+  background: #fff;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 0;
+  min-height: 500px;
+  overflow: hidden;
+}
+.requestsList {
+  max-height: 440px;
+  overflow-y: auto;
+  /* Optional: smooth scrolling and hide scrollbar for webkit browsers */
+  scrollbar-width: thin;
+  scrollbar-color: #e0e0e0 #fff;
+}
+.requestsList::-webkit-scrollbar {
+  width: 6px;
+}
+.requestsList::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+.notificationItem,
+.requestItem {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 32px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  height: 110px;
+}
+
+.notificationItem:last-child,
+.requestItem:last-child {
+  border-bottom: none;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f3f4f6;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.notificationContent {
+  flex: 1;
+}
+
+.notificationName {
+  font-weight: 700;
+  color: #222;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.notificationMessage {
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.unreadDot {
+  width: 16px;
+  height: 16px;
+  background: #c62828;
+  border-radius: 50%;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.requestContent {
+  flex: 1;
+}
+
+.requestName {
+  font-weight: 700;
+  color: #222;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.requestUserId {
+  font-weight: 400;
+  color: #888;
+  font-size: 15px;
+}
+
+.requestEmail {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.requestActions {
+  display: flex;
+  gap: 12px;
+}
+
+.actionBtn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 18px;
+}
+
+.approveBtn {
+  background: #e6faf2;
+  color: #10b981;
+}
+
+.approveBtn:hover {
+  background: #baf3dd;
+}
+
+.rejectBtn {
+  background: #fdeaea;
+  color: #ef4444;
+}
+
+.rejectBtn:hover {
+  background: #f8caca;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 0 24px 0;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.paginationBtn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #222; /* Black for inactive page numbers */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.activePage {
+  background: rgba(183, 28, 28, 1);
+  color: #fff;
+}
+
+.activePage:hover {
+  background: #c62828;
+}
+.paginationDots {
+  color: #6b7280;
+  margin: 0 8px;
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .outerWrapper {
+    max-width: 100vw;
+    margin: 16px 0 0 0;
+  }
+  .container {
+    border-radius: 0 0 10px 10px;
+    min-height: 400px;
+  }
+  .tabRow {
+    border-radius: 10px 10px 0 0;
+    padding-left: 10px;
+    min-height: 48px;
+  }
+  .tabBtn {
+    font-size: 16px;
+    padding-right: 16px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .notificationItem,
+  .requestItem {
+    padding: 18px 10px;
+    gap: 10px;
+  }
+}
