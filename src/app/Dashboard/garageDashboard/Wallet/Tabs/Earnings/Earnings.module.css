@@ -1,7 +1,8 @@
-/* container */
+/* container */ 
 .container {
   margin-top: 1rem;
   padding: 0 0.5rem;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* top row to keep withdraw at right */
@@ -9,6 +10,7 @@
   display: flex;
   justify-content: flex-end;
   margin-bottom: 0.5rem;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* withdraw small pill */
@@ -21,6 +23,7 @@
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 1px 0 rgba(0,0,0,0.04) inset;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* summary (compact pills) */
@@ -30,6 +33,7 @@
   flex-wrap: wrap;
   align-items: center;
   margin-bottom: 18px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* small pill style for all summary boxes */
@@ -42,6 +46,7 @@
   flex: 1 1 170px;
   text-align: center;
   box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* label and value */
@@ -50,11 +55,13 @@
   color: #777;
   margin-bottom: 6px;
   font-weight: 600;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 .boxValue {
   font-size: 16px;
   font-weight: 700;
   color: #222;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* history heading small */
@@ -63,6 +70,7 @@
   font-size: 15px;
   font-weight: 700;
   color: #222;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* table card */
@@ -73,6 +81,7 @@
   border: 1px solid #eee;
   box-shadow: 0 6px 16px rgba(16,24,40,0.04);
   overflow: auto;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* table */
@@ -80,6 +89,7 @@
   width: 100%;
   border-collapse: collapse;
   min-width: 760px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 .transactionTable thead th {
   text-align: left;
@@ -97,11 +107,15 @@
 }
 
 /* status column */
-.statusHead { text-align: right; }
+.statusHead { 
+  text-align: right; 
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
 .paidStatus {
   color: #18a84a;
   font-weight: 700;
   text-align: right;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
 }
 
 /* subtle row hover */

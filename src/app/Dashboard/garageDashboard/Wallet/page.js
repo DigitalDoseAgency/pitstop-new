@@ -14,7 +14,7 @@ export default function Page() {
         { id: 3, label: 'Spendings' },
     ]
 
-    return (
+    return (    
         <div className={styles.container}>
             <h1>Wallet</h1>
 

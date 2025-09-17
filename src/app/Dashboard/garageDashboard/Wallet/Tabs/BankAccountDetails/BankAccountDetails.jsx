@@ -1,9 +1,11 @@
 'use client'
 import React from 'react'
 import { useForm } from 'react-hook-form'
+import { useRouter } from 'next/navigation'
 import styles from './BankAccountDetails.module.css'
 
 const BankAccountDetails = () => {
+    const router = useRouter();
     const { register, handleSubmit, formState: { errors }, reset } = useForm({
         defaultValues: {
             bankName: 'ICICI BANK',
@@ -17,6 +19,9 @@ const BankAccountDetails = () => {
     const onSubmit = (data) => {
         console.log(data)
         alert('Bank details saved successfully!')
+        router.push('/Dashboard/garageDashboard/Wallet/Tabs/BankAccountDetails/WithdrawFunds')
+
+
     }
 
     return (
