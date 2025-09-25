@@ -1,9 +1,9 @@
 'use client'
 import React from 'react'
 import styles from './landingBanner.module.css'
-import landingBannerImg from '../../../../../public/BuyAndSellAssets/landing-banner/landingBannerImg.svg'
-import ArrowRight from '../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
-import OrangeArrowRight from '../../../../../public/BuyAndSellAssets/landing-banner/OrangeArrowRight.svg'
+import landingBannerImg from '../../../../../../public/BuyAndSellAssets/landing-banner/landingBannerImg.svg'
+import ArrowRight from '../../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
+import OrangeArrowRight from '../../../../../../public/BuyAndSellAssets/landing-banner/OrangeArrowRight.svg'
 import Image from 'next/image';
 
 const LandingBanner = () => {

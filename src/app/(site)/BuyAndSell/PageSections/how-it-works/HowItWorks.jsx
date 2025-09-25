@@ -1,8 +1,8 @@
 'use client'
 import styles from './howItWorks.module.css'
 import Image from 'next/image'
-import car1 from '../../../../../public/BuyAndSellAssets/how-it-works/car1.jpg'
-import car2 from '../../../../../public/BuyAndSellAssets/how-it-works/car2.jpg'
+import car1 from '../../../../../../public/BuyAndSellAssets/how-it-works/car1.jpg'
+import car2 from '../../../../../../public/BuyAndSellAssets/how-it-works/car2.jpg'
 const HowItWorks = () => {
   return (
     <div className={styles['how-it-works-section']}>

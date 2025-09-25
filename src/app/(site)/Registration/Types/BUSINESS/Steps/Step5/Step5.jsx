@@ -1,6 +1,6 @@
 import React from 'react'
 import { useRouter } from "next/navigation";
-import FinalStep from '@/app/Registration/components/FinalStep/FinalStep'
+import FinalStep from '@/app/(site)/Registration/components/FinalStep/FinalStep'
 
 const Step5 = () => {
   const router = useRouter();

@@ -2,9 +2,9 @@
 import React, { useState } from 'react'
 import Image from 'next/image';
 import styles from './carListing.module.css'
-import ArrowRight from '../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
-import DownArrow from '../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
-import filterLogo from '../../../../../public/BuyAndSellAssets/Car-listings/filterLogo.svg'
+import ArrowRight from '../../../../../../public/BuyAndSellAssets/landing-banner/ArrowRight.svg'
+import DownArrow from '../../../../../../public/BuyAndSellAssets/Car-listings/DownArrow.svg'
+import filterLogo from '../../../../../../public/BuyAndSellAssets/Car-listings/filterLogo.svg'
 import SidebarFilter from '@/components/SidebarFilter/SidebarFilter';
 import SortByComponent from '@/components/sortBy/SortByComponent';
 import VehiclesListing from '../bike-car-cards/VehiclesListing';

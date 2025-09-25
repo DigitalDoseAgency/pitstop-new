@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
-import useRegistrationStore from "../../store/registrationStore"
+import useRegistrationStore from "../../../store/registrationStore"
 import style from './register.module.css'
 
 const Register = () => {

@@ -1,5 +1,5 @@
 import React from 'react'
-import StepTwo from '@/app/Registration/components/StepTwo/StepTwo'
+import StepTwo from '@/app/(site)/Registration/components/StepTwo/StepTwo'
 const Step2 = () => {
   return (
     <div>

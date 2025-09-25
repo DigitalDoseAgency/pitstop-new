@@ -2,10 +2,10 @@
 import React, { useState } from 'react';
 import { useRouter } from "next/navigation";
 import styles from './spareMain.module.css';
-import SidebarFilter from '../../../../components/SidebarFilter/SidebarFilter';
+import SidebarFilter from '../../../../../components/SidebarFilter/SidebarFilter';
 import { RiArrowDropDownLine } from "react-icons/ri";
 
-import SparePartsCard from '../../../../components/ResuableCards/SparePartsCard/SparePartsCard'; 
+import SparePartsCard from '../../../../../components/ResuableCards/SparePartsCard/SparePartsCard'; 
 
 const SparePartsMain = () => {
   const router = useRouter();

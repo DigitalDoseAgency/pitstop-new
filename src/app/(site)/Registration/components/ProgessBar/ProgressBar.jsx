@@ -1,5 +1,5 @@
 import React from "react";
-import useRegistrationStore from "../../../../store/registrationStore";
+import useRegistrationStore from "../../../../../store/registrationStore";
 import style from "./progressBar.module.css";
 
 const ProgressBar = () => {

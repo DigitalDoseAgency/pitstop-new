@@ -1,5 +1,5 @@
 'use client';
-import useRegistrationStore from "@/store/registrationStore";
+import useRegistrationStore from "../../../../../store/registrationStore";
 import ProgressBar from "../../components/ProgessBar/ProgressBar";
 
 

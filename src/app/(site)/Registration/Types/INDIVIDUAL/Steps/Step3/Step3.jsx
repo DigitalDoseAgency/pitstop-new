@@ -1,6 +1,6 @@
 // src/app/Registration/components/Step3/Step3.jsx
 import React from "react";
-import StepUploadDocuments from "@/app/Registration/components/StepUploadDocuments/StepUploadDocuments";
+import StepUploadDocuments from "@/app/(site)/Registration/components/StepUploadDocuments/StepUploadDocuments";
 
 const Step3 = () => {
   return (

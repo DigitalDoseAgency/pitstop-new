@@ -2,13 +2,13 @@
 import React from 'react'
 import styles from './listings.module.css'
 import Image from 'next/image'
-import whiteCar from '../../../../../public/BuyAndSellAssets/listings/white-car-top-view.svg'
-import warningSign from '../../../../../public/BuyAndSellAssets/listings/warning-sign.svg'
-import guarantee from '../../../../../public/BuyAndSellAssets/listings/guarantee.svg'
-import Screwdriver from '../../../../../public/BuyAndSellAssets/listings/Screwdriver.svg'
-import HappyWomen from '../../../../../public/BuyAndSellAssets/listings/HappyWomen.svg'
-import Financial from '../../../../../public/BuyAndSellAssets/listings/Financial.svg'
-import Selecting from '../../../../../public/BuyAndSellAssets/listings/Selecting.svg'
+import whiteCar from '../../../../../../public/BuyAndSellAssets/listings/white-car-top-view.svg'
+import warningSign from '../../../../../../public/BuyAndSellAssets/listings/warning-sign.svg'
+import guarantee from '../../../../../../public/BuyAndSellAssets/listings/guarantee.svg'
+import Screwdriver from '../../../../../../public/BuyAndSellAssets/listings/Screwdriver.svg'
+import HappyWomen from '../../../../../../public/BuyAndSellAssets/listings/HappyWomen.svg'
+import Financial from '../../../../../../public/BuyAndSellAssets/listings/Financial.svg'
+import Selecting from '../../../../../../public/BuyAndSellAssets/listings/Selecting.svg'
 
 const Listings = () => {
      const GrayArrow = () => (
