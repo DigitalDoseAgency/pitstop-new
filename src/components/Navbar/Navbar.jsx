@@ -9,7 +9,7 @@ import { FaRegUserCircle } from "react-icons/fa";
 import { IoMdArrowDropdown } from "react-icons/io";
 import AfterLogin from '../AccountPopUp/AfterLogin/AfterLogin';
 import BeforeLogin from '../AccountPopUp/BeforeLogin/BeforeLogin';
-import AuthFlow from '../../app/AuthFlow/AuthFlow';
+import AuthFlow from '../../app/(site)/AuthFlow/AuthFlow';
 import { RxHamburgerMenu } from "react-icons/rx";
 import { IoLocationOutline, IoSearchOutline, IoFilterOutline } from "react-icons/io5";
 import { PiUserCircleLight } from "react-icons/pi";
@@ -66,7 +66,7 @@ const Navbar = () => {
         </ul>
 
         <div className={style.navBtns}>
-          <button className={style.towBtn}  onClick={() => navigate.push('/AppGuide')} >
+          <button className={style.towBtn}  onClick={() => navigate.push('/(site)/AppGuide')} >
             <GiTowTruck className={style.truckIcon} />
             <span>Tow</span>
           </button>

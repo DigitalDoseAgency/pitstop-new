@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Nunito:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap");
+
+/* Root variables */
+:root {
+  --color-primary: #f4b520; /* Primary: vibrant yellow */
+  --color-secondary: #ffffff; /* Secondary: white */
+}
+
+/* Universal styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%; /* ensure full height */
+}
+
+/* Body base styles */
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  display: flex; /* flex column for footer positioning */
+  flex-direction: column;
+  min-height: 100vh; /* full viewport height */
+}
+
+main {
+  flex: 1; /* push footer down */
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+}
+
+/* Elements */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.5% 1%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  border-color: #f5b301;
+  box-shadow: 0 0 0 2px rgba(245, 179, 1, 0.2);
+  outline: none;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #f5b301;
+  border-color: #f5b301;
+}
+
+/*font references
+font-family: 'Plus Jakarta Sans', sans-serif;
+font-family: 'Nunito', sans-serif;
+font-family: 'Poppins', sans-serif;
+font-family: 'Montserrat', sans-serif;
+*/

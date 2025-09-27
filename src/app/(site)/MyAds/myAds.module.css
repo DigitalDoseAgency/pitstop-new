@@ -1,0 +1,173 @@
+.myAdsSection {
+  width: 100%;
+  height: 100%;
+  margin-top: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 2rem;
+  padding-bottom: 5%;
+  box-sizing: border-box;
+  padding: 5%;
+  padding-top: 0;
+}
+
+/* Heading */
+.myAdsSection h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #111;
+}
+
+/* Tabs row */
+.tabList {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  align-items: center;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  overflow: auto; /* allow horizontal scroll on very small screens */
+}
+
+/* Each tab */
+.tabItem {
+  font-size: 1rem;
+  font-weight: 500;
+  padding-bottom: 0.25rem;
+  cursor: pointer;
+  position: relative;
+  color: #4a4a4a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: color 0.15s ease-in-out;
+  white-space: nowrap;
+}
+
+.tabItem:hover {
+  color: var(--color-primary);
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px; /* slight space from text */
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* Tabs content area */
+.tabsSection {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Responsive rules --- */
+
+/* Large tablets / small laptops */
+@media (max-width: 1200px) {
+  .myAdsSection {
+    padding: 0 1.5rem;
+    margin-top: 5%;
+  }
+
+  .tabList {
+    gap: 1.5rem;
+  }
+
+  .tabItem {
+    font-size: 0.95rem;
+  }
+
+  .active::after {
+    width: 45%;
+  }
+}
+
+/* Tablet portrait and big phones */
+@media (max-width: 900px) {
+  .myAdsSection {
+    padding: 0 1rem;
+  }
+
+  /* allow tabs to wrap to next line if needed */
+  .tabList {
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.45rem;
+  }
+
+  .tabItem {
+    font-size: 0.95rem;
+  }
+
+  .active::after {
+    bottom: -6px;
+    width: 36%;
+    height: 3px;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .myAdsSection {
+    padding: 0 0.75rem;
+    margin-top: 20%;
+  }
+
+  .myAdsSection h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tabList {
+    gap: 0.75rem;
+    /* show small horizontal scroll rather than too many wraps */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabItem {
+    font-size: 0.95rem;
+    padding-bottom: 0.35rem;
+    padding-right: 0.5rem;
+  }
+
+  .active::after {
+    bottom: -6px;
+    width: 60%; /* underline slightly larger so it's visible on small text */
+    height: 3px;
+  }
+
+  .tabsSection {
+    /* ensure children (cards) have breathing room on mobile */
+    padding-top: 0.5rem;
+  }
+}
+
+/* small tweak for very narrow phones */
+@media (max-width: 360px) {
+  .myAdsSection h1 {
+    font-size: 1.1rem;
+  }
+  .tabItem {
+    font-size: 0.9rem;
+  }
+  .active::after {
+    width: 70%;
+  }
+}

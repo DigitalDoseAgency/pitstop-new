@@ -1,0 +1,121 @@
+.wrapper {
+  padding: 28px;
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.title {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  font-family: 'Poppins', sans-serif; /* headings stand out */
+}
+
+.subtitle {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* center the OTP boxes */
+.otpWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.otpContainer {
+  display: flex;
+  gap: 12px;
+}
+
+/* each input box */
+.otpInput {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.otpInput:focus {
+  border-color: #f0c24d;
+  box-shadow: 0 0 0 3px rgba(240, 194, 77, 0.18);
+}
+
+/* resend text */
+.resend {
+  font-size: 13px;
+  color: #777;
+  margin: 10px 0 20px;
+  text-align: center;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.resendLink {
+  background: none;
+  border: none;
+  color: #f0a500;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 8px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.resendLink[disabled] {
+  color: #bbb;
+  cursor: default;
+}
+
+/* buttons */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-width: 150px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.cancel {
+  background: #fff;
+  color: #222;
+  border: 1px solid #f0c24d;
+}
+
+.verify {
+  background: linear-gradient(180deg, #f7b82b, #f2ab1d);
+  color: white;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+}
+
+.verify:disabled {
+  background: #f3e2b6;
+  cursor: not-allowed;
+}
+
+/* mobile */
+@media (max-width: 520px) {
+  .otpInput { width: 40px; height: 40px; font-size: 16px; }
+  .btn { min-width: 0; flex: 1; }
+  .actions { flex-direction: column; gap: 10px; }
+}
