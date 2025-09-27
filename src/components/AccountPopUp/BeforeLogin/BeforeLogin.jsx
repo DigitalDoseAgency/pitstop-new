@@ -37,6 +37,11 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
     closeNavbarSection && closeNavbarSection();
     closeSlider && closeSlider();
   };
+  const navigateToAds = () => {
+    router.push('/MyAds');
+    closeNavbarSection && closeNavbarSection();
+    closeSlider && closeSlider();
+  };
 
   return (
     <div className={style.AfterLogin}>
@@ -73,8 +78,8 @@ const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
         <li onClick={navigateToBusiness}>
           Register your Business <FaChevronRight />
         </li>
-        <li>
-          Membership <FaChevronRight />
+        <li onClick={navigateToAds}>
+          My Ads <FaChevronRight />
         </li>
         <li>
           Term and Conditions <FaChevronRight />
