@@ -1,6 +1,7 @@
 'use client'
 import React, { useMemo, useState } from "react";
 import style from "./activity.module.css";
+import ListingModal from "./ListingModal/ListingModal";
 
 /**
  * Usage:
@@ -21,6 +22,7 @@ const Activity = (props) => {
   const incomingFilters = Array.isArray(data.filters) ? data.filters : null;
 
   const [activeFilter, setActiveFilter] = useState(null);
+  const [openListingId, setOpenListingId] = useState(null);
 
   const gradients = [style.purple, style.gold, style.green, style.red];
 
@@ -56,6 +58,13 @@ const Activity = (props) => {
         return listings.filter(l => l.badges?.includes(activeFilter));
     }
   }, [activeFilter, listings]);
+
+  const openModalById = (id) => {
+    setOpenListingId(id);
+    // optionally you could push shallow history here if desired
+  };
+
+  const closeModal = () => setOpenListingId(null);
 
   return (
     <section className={style.activityWrap}>
@@ -111,7 +120,14 @@ const Activity = (props) => {
           <div className={style.emptyState}>No listings to show.</div>
         ) : (
           filteredListings.map(item => (
-            <div className={style.listingCard} key={item.id}>
+            <div
+              className={style.listingCard}
+              key={item.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => openModalById(item.id)}
+              onKeyDown={(e) => { if (e.key === 'Enter') openModalById(item.id) }}
+            >
               <div className={style.thumb}>
                 <img src={item.image} alt={item.title} onError={(e)=>{ e.currentTarget.src = 'https://via.placeholder.com/140x90?text=No+Image'; }} />
               </div>
@@ -130,20 +146,40 @@ const Activity = (props) => {
                   <div className={style.metaLeft}>
                     <div className={style.location}>{item.location} · <span className={style.price}>{item.price}</span> · {item.variant}</div>
                     <div className={style.metrics}>
-                      <span>{item.impressions?.toLocaleString()} Impressions</span>
+                      <span>{(item.impressions ?? 0).toLocaleString()} Impressions</span>
                       <span className={style.dot}>•</span>
-                      <span>{item.clicks} Clicks</span>
+                      <span>{item.clicks ?? 0} Clicks</span>
                       <span className={style.dot}>•</span>
-                      <span>{item.leads} Leads</span>
+                      <span>{item.leads ?? 0} Leads</span>
                     </div>
                     <div className={style.lastView}>⏱ Last viewed {item.lastViewed}</div>
                   </div>
 
                   <div className={style.actions}>
                     <div className={style.iconRow}>
-                      <button className={style.iconBtn} title="Edit">✎</button>
-                      <button className={style.iconBtn} title="View">👁</button>
-                      <button className={style.promoteBtn} title="Promote">Promote ↗</button>
+                      <button
+                        className={style.iconBtn}
+                        title="Edit"
+                        onClick={(e) => { e.stopPropagation(); /* handle edit */ }}
+                      >
+                        ✎
+                      </button>
+
+                      <button
+                        className={style.iconBtn}
+                        title="View"
+                        onClick={(e) => { e.stopPropagation(); openModalById(item.id); }}
+                      >
+                        👁
+                      </button>
+
+                      <button
+                        className={style.promoteBtn}
+                        title="Promote"
+                        onClick={(e) => { e.stopPropagation(); /* handle promote */ }}
+                      >
+                        Promote ↗
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -152,6 +188,14 @@ const Activity = (props) => {
           ))
         )}
       </div>
+
+      {/* Modal */}
+      {openListingId !== null && (
+        <ListingModal
+          listing={listings.find(l => String(l.id) === String(openListingId))}
+          onClose={closeModal}
+        />
+      )}
     </section>
   );
 };
