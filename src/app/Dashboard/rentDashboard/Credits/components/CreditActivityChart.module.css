@@ -1,0 +1,25 @@
+/* src/app/Dashboard/rentDashboard/Credits/components/CreditActivityChart.module.css */
+
+.header { 
+    /* Ensures the title and date range are on the same line, separated */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 15px; 
+    padding: 0 10px; /* Optional: adjust inner padding */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.title { 
+    font-size: 16px; 
+    font-weight: 600; 
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.dateRange { 
+    font-size: 14px; 
+    color: #777; /* Grey text color */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Add any other specific styles for tooltips or chart background if needed */

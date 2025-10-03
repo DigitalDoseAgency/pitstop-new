@@ -1,0 +1,957 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Main application of the font */
+.detailsContainer {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.closeButton {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: none;
+    border: none;
+    color:rgba(29, 27, 32, 1);
+    cursor: pointer;
+    z-index: 10;
+    padding: 5px;
+}
+
+/* --- 5 STAT CARDS (TOP ROW) --- */
+
+.statCardsGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.statCard {
+    padding: 15px;
+    border-radius: 12px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Common stat styling */
+.value {
+    font-size: 32px;
+    font-weight: 700;
+}
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+.trend {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Unique Status Card (Yellow/Gold) */
+.statusCard {
+    background: rgba(223, 180, 25, 1); 
+    color: rgba(255, 255, 255, 1);
+    padding: 20px;
+}
+.statusText {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.statusDate {
+    font-size: 14px;
+    opacity: 0.9;
+}
+.daysActive {
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: auto;
+}
+
+/* Other Cards */
+.blueCard {
+    background-color:rgba(105, 122, 206, 1);
+}
+.greenCard {
+    background-color:rgba(102, 185, 139, 1);
+}
+.orangeCard {
+    background-color:rgba(253, 141, 110, 1);
+}
+.darkBlueCard {
+    background-color:rgba(105, 122, 206, 1);
+}
+
+/* --- CONTENT GRID --- */
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: minmax(300px, 2fr) 3fr;
+    gap: 40px;
+}
+
+/* --- LEFT COLUMN: Car Section --- */
+
+.carSection {
+    /* Container for title, image, specs, and price */
+}
+
+.headerActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.carTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.actionIcons {
+    display: flex;
+    gap: 0px;
+    color: #999;
+    font-size: 24px;
+    align-items: center;
+}
+
+.actionIcon {
+    cursor: pointer;
+    transition: color 0.1s;
+    padding: 3px;
+    margin-left: 10px;
+}
+.actionIcon:hover {
+    color: #333;
+}
+
+/* Image Section */
+.carImageWrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    background-color: #fff8e1;
+    padding: 30px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carImage {
+    width: 90%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    border-radius: 8px;
+}
+
+/* Dropdown Menu */
+.dropdownMenuContainer {
+    position: relative;
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 20;
+    min-width: 180px;
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+.dropdownItem svg {
+    color: #999;
+}
+.dropdownItem:hover {
+    background-color: #f5f5f5;
+}
+
+/* --- SPECS TAGS --- */
+
+.specsContainer {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 15px 10px;
+    background-color: #fff8e1;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(252, 163, 17, 0.1);
+}
+
+.specItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 0 5px;
+    flex: 1;
+}
+
+.specIcon {
+    color: #fca311;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.specLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* --- Price and Promotion Buttons --- */
+
+.priceContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.carModel {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+}
+
+.carPrice {
+    font-size: 26px;
+    font-weight: 800;
+    color:rgba(248, 185, 32, 1);
+    margin: 5px 0 0 0;
+}
+
+.promoButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.promoLabel {
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.promoButtonsInner {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.promoButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.promoButton:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.spotlight {
+    background-color:rgba(21, 167, 207, 1);
+    color: white;
+}
+
+.premium {
+    background-color: rgba(105, 122, 206, 1);
+    color: white;
+}
+
+/* --- RIGHT COLUMN: Info Section --- */
+
+.infoSection {
+    /* Standard padding for sections */
+}
+
+.sectionTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Features (Gauges) */
+.featureSection {
+    margin-bottom: 30px;
+}
+
+.gaugeGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- New: Container for 2-Column Card Layout ------------------------------ */
+/* -------------------------------------------------------------------------- */
+.cardLayoutContainer {
+    display: flex;
+    gap: 20px; /* Space between the two columns */
+    margin-bottom: 30px; /* Space below the entire card block */
+    /* Default to row layout for desktop/large screens */
+    flex-direction: row; 
+    align-items: flex-start;
+}
+
+/* Make them stack on small screens (e.g., mobile) */
+@media (max-width: 768px) {
+    .cardLayoutContainer {
+        flex-direction: column;
+    }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* --- Inspection Report & Use Credit Card Styles (Updated) ----------------- */
+/* -------------------------------------------------------------------------- */
+
+.sectionTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+    /* Removed margin-bottom here to handle alignment inside specific sections */
+}
+
+/* Inspection Report */
+.inspectionSection {
+    background-color: #ffffff; /* White background */
+    padding: 24px;
+    border-radius: 16px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    width: 100%;
+    flex: 1; /* Allows it to take up equal space in the row */
+}
+
+/* Specific styling for the Inspection section title/content separation */
+.inspectionSection .sectionTitle {
+    margin-bottom: 20px;
+}
+
+.inspectionWarning {
+    color: #e53e3e; /* Red color */
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.inspectionText {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.inspectionButton {
+    padding: 12px 15px;
+    /* Yellow Outline Style */
+    background-color: white; 
+    color: #fca311; /* Yellow text */
+    border: 2px solid #fca311; /* Yellow border */
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 16px;
+}
+
+.inspectionButton:hover {
+    background-color: #fff8f0; /* Very light yellow hover */
+}
+
+/* Use Credit */
+.creditSection {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    flex: 1; /* Allows it to take up equal space in the row */
+}
+
+/* New: Header row for Use Credit section to align title and Add Credit button */
+.creditHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Title is handled by .sectionTitle */
+
+.creditItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.creditItem:not(:last-child) {
+    /* No margin needed, padding provides separation */
+}
+
+/* Removed the explicit styling for .creditItem:last-child since the Add Credit button
+   is now correctly inside .creditHeader in the JSX structure */
+
+.creditItem span {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.creditButton {
+    /* Yellow Outline Style */
+    background-color: white;
+    color: #fca311;
+    padding: 6px 15px;
+    border: 1px solid #fca311;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    min-width: 110px; 
+    transition: all 0.2s ease;
+}
+.creditButton:hover {
+     background-color: #fff8f0;
+}
+
+.addCreditButton {
+    /* Solid Yellow Style */
+    background-color: #fca311;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.addCreditButton:hover {
+    background-color: #e5940e;
+    transform: translateY(-1px);
+}
+
+
+/* =======================================
+    ENHANCED RESPONSIVE DESIGN
+    ======================================= */
+
+/* 1200px and below (Large desktop) */
+@media (max-width: 1200px) {
+    .statCardsGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 1024px and below (Tablet/Smaller desktop) */
+@media (max-width: 1024px) {
+    .statCardsGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    .statCard {
+        height: 130px;
+        padding: 12px;
+    }
+    
+    .contentGrid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .gaugeGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    
+    .carImageWrapper {
+        padding: 20px 10px;
+    }
+}
+
+/* 768px and below (Large Mobile / Tablet Portrait) */
+@media (max-width: 768px) {
+    .detailsContainer {
+        padding: 15px;
+        border-radius: 8px;
+    }
+    
+    .closeButton {
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .statCardsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+    
+    .statCard {
+        height: 110px;
+        padding: 15px;
+    }
+    
+    .value {
+        font-size: 28px;
+    }
+    
+    .daysActive {
+        font-size: 32px;
+    }
+    
+    .gaugeGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    /* Enhanced specs for mobile */
+    .specsContainer {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px 5px;
+        padding: 12px 8px;
+        margin-bottom: 25px;
+    }
+    
+    .specItem {
+        flex-basis: 48%;
+        padding: 8px 0;
+    }
+    
+    .specLabel {
+        font-size: 13px;
+    }
+    
+    /* Improved header actions for mobile */
+    .headerActions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .actionIcons {
+        align-self: flex-end;
+        margin-top: -45px; /* Pull up to overlap with title */
+    }
+    
+    .carTitle {
+        font-size: 18px;
+    }
+}
+
+/* 600px and below (Standard Mobile Portrait) */
+@media (max-width: 600px) {
+    .detailsContainer {
+        padding: 15px;
+        margin: 0 auto; /* Ensure it stays centered */
+        border-radius: 8px; /* Keep consistent rounding */
+        box-shadow: none;
+        border-top: none; 
+        border-bottom: none;
+    }
+    
+    .statCardsGrid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .statCard {
+        height: 100px;
+        padding: 15px;
+    }
+    
+    .value {
+        font-size: 24px;
+    }
+    
+    .label {
+        font-size: 13px;
+    }
+    
+    .daysActive {
+        font-size: 28px;
+    }
+
+    /* Enhanced price section for mobile */
+    .priceContainer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .promoButtons {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .promoLabel {
+        display: block;
+        font-size: 11px;
+        margin-right: 10px;
+    }
+    
+    .promoButtonsInner {
+        flex: 1;
+        justify-content: flex-end;
+    }
+    
+    .promoButton {
+        padding: 10px 12px;
+        font-size: 13px;
+        flex: 1;
+        max-width: 120px;
+        justify-content: center;
+    }
+    
+    /* Stack specs vertically for better mobile experience */
+    .specsContainer {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .specItem {
+        flex-basis: auto;
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(252, 163, 17, 0.2);
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 12px;
+    }
+    
+    .specItem:last-child {
+        border-bottom: none;
+    }
+    
+    .specIcon {
+        min-width: 24px;
+        justify-content: center;
+    }
+    
+    .specLabel {
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    /* Improved section spacing */
+    .featureSection {
+        margin-bottom: 25px;
+    }
+    
+    .sectionTitle {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+    
+    .inspectionSection,
+    .creditSection {
+        padding: 15px;
+    }
+}
+
+/* 480px and below (Extra Small Mobile) */
+@media (max-width: 480px) {
+    .detailsContainer {
+        padding: 12px;
+    }
+    
+    .gaugeGrid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .carPrice {
+        font-size: 22px;
+    }
+    
+    .carModel {
+        font-size: 14px;
+    }
+    
+    .promoButtons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .promoLabel {
+        text-align: center;
+        margin-right: 0;
+        font-size: 12px;
+    }
+    
+    .promoButtonsInner {
+        justify-content: space-between;
+    }
+    
+    .promoButton {
+        max-width: none;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+    
+    /* Enhanced action icons for very small screens */
+    .actionIcons {
+        margin-top: -40px;
+    }
+    
+    .actionIcon {
+        margin-left: 8px;
+        padding: 4px;
+    }
+    
+    /* Better touch targets */
+    .inspectionButton,
+    .addCreditButton,
+    .creditButton {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .creditItem {
+        padding: 10px 0;
+    }
+    
+    .creditItem span {
+        font-size: 13px;
+    }
+}
+
+/* 360px and below (Smallest Mobile) */
+@media (max-width: 360px) {
+    .detailsContainer {
+        padding: 10px 8px;
+    }
+    
+    .statCard {
+        padding: 12px 10px;
+        height: 90px;
+    }
+    
+    .value {
+        font-size: 22px;
+    }
+    
+    .daysActive {
+        font-size: 24px;
+    }
+    
+    .carTitle {
+        font-size: 16px;
+    }
+    
+    .promoButton {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+    
+    .specLabel {
+        font-size: 13px;
+    }
+    
+    /* Stack layout for very small screens */
+    .creditItem {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 0;
+    }
+    
+    .creditButton {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .creditItem span {
+        min-width: auto;
+    }
+}
+
+/* Additional mobile enhancements */
+@media (max-width: 768px) {
+    /* Smooth transitions for mobile interactions */
+    .statCard,
+    .promoButton,
+    .inspectionButton,
+    .addCreditButton {
+        transition: all 0.2s ease;
+    }
+    
+    /* Better visual hierarchy on mobile */
+    .sectionTitle {
+        position: relative;
+        padding-left: 10px;
+    }
+    
+    .sectionTitle::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 16px;
+        background-color: #fca311;
+        border-radius: 2px;
+    }
+    
+    /* Improved card shadows for depth */
+    .statCard,
+    .inspectionSection,
+    .creditSection {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* =======================================
+    FIXES FOR CONTAINER OVERFLOW ON MOBILE
+    ======================================= */
+
+/* Mobile fixes */
+@media (max-width: 768px) {
+    .detailsContainer {
+        padding: 15px;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+    
+    .cardLayoutContainer {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+    
+    .inspectionSection,
+    .creditSection {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+    
+    /* Fix credit items to prevent overflow */
+    .creditItem {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .creditItem span {
+        font-size: 14px;
+        flex-shrink: 0; /* Prevent text from shrinking */
+        min-width: 80px; /* Ensure consistent width */
+    }
+    
+    .creditButton {
+        min-width: 100px;
+        padding: 8px 12px;
+        font-size: 12px;
+        flex-shrink: 0; /* Prevent button from shrinking */
+    }
+    
+    .addCreditButton {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+}
+
+/* Small mobile fixes */
+@media (max-width: 480px) {
+    .detailsContainer {
+        padding: 12px;
+        margin: 0;
+    }
+    
+    .inspectionSection,
+    .creditSection {
+        padding: 16px;
+    }
+    
+    /* For very small screens, make text smaller but readable */
+    .creditItem span {
+        font-size: 13px;
+        min-width: 70px;
+    }
+    
+    .creditButton {
+        min-width: 90px;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    /* Ensure text doesn't overflow */
+    .inspectionWarning,
+    .inspectionText {
+        font-size: 14px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+}

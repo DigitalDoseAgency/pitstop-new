@@ -1,0 +1,116 @@
+/* --- Header Row (Title + Dropdown + Button) --- */
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Title */
+.titleContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1c1c1c;
+}
+
+/* Status Dropdown */
+.statusDropdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+}
+
+.dropdownText {
+  margin: 0;
+}
+
+.dropdownIcon {
+  flex-shrink: 0;
+}
+
+/* Add New Listing Button */
+.addNewButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #fca311;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+}
+
+/* ---------------- RESPONSIVE BREAKPOINTS ---------------- */
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .headerRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .addNewButton {
+    width: auto;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+  }
+
+  .statusDropdown {
+    font-size: 0.9rem;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .addNewButton {
+    font-size: 1rem;
+    padding: 12px 22px;
+  }
+
+  .statusDropdown {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1280px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .addNewButton {
+    font-size: 1.05rem;
+    padding: 12px 26px;
+  }
+}

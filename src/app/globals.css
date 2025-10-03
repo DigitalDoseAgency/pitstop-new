@@ -5,6 +5,35 @@
 :root {
   --color-primary: #f4b520; /* Primary: vibrant yellow */
   --color-secondary: #ffffff; /* Secondary: white */
+    --border-color: #eee;
+    --pitstop-yellow: #FFC300;
+    --pitstop-red: #C70039;
+    --light-text: #555;
+    --color-primary: #1F2937; /* Dark text/icon color */
+    --color-secondary-blue: #4A90E2;
+    --color-success-green: #50E3C2;
+    --color-warning-yellow: #F8E71C;
+    --color-danger-red: #D0021B;
+    --color-background: #F8F8F8; /* Light gray background */
+    --color-card-bg: #FFFFFF;
+    --color-border: #E5E7EB;
+    --color-text-dark: #333333;
+    --color-text-light: #777777;
+    --color-accent-orange: #F4B520; /* Used for the Share button */
+    
+    /* Colors specific to Financial Overview section */
+    --color-financial-green: #ECFFF5; /* Light green background */
+    --color-financial-red: #FFF0F0; 
+    --color-financial-blue: #F0F6FF;
+    --color-financial-yellow: #FFF9E9;
+
+    /* Dark text colors for Booking Status Breakdown (derived from financial card text colors) */
+    --color-confirmed-text: #2C785C; /* Darker Green for #A9F3C6 */
+    --color-completed-text: #B3862A; /* Darker Yellow/Brown for #FFEC99 */
+    --color-pending-text: #326BBD; /* Darker Blue for #97D5ED */
+    --color-cancelled-text: #B35160;
+
+
 }
 
 /* Universal styles */
