@@ -1,0 +1,119 @@
+/* src/app/Dashboard/rentDashboard/MyListings/components/ListingRow.module.css */
+
+.row {
+    transition: background-color 0.1s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Columns --- */
+
+.titleColumn {
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.typeLink {
+    color: #5C6BC0; /* Primary blue link color */
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.leadsLink {
+    color: #5C6BC0;
+    text-decoration: none;
+    font-weight: 500;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Status Badges --- */
+
+.statusBadge {
+    padding: 6px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.active {
+    background-color: #e6f7ee; /* Light Green */
+    color: #38a169; /* Darker Green */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.pending {
+    background-color: #fffbe6; /* Light Yellow */
+    color: #fca311; /* Gold/Yellow */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.expired {
+    background-color: #ffe6e6; /* Light Red */
+    color: #e53e3e; /* Darker Red */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.default {
+    background-color: #f0f0f0;
+    color: #555;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Action Buttons --- */
+
+.actionColumn {
+    text-align: center;
+    white-space: nowrap;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.actionButton {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    margin: 0 4px;
+    padding: 5px;
+    transition: color 0.1s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.actionButton:hover {
+    color: #333;
+}
+
+/* --- Promote/View Column --- */
+
+.promoteColumn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.shieldIcon {
+    color: #5C6BC0; /* Blue for the Shield icon */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.viewArrowButton {
+    background-color: #fca311; /* Yellow/Gold background, matching the navigation trigger */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.1s, box-shadow 0.1s;
+    box-shadow: 0 2px 5px rgba(252, 163, 17, 0.4);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.viewArrowButton:hover {
+    background-color: #e5940e;
+}

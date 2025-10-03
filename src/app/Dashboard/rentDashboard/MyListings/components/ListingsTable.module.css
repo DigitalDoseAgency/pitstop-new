@@ -1,0 +1,278 @@
+/* ListingsTable.module.css */
+
+/* Main container with scrollbar */
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  background-color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom scrollbar styling */
+.tableContainer::-webkit-scrollbar {
+  height: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tableContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Table styling */
+.table {
+  min-width: 950px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.table thead {
+  border-bottom: 2px solid #e0e0e0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.table th {
+  text-align: left;
+  padding: 18px 25px;
+  color: #555;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.table td {
+  padding: 16px 25px;
+  border-bottom: 1px solid #f5f5f5;
+  color: #333;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.table tbody tr:hover {
+  background-color: #fcfcfc;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Badges */
+.statusBadge {
+  padding: 6px 12px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.statusActive {
+  background-color: #e6ffed;
+  color: #28a745;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.statusPending {
+  background-color: #fff8e1;
+  color: #fca311;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.statusExpired {
+  background-color: #ffe6e6;
+  color: #e53e3e;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.statusDraft {
+  background-color: #f0f0f0;
+  color: #6c757d;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Action Buttons */
+.actionButton {
+  background: none;
+  border: none;
+  color: #5C6BC0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.actionButton:hover {
+  background-color: #eef1f9;
+}
+
+/* Header specific styling */
+.headerTitle {
+  min-width: 200px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =======================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================= */
+
+/* 1200px and above (Large screens) */
+@media (min-width: 1200px) {
+  .tableContainer {
+    overflow-x: visible;
+  }
+  
+  .table {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+/* 1024px and below (Tablet Landscape) */
+@media (max-width: 1024px) {
+  .table {
+    min-width: 800px;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 15px 20px;
+  }
+}
+
+/* 768px and below (Tablet Portrait) */
+@media (max-width: 768px) {
+  .tableContainer {
+    margin: 0 -16px;
+    border-radius: 0;
+    box-shadow: none;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .table {
+    min-width: 700px;
+    font-size: 13px;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 14px 18px;
+  }
+  
+  .headerTitle {
+    min-width: 180px;
+  }
+  
+  .statusBadge {
+    padding: 5px 10px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+}
+
+/* 600px and below (Mobile Landscape) */
+@media (max-width: 600px) {
+  .table {
+    min-width: 650px;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+  
+  .headerTitle {
+    min-width: 150px;
+  }
+  
+  .statusBadge {
+    padding: 4px 8px;
+    font-size: 11px;
+    min-width: 60px;
+  }
+  
+  .actionButton {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* 480px and below (Mobile Portrait) */
+@media (max-width: 480px) {
+  .tableContainer {
+    margin: 0 -12px;
+  }
+  
+  .table {
+    min-width: 600px;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+  
+  .headerTitle {
+    min-width: 120px;
+  }
+  
+  .statusBadge {
+    padding: 3px 6px;
+    font-size: 10px;
+    min-width: 55px;
+  }
+  
+  .actionButton {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+/* 360px and below (Small Mobile) */
+@media (max-width: 360px) {
+  .table {
+    min-width: 550px;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  
+  .headerTitle {
+    min-width: 100px;
+  }
+}

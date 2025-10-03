@@ -1,0 +1,752 @@
+/* --- Global & Container --- */
+.reportContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--color-background);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* FIX: Added to ensure no overflow from children pushes scrollbar */
+    overflow-x: hidden;
+    /* FIX: Ensure container itself can shrink */
+    min-width: 0;
+}
+
+.card {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    /* FIX: Ensures padding/border is inside the card's width */
+    box-sizing: border-box;
+    /* FIX: Ensures text content wraps within the card */
+    word-wrap: break-word;
+    /* FIX: Allows flex children to properly contain their content */
+    min-width: 0;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* FIX: Allows header controls to wrap if needed */
+    flex-wrap: wrap;
+}
+
+.cardTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    min-width: 0;
+}
+
+/* --- Header Section --- */
+.reportHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0 10px;
+    flex-wrap: wrap;
+}
+
+.headerTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.headerControls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.controlButton {
+    font-family: sans-serif 
+Plus Jakarta Sans;
+    padding: 8px 16px;
+    border: 1px solid #D1D1D1;
+    border-radius: 8px;
+    background-color: white;
+    color: var(--color-text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.controlButton:hover {
+    background-color: #F0F0F0;
+}
+
+.shareButton {
+    background-color:#F4B520;
+    color: white;
+    border-color: #F4B520;
+}
+
+.shareButton:hover {
+    background-color: #e69d00;
+}
+
+/* --- Top Stats Grid --- */
+.topStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.statCard {
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    justify-content: space-between;
+    min-height: 100px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.statCard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.statCard:hover::after {
+    opacity: 1;
+}
+
+.statCard-blue {
+    background-color:#697ACE;
+}
+.statCard-yellow {
+    background-color:#DFB419;
+}
+.statCard-green {
+    background-color: #66B98B;
+}
+.statCard-red {
+    background-color: #FD8D6E;
+}
+
+.statHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.statChange {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.statTitle {
+    max-width: 70%;
+    text-align: left;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.statValue {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 5px;
+}
+
+/* --- Main Content Grid --- */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    min-width: 0;
+}
+
+.bookingStatusSection,
+.chartSection,
+.quickStatsSection,
+.earningsSection,
+.barChartSection,
+.ratingsSection,
+.utilizationSection {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    min-width: 0;
+}
+
+.financialSection,
+.chartSection,
+.earningsSection,
+.ratingsSection {
+    grid-column: 1 / 2;
+}
+.quickStatsSection,
+.barChartSection,
+.utilizationSection,
+.bookingStatusSection {
+    grid-column: 2 / 3;
+}
+
+
+/* --- Financial Overview (Specific Overrides) --- */
+.financialSection {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    min-width: 0;
+}
+
+.financialSection .cardHeader {
+    padding: 24px 24px 0 24px;
+}
+
+.financialGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.financialCard {
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.financialCard-0 { background-color: rgba(74, 200, 124, 0.1);}
+.financialCard-1 { background-color: rgba(251, 55, 72, 0.1);}
+.financialCard-2 { background-color: rgba(75, 78, 252, 0.1); }
+.financialCard-3 { background-color: rgba(255, 207, 38, 0.1); }
+
+.financialTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.financialValue {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(57, 57, 57);
+    margin: 8px 0 10px 0;
+}
+
+.financialBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.financialChange {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.financialDetail {
+    color: var(--color-text-dark);
+    font-weight: 600;
+    min-width: 0;
+}
+
+.financialDetailDesc {
+    color: var(--color-text-light);
+    font-weight: 400;
+}
+
+.positiveText { color: var(--color-success-green); }
+.negativeText { color: var(--color-danger-red); }
+
+/* --- Chart Sections (Line & Bar) --- */
+.lineGraph, .barGraph {
+    height: 250px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* --- Booking Status Breakdown Section --- */
+.bookingChartContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    flex-direction: row;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .bookingChartContainer {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.chartArea {
+    position: relative;
+    width: 50%;
+    min-width: 180px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .chartArea {
+        width: 100%;
+    }
+}
+
+.chartCenterText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.chartLegendCustom {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 20px;
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .chartLegendCustom {
+        width: 100%;
+        padding-left: 0;
+    }
+}
+
+.legendItemCustom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.legendLabel {
+    flex-grow: 1;
+    font-weight: 600;
+    margin-right: 15px;
+    word-break: break-word;
+    white-space: normal;
+}
+
+.legendValue {
+    font-weight: 700;
+    color: var(--color-text-dark);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+
+/* --- Quick Stats --- */
+.quickStatsList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.quickStatItem {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+.quickStatLabel {
+    color: rgba(119, 119, 119, 1);
+    font-weight: 500;
+    font-size: 14px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.quickStatValue {
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* --- Earnings Table --- */
+.earningsTable {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    overflow-x: auto;
+    min-width: 0;
+}
+
+.tableHeader, .tableRow {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    padding: 12px 0;
+    text-align: left;
+    min-width: 400px;
+}
+
+.tableHeader {
+    color: var(--color-text-light);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-border);
+    white-space: normal;
+}
+
+.tableRow {
+    border-bottom: 1px solid #F0F0F0;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    font-size: 14px;
+    align-items: center;
+}
+
+/* --- Bar Chart Legend & Period (inside .barChartSection) --- */
+.barChartSection .cardHeader {
+    justify-content: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chartLegend {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: var(--color-text-dark);
+    flex-wrap: wrap;
+}
+
+.chartPeriod {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--color-text-light);
+    margin-left: auto;
+    min-width: 100px;
+}
+
+
+/* --- Ratings and Reviews --- */
+
+.ratingRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.ratingLabel {
+    width: 30px;
+    font-size: 13px;
+    color: #6C757D; /* Replaced var(--color-text-light) */
+    flex-shrink: 0;
+}
+
+.ratingBar {
+    flex-grow: 1;
+    height: 6px; /* Defines the height of the bar */
+    background-color: #E9ECEF; /* Defines the grey background */
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ratingProgress {
+    height: 100%;
+    background-color: #FFC947; /* Gold/Yellow fill color */
+    transition: width 0.3s ease-in-out;
+}
+
+.ratingCount {
+    width: 40px;
+    font-size: 13px;
+    color: #212529; /* Replaced var(--color-text-dark) */
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.recentReviewsList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reviewItem {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    /* CRITICAL FIX: Ensure the parent allows the review content to expand */
+    min-width: 0;
+}
+
+.reviewAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #5B7AD9;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.reviewContent {
+    flex-grow: 1;
+    /* CRITICAL FIX: Force flex-item to take up remaining space and not shrink */
+    min-width: 0;
+    flex-basis: 100%; 
+    width: 100%; /* Safety width to enforce space */
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 10px; 
+}
+
+.userName {
+    font-weight: 600;
+    font-size: 14px;
+    color: #212529; /* Replaced var(--color-text-dark) */
+    flex-shrink: 1;
+    min-width: 0; 
+}
+
+.reviewRating {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    margin-left: auto; 
+}
+
+.reviewTime {
+    font-size: 12px;
+    color: #6C757D; /* Replaced var(--color-text-light) */
+    flex-shrink: 0;
+    /* Removed margin-left: 0 and flex-basis for cleaner flow */
+}
+
+.userReview {
+    font-size: 14px;
+    color: #212529; /* Replaced var(--color-text-dark) */
+    margin-top: 4px;
+    line-height: 1.4;
+    
+    /* Ensure text breaks horizontally */
+    word-break: break-word; 
+    overflow-wrap: break-word; 
+    white-space: normal; 
+}
+
+/* Manual Rating Bars Styles */
+.manualRatingBars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.manualRatingRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.manualRatingLabel {
+    width: 30px;
+    font-size: 13px;
+    color: #6C757D;
+    flex-shrink: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.manualRatingTrack {
+    flex-grow: 1;
+    height: 6px;
+    background-color: #E9ECEF;
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 100px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.manualRatingFill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease-in-out;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.manualRatingCount {
+    width: 40px;
+    font-size: 13px;
+    color: #212529;
+    text-align: right;
+    flex-shrink: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+/* --- Responsiveness (Media Queries) --- */
+
+@media (max-width: 1024px) {
+    .topStatsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .financialSection,
+    .bookingStatusSection,
+    .chartSection,
+    .quickStatsSection,
+    .earningsSection,
+    .barChartSection,
+    .ratingsSection,
+    .utilizationSection {
+        grid-column: 1 / -1;
+    }
+
+    .reportHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .headerControls {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .financialGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .reportContainer {
+        padding: 10px;
+    }
+    .card {
+        padding: 15px;
+    }
+    .topStatsGrid {
+        grid-template-columns: 1fr;
+    }
+    .financialGrid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    .bookingChartContainer {
+        flex-direction: column;
+    }
+    .chartArea {
+        width: 100%;
+        min-width: unset;
+    }
+    .chartLegendCustom {
+        width: 100%;
+        padding-left: 0;
+    }
+
+    .financialValue {
+        font-size: 22px;
+    }
+
+    .headerTitle {
+        font-size: 24px;
+    }
+
+    .tableHeader, .tableRow {
+        min-width: 350px;
+    }
+    
+    /* Ratings and Reviews Fixes for small screen */
+    .reviewHeader {
+        /* Forces stacking for maximum clarity on smallest screens */
+        flex-direction: column;
+        align-items: flex-start;
+        /* Reverted to safer column stack for guaranteed layout */
+        display: flex; 
+    }
+
+    .userName {
+        order: 1;
+        margin-bottom: 2px;
+    }
+
+    .reviewRating {
+        margin-left: 0;
+        margin-top: 4px;
+        order: 2;
+    }
+
+    .reviewTime {
+        margin-left: 0;
+        padding-top: 2px;
+        font-size: 12px;
+        order: 3;
+    }
+}

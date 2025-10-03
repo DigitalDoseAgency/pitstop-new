@@ -1,0 +1,254 @@
+/* EarningsSummary.module.css */
+
+.container {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0 0 24px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Date Tabs */
+.dateTabs {
+  display: flex;
+  background: #F3F4F6;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tab:hover {
+  background: #E5E7EB;
+}
+
+.activeTab {
+  background: #FBBF24;
+  color: #1F2937;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Metrics Container */
+.metricsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Shared Box Styles */
+.earningsBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Lifetime Earnings Box */
+.lifetimeBox {
+  background: #F9FAFB;
+}
+
+/* Monthly Earnings Box */
+.monthlyBox {
+  background: #ECFDF5;
+  border: 1px solid #D1FAE5;
+}
+
+/* Text Content */
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #4B5563;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1F2937;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+}
+
+/* Growth Indicator */
+.growthIndicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.growthIcon {
+  width: 12px;
+  height: 12px;
+  color: #059669;
+}
+
+.growthText {
+  font-size: 12px;
+  font-weight: 500;
+  color: #059669;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Icons */
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.lifetimeIcon {
+  background: #E5E7EB;
+}
+
+.monthlyIcon {
+  background: #A7F3D0;
+}
+
+.bagIcon {
+  width: 20px;
+  height: 20px;
+  color: #4B5563;
+}
+
+.chartIcon {
+  width: 20px;
+  height: 20px;
+  color: #059669;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  .title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .dateTabs {
+    margin-bottom: 20px;
+  }
+  
+  .tab {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  
+  .earningsBox {
+    padding: 16px;
+  }
+  
+  .value {
+    font-size: 20px;
+  }
+  
+  .label {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .dateTabs {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .tab {
+    padding: 8px 12px;
+    text-align: center;
+  }
+  
+  .earningsBox {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .iconContainer {
+    align-self: flex-end;
+  }
+  
+  .value {
+    font-size: 18px;
+  }
+  
+  .growthText {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+  }
+  
+  .earningsBox {
+    padding: 12px;
+  }
+  
+  .value {
+    font-size: 16px;
+  }
+  
+  .iconContainer {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .bagIcon,
+  .chartIcon {
+    width: 16px;
+    height: 16px;
+  }
+}

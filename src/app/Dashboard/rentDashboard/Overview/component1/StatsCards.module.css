@@ -1,0 +1,58 @@
+/* app/overview/component1/StatsCards.module.css */
+
+.statsGrid {
+    /* Fixed 5-column layout for desktop */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; 
+    
+    padding: 20px;
+    border-radius: 12px;
+    color: white; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    user-select: none;
+    min-height: 100px;
+}
+
+.statCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.number {
+    font-size: 2rem; 
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    line-height: 1;
+}
+
+.title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Responsive adjustments for Stats Grid */
+@media (max-width: 1200px) {
+    .statsGrid {
+        grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+    }
+}
+
+@media (max-width: 767px) {
+    .statsGrid {
+        grid-template-columns: 1fr; /* Stack vertically */
+    }
+}
