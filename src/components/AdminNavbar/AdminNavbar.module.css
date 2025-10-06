@@ -1,10 +1,8 @@
-
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-
 }
 
 .leftSection {
@@ -128,7 +126,6 @@
   transform: rotate(180deg);
 }
 
-
 .notificationWrapper {
   position: relative;
 }
@@ -149,7 +146,7 @@
 
 /* Add a bridge to prevent dropdown from disappearing */
 .notificationDropdown::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -4px;
   right: 0;
@@ -160,7 +157,7 @@
 
 /* Alternative: You can also extend the notification wrapper's hover area */
 .notificationWrapper::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 100%;
   right: 0;
@@ -275,7 +272,6 @@
   transition: background-color 0.2s ease;
 }
 
-
 .profileWrapper {
   position: relative;
 }
@@ -297,7 +293,7 @@
 
 /* Add a bridge to prevent dropdown from disappearing */
 .profileDropdown::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -4px;
   right: 0;
@@ -307,7 +303,7 @@
 }
 
 .profileWrapper::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 100%;
   right: 0;
@@ -346,16 +342,15 @@
   .navbar {
     padding: 8px 16px;
   }
-  
+
   .userInfo {
     display: none;
   }
-  
+
   .rightSection {
     gap: 12px;
   }
 }
-
 
 @media (hover: none) {
   .userProfile:hover .dropdownArrow {
@@ -376,8 +371,8 @@
     max-height: 70vh;
     overflow: auto;
     border-radius: 12px !important;
-    box-shadow: 0 14px 40px rgba(16,24,40,0.3);
-    border: 1px solid rgba(15,23,42,0.06);
+    box-shadow: 0 14px 40px rgba(16, 24, 40, 0.3);
+    border: 1px solid rgba(15, 23, 42, 0.06);
     z-index: 2000;
     margin-top: 0;
     right: auto;
@@ -403,7 +398,7 @@
   .dropdownBackdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0, 0, 0, 0.35);
     z-index: 1500;
     backdrop-filter: blur(2px);
   }
@@ -426,5 +421,24 @@
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     z-index: 9999; /* above sidebar */
+  }
+}
+/* === Hamburger icon for mobile === */
+@media (max-width: 768px) {
+  .hamburgerBtn {
+    background: none;
+    border: none;
+    color: #111;
+    cursor: pointer;
+    padding: 6px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburgerBtn:hover {
+    background-color: #f3f4f6;
+    border-radius: 6px;
   }
 }

@@ -1,8 +1,7 @@
-/* Sidebar base */
 .sidebar {
   display: flex;
   flex-direction: column;
-  justify-content: space-around; /* header + menu + logout spaced nicely */
+  justify-content: space-between;
   height: 100vh;
   background: #111;
   color: #fff;
@@ -10,79 +9,80 @@
   position: fixed;
   top: 0;
   left: 0;
-  transition: width 0.3s ease;
+  transition: width 0.25s ease, transform 0.25s ease-in-out;
   z-index: 1000;
+  width: 250px; /* default open width */
+  box-shadow: 2px 0 6px rgba(0,0,0,0.3);
 }
 
-.sidebar.open {
+/* closed state used on mobile to hide labels & optionally collapse */
+.closed {
+  width: 72px; /* icon-only / collapsed width on mobile when closed */
+}
+
+/* open state */
+.open {
   width: 250px;
 }
 
-.sidebar.closed {
-  width: 70px;
-}
-
-/* Header (logo / toggle area) */
+/* header / logo */
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 0 1rem;
-  min-height: 50px;
+  min-height: 56px;
 }
 
-.iconBtn {
-  background: none;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-}
-
-/* Logo */
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 1.2rem;
-  font-weight: bold;
+  font-weight: 700;
   color: #ffb400;
+  white-space: nowrap;
 }
 
 .logoIcon {
   font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .logoText {
   font-size: 18px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  opacity: 1;
 }
 
-/* Menu */
+/* menu */
 .menu {
   margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 4px; /* small spacing between items */
+  gap: 6px;
+  padding: 0 6px;
 }
 
 .menuItem {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
   background: none;
   border: none;
   color: #fff;
   font-size: 0.95rem;
   text-align: left;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.15s ease, color 0.15s ease;
+  border-radius: 8px;
 }
 
 .menuItem:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .menuItem.active {
@@ -91,65 +91,83 @@
   font-weight: 600;
 }
 
-/* Icon + Label */
 .icon {
   font-size: 18px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* label shown/hidden visually but kept in DOM for accessibility */
 .label {
   flex: 1;
+  transition: opacity 0.18s ease, transform 0.18s ease;
   opacity: 1;
-  transition: opacity 0.2s ease;
+  transform: translateX(0);
+  white-space: nowrap;
 }
 
-.sidebar.closed .label {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Logout */
+/* logout */
 .logout {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
   background: none;
   border: none;
   color: #fff;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.2s ease;
-  margin-top: 1rem; /* smaller gap from menu */
+  transition: background 0.15s ease;
+  margin: 1rem 0;
+  border-radius: 8px;
 }
 
 .logout:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255,255,255,0.04);
 }
 
-/* Overlay (mobile only) */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 999;
+.logoutLabel {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  opacity: 1;
 }
 
-/* Hide toggle on desktop */
+/* For collapsed (closed) state — shrink labels visually but keep them in DOM */
+.sidebar.closed .logoText,
+.sidebar.closed .label,
+.sidebar.closed .logoutLabel {
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+}
+
+/* On desktop (>=769px) force full open look (override any closed state) */
 @media (min-width: 769px) {
+  .sidebar {
+    width: 250px !important;
+    transform: none !important;
+  }
+  .sidebar.closed .logoText,
+  .sidebar.closed .label,
+  .sidebar.closed .logoutLabel {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
   .iconBtn {
     display: none;
   }
 }
 
-/* Content shift (if sidebar + content share same parent) */
-.content {
-  margin-left: 250px; /* matches sidebar.open */
-  transition: margin-left 0.3s ease;
-}
-
-.sidebar.closed ~ .content {
-  margin-left: 70px; /* matches sidebar.closed */
+/* On small screens make closed behave as completely narrow vertical bar if you want overlay toggling */
+@media (max-width: 768px) {
+  .sidebar {
+    /* mobile default width when open */
+    width: 250px;
+    transition: transform 0.22s ease;
+  }
+  .sidebar.closed {
+    width: 72px;
+  }
 }

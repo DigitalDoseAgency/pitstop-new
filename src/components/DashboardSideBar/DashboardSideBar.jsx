@@ -1,96 +1,94 @@
-import React, { useState, useEffect } from "react";
-import { FiLogOut, FiMenu, FiX } from "react-icons/fi";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { FiLogOut } from "react-icons/fi";
 import style from "./dashboardSideBar.module.css";
+import { usePathname } from "next/navigation";
 
 const DashboardSideBar = ({
-  menuItems = [
-    { id: "overview", label: "Overview", icon: "📊", onClick: () => {} },
-    { id: "myListings", label: "My Listings", icon: "📋", onClick: () => {} },
-    { id: "report", label: "Report", icon: "📑", onClick: () => {} },
-  ],
+  menuItems = [],
   onLogout = () => {},
+  isSidebarOpen = false, // controlled prop from parent (mobile toggling)
+  onClose = () => {},
 }) => {
-  const [isOpen, setIsOpen] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
-  const [activeItem, setActiveItem] = useState("overview");
+  const pathname = usePathname?.() || "";
+  const segments = pathname.split("/").filter(Boolean);
+  const activeItemId = (segments.pop() || "").toLowerCase();
+
+  // Local open state: respects parent on mobile, forces open on desktop
+  const [open, setOpen] = useState(() => {
+    // if window is not defined (SSR) default to true so desktop looks fine after hydration
+    if (typeof window === "undefined") return true;
+    return window.innerWidth >= 769 ? true : !!isSidebarOpen;
+  });
 
   useEffect(() => {
+    // keep in sync when parent prop changes on mobile
+    if (typeof window === "undefined") return;
+
     const handleResize = () => {
-      if (window.innerWidth <= 768) {
-        setIsMobile(true);
-        setIsOpen(false); // default closed on mobile
+      if (window.innerWidth >= 769) {
+        setOpen(true); // always open on desktop
       } else {
-        setIsMobile(false);
-        setIsOpen(true); // always open on desktop
+        setOpen(!!isSidebarOpen); // follow parent on mobile
       }
     };
 
+    // initialize
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [isSidebarOpen]);
 
   return (
-    <>
-      {/* Overlay for mobile */}
-      {isOpen && isMobile && (
-        <div className={style.overlay} onClick={() => setIsOpen(false)} />
-      )}
-
-      <aside
-        className={`${style.sidebar} ${isOpen ? style.open : style.closed}`}
-      >
-        {/* Header (logo or hamburger / close) */}
-        <div className={style.header}>
-          {!isOpen && isMobile && (
-            <button className={style.iconBtn} onClick={() => setIsOpen(true)}>
-              <FiMenu size={20} />
-            </button>
-          )}
-
-          {isOpen && (
-            <>
-              <div className={style.logo}>
-                <span className={style.logoIcon}>⛽</span>
-                <span className={style.logoText}>pitstop</span>
-              </div>
-              {isMobile && (
-                <button className={style.iconBtn} onClick={() => setIsOpen(false)}>
-                  <FiX size={20} />
-                </button>
-              )}
-            </>
-          )}
+    <aside
+      className={`${style.sidebar} ${open ? style.open : style.closed}`}
+      aria-expanded={open}
+    >
+      <div className={style.header}>
+        <div className={style.logo}>
+          <span className={style.logoIcon} aria-hidden>
+            ⛽
+          </span>
+          <span className={style.logoText}>pitstop</span>
         </div>
+      </div>
 
-        {/* Menu */}
-        <nav className={style.menu}>
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              className={`${style.menuItem} ${
-                activeItem === item.id ? style.active : ""
-              }`}
-              onClick={() => {
-                setActiveItem(item.id);
-                item.onClick();
-              }}
-            >
-              <span className={style.icon}>
-                {typeof item.icon === "string" ? item.icon : item.icon}
-              </span>
-              {isOpen && <span className={style.label}>{item.label}</span>}
-            </button>
-          ))}
-        </nav>
+      <nav className={style.menu} aria-label="Main navigation">
+        {menuItems.map((item) => (
+          <button
+            key={item.id}
+            className={`${style.menuItem} ${
+              activeItemId === (item.id || "").toLowerCase() ? style.active : ""
+            }`}
+            onClick={() => {
+              if (typeof item.onClick === "function") item.onClick();
+              // If on mobile, parent might close; call onClose so parent can hide overlay/panel
+              onClose();
+            }}
+            type="button"
+          >
+            <span className={style.icon}>
+              {/* item.icon might be a node or a string */}
+              {item.icon}
+            </span>
+            <span className={style.label}>{item.label}</span>
+          </button>
+        ))}
+      </nav>
 
-        {/* Logout */}
-        <button className={style.logout} onClick={onLogout}>
-          <FiLogOut size={18} />
-          {isOpen && <span>Logout</span>}
-        </button>
-      </aside>
-    </>
+      <button
+        className={style.logout}
+        onClick={() => {
+          onLogout();
+          onClose();
+        }}
+        type="button"
+      >
+        <FiLogOut size={18} />
+        <span className={style.logoutLabel}>Logout</span>
+      </button>
+    </aside>
   );
 };
 
