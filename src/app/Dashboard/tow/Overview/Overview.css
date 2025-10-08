@@ -1,0 +1,110 @@
+.small-box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 15px;
+  max-width: 1112px;
+  margin: 0 auto;
+}
+
+.small-box {
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 1rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 145px;
+}
+
+.small-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.small-box h2 {
+  font-size: 38px;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 700;
+  margin-bottom: 5px;
+  line-height: 1.1;
+}
+
+.small-box p {
+  font-size: 18px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 27px;
+  letter-spacing: 0px;
+}
+
+/* Colors */
+.blue {
+  background-color: #697ace;
+}
+
+.yellow {
+  background-color: #dfb419;
+}
+
+.green {
+  background-color: #66b98b;
+}
+
+.red {
+  background-color: #e76440;
+}
+
+.lightblue {
+  background-color: #5bbde5;
+  color: #fff;
+}
+
+/* --- Responsive Adjustments --- */
+
+/* Small phones (≤480px) */
+@media (max-width: 480px) {
+  .small-box-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .small-box {
+    min-height: 120px;
+  }
+
+  .small-box h2 {
+    font-size: 28px;
+  }
+
+  .small-box p {
+    font-size: 16px;
+  }
+}
+
+/* Tablets (481px–768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .small-box-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .small-box h2 {
+    font-size: 32px;
+  }
+
+  .small-box p {
+    font-size: 17px;
+  }
+}
+
+/* Laptops (769px–1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .small-box-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

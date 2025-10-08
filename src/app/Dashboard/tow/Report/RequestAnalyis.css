@@ -1,0 +1,182 @@
+/* Base Layout */
+.analysis-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+/* Cards */
+.card-request,
+.card-tow {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  flex: 1 1 45%;          /* 👈 take ~45% each, grow/shrink naturally */
+  min-width: 320px;       /* bigger min width for tablets */
+  max-width: 100%;        /* don’t restrict growth */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Special request card */
+.card-request {
+  border-radius: 20px;
+  margin-top: -80px; /* keep smaller lift */
+}
+
+/* Tow card */
+.card-tow {
+  margin: 10px 0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 6px 12px;
+  border: 2px solid #F4B520;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+  color: #000;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 13px;
+}
+.tab-btn:hover,
+.tab-btn.active {
+  background: #F4B520;
+  color: #fff;
+}
+
+/* Dropdown */
+.dropdown {
+  padding: 6px 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Charts */
+.chart-container {
+  margin-top: 10px;
+  width: 100%;
+  flex: 1;
+  overflow-x: auto;
+}
+
+/* Label styles */
+.label-requests {
+  fill: #5F6FFF;
+  font-weight: bold;
+  font-size: 12px;
+}
+.label-revenue {
+  fill: #FFA500;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* ========== RESPONSIVENESS ========== */
+
+/* Large tablets (≤1200px) */
+@media (max-width: 1200px) {
+  .card-request,
+  .card-tow {
+    flex: 1 1 48%;   /* still side by side */
+  }
+}
+
+/* Tablets (≤992px) */
+@media (max-width: 992px) {
+  .analysis-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-request,
+  .card-tow {
+    flex: 1 1 100%;
+    width: 100%;
+    margin: 10px 0;
+    height: auto;
+  }
+
+  .card-request {
+    margin-top: 0;
+  }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .card-request{
+    margin-top:20px;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tabs {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* Small mobile (≤480px) */
+@media (max-width: 480px) {
+  .card-request,
+  .card-tow {
+    padding: 12px;
+    border-radius: 10px;
+  
+  }
+
+  .header h3 {
+    font-size: 16px;
+  }
+
+  .tab-btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .label-requests,
+  .label-revenue {
+    font-size: 10px;
+  }
+}
+

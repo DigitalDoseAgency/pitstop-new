@@ -1,0 +1,142 @@
+/* Main wallet container matching Figma layout */
+.wallet-container {
+  position: absolute;
+  top: 105px;
+  left: 284px;
+  width: 1000px;
+  height: 903px;
+  background: #fff; /* You can change background if needed */
+  opacity: 1;
+  padding: 30px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.heading-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading-container h1 {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.withdraw-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Tab Buttons */
+.tab-buttons {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  border-bottom: 2px solid #ccc;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 18px;
+  position: relative;
+}
+
+.tab-btn.active {
+  font-weight: bold;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: black;
+}
+
+/* Tab Content */
+.tab-content {
+  margin-top: 40px;
+  height: calc(100% - 200px); /* Adjust according to header+tabs height */
+  overflow-y: auto;
+}
+
+.tab-section {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+}
+
+
+.wallet-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.heading-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.heading{
+font-size:30px;
+font-weight:bold;
+color:#333333;
+}
+.withdraw-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  border-bottom: 2px solid #ccc; /* base line */
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  color: black;
+}
+
+.tab-btn.active {
+  font-weight: bold;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: black;
+}
+
+.tab-content {
+  margin-top: 20px;
+  font-size: 16px;
+}

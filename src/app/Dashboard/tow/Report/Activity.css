@@ -1,0 +1,207 @@
+/* Wrapper for left (messages) + right (graph) */
+.tow-activity-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Left card */
+.tow-activity-container {
+  flex: 1;
+  width: 567px;
+  height: 230px;
+  padding: 12px;
+  margin: 10px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.tow-activity-header {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+.tow-activity-messages {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tow-activity-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  color: #333;
+  margin: 3px 0;
+}
+
+.tow-activity-hr {
+  margin: 15px 0;
+}
+
+/* Right card (graph) */
+.graph-card {
+  flex: 1;
+  min-width: 300px;
+  max-width: 517px;
+  height: 387px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.legend-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center; 
+  gap: 8px; 
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot.green {
+  background-color: #4caf50;
+}
+
+.dot.blue {
+  background-color: #3f51b5;
+}
+
+.dropdown {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  width: 120px;
+  font-family: Arial, sans-serif;
+}
+
+/* Dropdown toggle button */
+.dropdown-toggle {
+  padding: 8px 12px;
+  background-color: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+}
+
+.dropdown-toggle:hover {
+  background-color: #334296;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-top: 5px;
+  z-index: 100;
+}
+
+/* Dropdown items */
+.dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background-color 0.2s;
+}
+
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Active selection */
+.dropdown-item.active {
+  background-color: #3f51b5;
+  color: white;
+  font-weight: bold;
+}
+
+/* Legend squares */
+.legend-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot.green {
+  background-color: #66B98B;
+}
+
+.dot.blue {
+  background-color: #697ACE;
+}
+
+/* ✅ Responsive */
+@media (max-width: 900px) {
+  .tow-activity-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .graph-card,
+  .tow-activity-container {
+    width: 100%;
+    max-width: 500px;
+  }
+}

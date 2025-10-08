@@ -1,0 +1,95 @@
+/* Report Heading */
+.report-page {
+  padding: 0;
+  margin: 0; 
+}
+
+.header {
+  text-align: left;
+  margin: 10px 0 20px 0; 
+}
+
+.header h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4A4A4A;
+  margin-left: 2px;
+}
+
+/* Container for boxes */
+.report-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 20px; /* spacing between boxes */
+  padding: 20px;
+}
+
+/* Individual box */
+.report-box {
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.report-box:hover {
+  transform: translateY(-3px);
+}
+
+/* Number */
+.report-box h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+/* Text description */
+.report-box p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3rem;
+}
+
+/* Responsive Design */
+/* Large tablets / small desktops: 3-4 columns */
+@media (max-width: 1279px) {
+  .report-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablets: 3 columns */
+@media (max-width: 1023px) {
+  .report-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Small tablets / landscape phones: 2 columns */
+@media (max-width: 767px) {
+  .report-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 480px) {
+  .report-container {
+    grid-template-columns: 1fr;
+    padding: 10px; /* reduce padding on small screens */
+    gap: 15px;     /* reduce gap */
+  }
+
+  .report-box h2 {
+    font-size: 1.5rem;
+  }
+
+  .report-box p {
+    font-size: 0.85rem;
+  }
+}

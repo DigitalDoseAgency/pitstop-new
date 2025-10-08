@@ -1,0 +1,300 @@
+.booking-container {
+  padding: 24px;
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.booking-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color:#333333;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.booking-table th {
+  font-weight: 600;
+  font-size: 13px;
+  color: #72767C;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.booking-table td {
+  border-bottom: 1px solid #f0f0f0;
+  color: #242731;
+}
+
+.booking-table tr:hover {
+  background-color: #fafafa;
+  transition: 0.2s;
+}
+
+/* status styling */
+.status.ongoing {
+  color: #242731;
+  font-weight: 600;
+}
+.status.pending {
+  color: #242731;
+  font-weight: 600;
+}
+.status.completed {
+  color: #242731;
+  font-weight: 600;
+}
+.booking-container {
+  padding: 24px;
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.booking-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333333;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.booking-table th {
+  font-weight: 600;
+  font-size: 13px;
+  color: #72767C;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.booking-table td {
+  border-bottom: 1px solid #f0f0f0;
+  color: #242731;
+}
+
+.booking-table tr:hover {
+  background-color: #fafafa;
+  transition: 0.2s;
+}
+
+/* status styling */
+.status.ongoing,
+.status.pending,
+.status.completed {
+  color: #242731;
+  font-weight: 600;
+}
+/*====================== Responsive======================= */
+/* ======================================================= */
+/* --- BASE STYLES: Desktop-First (Applies to Tablet, Laptop, Desktop) --- */
+/* (These are the standard table styles for wider screens) */
+/* ======================================================= */
+
+.booking-container {
+  padding: 24px;
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.booking-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333333;
+}
+
+/* On desktop, table-wrapper is just a container, no scroll needed */
+.table-wrapper {
+  overflow-x: visible; 
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0; /* Default cell border */
+}
+
+.booking-table th {
+  font-weight: 600;
+  font-size: 13px;
+  color: #72767C;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.booking-table td {
+  color: #242731;
+}
+
+.booking-table tr:hover {
+  background-color: #fafafa;
+  transition: 0.2s;
+}
+
+/* status styling */
+.status.ongoing,
+.status.pending,
+.status.completed {
+  color: #242731;
+  font-weight: 600;
+}
+
+/* --- Hiding the data-label by default (for non-mobile views) --- */
+.booking-table td::before {
+    display: none;
+}
+
+
+/* ======================================================= */
+/* --- MEDIA QUERY: PHONE / CARD VIEW (max-width: 768px) --- */
+/* (Uses 768px as a common breakpoint for stacking) */
+/* ======================================================= */
+
+@media (max-width: 768px) {
+    
+  
+    .booking-container {
+        padding: 16px;
+        margin-top: 5px;
+        border-radius: 8px;
+    }
+    
+    .booking-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .booking-table, 
+    .booking-table thead, 
+    .booking-table tbody, 
+    .booking-table th, 
+    .booking-table td, 
+    .booking-table tr {
+      display: block; 
+    }
+
+    /* 3. Hide the original header row completely */
+    .booking-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    /* 4. Style the row as a "Card" */
+    .booking-table tr {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        padding: 10px 0; 
+    }
+    
+    .booking-table tr:hover {
+      background-color: transparent; /* Disable row hover background on card view */
+    }
+
+
+    /* 5. Style the data cells (td) */
+    .booking-table td {
+        /* Remove borders that separate cells horizontally */
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right; 
+        padding: 8px 16px; 
+        font-size: 14px;
+        border-bottom: none; 
+    }
+    
+    /* Last cell in the card gets a bottom margin */
+    .booking-table tr td:last-child {
+      padding-bottom: 16px;
+    }
+    
+    /* 6. Display the column header using the data-label attribute */
+    .booking-table td::before {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        
+        content: attr(data-label);
+        font-weight: 600;
+        color: #72767C;
+        font-size: 13px;
+        transform: translateY(-50%);
+    }
+
+    .status {
+      text-align: right !important;
+    }
+}
+
+
+/* ======================================================= */
+/* --- LAPTOP / DESKTOP / LARGE SCREENS (min-width: 1025px) --- */
+/* (Optional extra spacing for very large screens) */
+/* ======================================================= */
+
+@media (min-width: 1025px) {
+    .booking-container {
+        max-width: 1200px; 
+        margin-left: auto;
+        margin-right: auto;
+        padding: 32px;
+    }
+    
+    .booking-title {
+        font-size: 24px;
+    }
+
+    .booking-table th,
+    .booking-table td {
+        padding: 16px 20px;
+    }
+}
