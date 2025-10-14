@@ -1,140 +1,69 @@
-// src/app/dashboard/my-listings/page.js
-
-
-
 'use client';
 
-
-
 import React, { useState } from 'react';
-
 import BasicDetailsForm from '../MyListings/RentalListingsForms/BasicDetailsForm/BasicDetailsForm';
-
 import RentalDetailsForm from '../MyListings/RentalListingsForms/RentalDetailsForm/RentalDetailsForm';
-
 import CarConditionForm from '../MyListings/RentalListingsForms/CarConditionForm/CarConditionForm';
-
 import DriverDetailsForm from '../MyListings/RentalListingsForms/DriverDetailsForm/DriverDetailsForm';
-
 import MediaUploadForm from '../MyListings/RentalListingsForms/MediaUploadForm/MediaUploadForm';
-
 import styles from './page.module.css';
 
-
-
 const sections = [
-
-  { id: 'select', title: 'Select your Listings', component: 'div' },
-
-  { id: 'basic', title: 'Basic Details', component: BasicDetailsForm },
-
-  { id: 'rental', title: 'Rental Details', component: RentalDetailsForm },
-
-  { id: 'condition', title: 'Car Condition & Features', component: CarConditionForm },
-
-  { id: 'driver', title: 'Driver Details', component: DriverDetailsForm },
-
-  { id: 'media', title: 'Car Documents', component: MediaUploadForm },
-
-  { id: 'select_final', title: 'Select your Listings', component: 'div' },
-
+  { id: 'select', title: 'Select your Listings', component: 'div' },
+  { id: 'basic', title: 'Basic Details', component: BasicDetailsForm },
+  { id: 'rental', title: 'Rental Details', component: RentalDetailsForm },
+  { id: 'condition', title: 'Car Condition & Features', component: CarConditionForm },
+  { id: 'driver', title: 'Driver Details', component: DriverDetailsForm },
+  { id: 'media', title: 'Car Documents', component: MediaUploadForm },
+  { id: 'select_final', title: 'Select your Listings', component: 'div' },
 ];
 
-
-
 export default function MyListingsPage() {
+  const [openSection, setOpenSection] = useState(null);
 
-  const [openSection, setOpenSection] = useState(null);
+  const toggleSection = (id) => {
+    setOpenSection(openSection === id ? null : id);
+  };
 
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>New Listings</h1>
+        <button className={styles.addButton}>Add New Listing</button>
+      </div>
 
+      <div className={styles.gridContainer}>
+        <div className={styles.formCard}>
+          {sections.map((section) => {
+            const SectionComponent = section.component;
+            const isOpen = openSection === section.id;
+            return (
+              <div key={section.id} className={styles.sectionItem}>
+                <div className={styles.sectionHeader} onClick={() => toggleSection(section.id)}>
+                  <h2 className={styles.sectionTitle}>{section.title}</h2>
+                  <span className={styles.sectionIcon}>
+                    {isOpen ? '▲' : '▼'}
+                  </span>
+                </div>
+                {isOpen && (
+                  <div className={styles.sectionContent}>
+                    {SectionComponent !== 'div' ? <SectionComponent /> : null}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-  const toggleSection = (id) => {
-
-    setOpenSection(openSection === id ? null : id);
-
-  };
-
-
-
-  return (
-
-    <div className={styles.container}>
-
-      <div className={styles.header}>
-
-        <h1 className={styles.title}>New Listings</h1>
-
-        <button className={styles.addButton}>Add New Listing</button>
-
-      </div>
-
-
-
-      <div className={styles.gridContainer}>
-
-        <div className={styles.formCard}>
-
-          {sections.map((section) => {
-
-            const SectionComponent = section.component;
-
-            const isOpen = openSection === section.id;
-
-            return (
-
-              <div key={section.id} className={styles.sectionItem}>
-
-                <div className={styles.sectionHeader} onClick={() => toggleSection(section.id)}>
-
-                  <h2 className={styles.sectionTitle}>{section.title}</h2>
-
-                  <span className={styles.sectionIcon}>
-
-                    {isOpen ? '▲' : '▼'}
-
-                  </span>
-
-                </div>
-
-                {isOpen && (
-
-                  <div className={styles.sectionContent}>
-
-                    {SectionComponent !== 'div' ? <SectionComponent /> : null}
-
-                  </div>
-
-                )}
-
-              </div>
-
-            );
-
-          })}
-
-        </div>
-
-
-
-        <div className={styles.previewContainer}>
-
-          <div className={styles.previewCard}>
-
-            <div className={styles.previewPlaceholder}></div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  );
-
-
+        <div className={styles.previewContainer}>
+          <div className={styles.previewCard}>
+            <div className={styles.previewPlaceholder}></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
-
 // ... rest of the file content (which you should remove from this file
 // and place in their respective component files)
 
