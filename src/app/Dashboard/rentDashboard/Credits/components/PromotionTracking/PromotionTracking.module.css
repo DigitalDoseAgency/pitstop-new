@@ -1,0 +1,393 @@
+/* PromotionTracking.module.css */
+.promoContainer { 
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Header Styles */
+.header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.title { 
+    font-size: 18px;
+    font-weight: 600; 
+    margin: 0;
+    color: #1a202c;
+    flex: 1;
+    min-width: 0;
+}
+
+.dropdown { 
+    border: 1px solid #d1d5db; 
+    padding: 8px 16px;
+    border-radius: 8px; 
+    font-size: 14px; 
+    background-color: #f9fafb;
+    color: #374151;
+    font-weight: 500;
+    cursor: default;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Chart and Details Section */
+.chartAndDetails { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* Center everything */
+    gap: 40px; /* Increased gap for better spacing */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.chartWrapper {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chartContainer {
+    width: 200px; /* Default size */
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px; /* Minimum size for mobile */
+    min-height: 120px;
+}
+
+/* Force recharts to be visible and properly sized */
+.chartContainer :global(.recharts-responsive-container) {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+.chartContainer :global(.recharts-wrapper) {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+.chartContainer :global(.recharts-surface) {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+}
+
+/* Legend Styles */
+.legend { 
+    flex: 1;
+    min-width: 0;
+    max-width: 200px; /* Limit legend width */
+    box-sizing: border-box;
+}
+
+.legendItem { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 16px;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 100%;
+    min-height: 24px;
+}
+
+.colorDot { 
+    width: 14px;
+    height: 14px; 
+    border-radius: 50%; 
+    margin-right: 12px; 
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.label { 
+    flex-grow: 1; 
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    min-width: 0;
+}
+
+.percentage { 
+    font-weight: 700; 
+    color: #1a202c;
+    font-size: 15px;
+    min-width: 45px;
+    text-align: right;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ========== MOBILE FIXES ========== */
+
+/* Mobile (767px and below) */
+@media (max-width: 767px) {
+    .promoContainer {
+        padding: 20px 16px; /* More vertical padding */
+    }
+    
+    .header {
+        margin-bottom: 24px; /* More space */
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+    }
+    
+    .title { 
+        font-size: 18px; /* Keep readable size */
+        width: 100%;
+    }
+
+    .dropdown {
+        padding: 8px 16px;
+        font-size: 14px;
+        width: auto;
+    }
+
+    .chartAndDetails { 
+        flex-direction: column;
+        gap: 30px; /* More space between chart and legend */
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .chartContainer {
+        width: 180px !important; /* Larger on mobile */
+        height: 180px !important;
+        min-width: 180px;
+        min-height: 180px;
+    }
+
+    .legend { 
+        width: 100%;
+        max-width: 250px; /* Reasonable max width */
+        text-align: center;
+    }
+    
+    .legendItem { 
+        margin-bottom: 16px;
+        font-size: 15px; /* Slightly larger for mobile */
+        min-height: 26px;
+        justify-content: center; /* Center items */
+        gap: 12px;
+    }
+    
+    .colorDot { 
+        width: 16px; /* Larger dots for mobile */
+        height: 16px; 
+        margin-right: 12px; 
+    }
+    
+    .label {
+        font-size: 15px;
+        text-align: left;
+        flex: none; /* Don't grow/shrink */
+        min-width: 80px;
+    }
+    
+    .percentage {
+        font-size: 15px;
+        min-width: 45px;
+        text-align: right;
+    }
+}
+
+/* Small Mobile (480px and below) */
+@media (max-width: 480px) {
+    .promoContainer {
+        padding: 18px 14px;
+    }
+    
+    .chartContainer {
+        width: 160px !important;
+        height: 160px !important;
+        min-width: 160px;
+        min-height: 160px;
+    }
+    
+    .legend { 
+        max-width: 220px;
+    }
+    
+    .legendItem { 
+        margin-bottom: 14px;
+        font-size: 14px;
+        min-height: 24px;
+        gap: 10px;
+    }
+    
+    .colorDot { 
+        width: 14px; 
+        height: 14px; 
+        margin-right: 10px; 
+    }
+    
+    .label {
+        font-size: 14px;
+        min-width: 70px;
+    }
+    
+    .percentage {
+        font-size: 14px;
+        min-width: 40px;
+    }
+}
+
+/* Very Small Mobile (360px and below) */
+@media (max-width: 360px) {
+    .promoContainer {
+        padding: 16px 12px;
+    }
+    
+    .chartContainer {
+        width: 140px !important;
+        height: 140px !important;
+        min-width: 140px;
+        min-height: 140px;
+    }
+    
+    .legend { 
+        max-width: 200px;
+    }
+    
+    .legendItem { 
+        margin-bottom: 12px;
+        font-size: 13px;
+        min-height: 22px;
+        gap: 8px;
+    }
+    
+    .colorDot { 
+        width: 12px; 
+        height: 12px; 
+        margin-right: 8px; 
+    }
+    
+    .label {
+        font-size: 13px;
+        min-width: 60px;
+    }
+    
+    .percentage {
+        font-size: 13px;
+        min-width: 35px;
+    }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .promoContainer {
+        padding: 22px;
+    }
+    
+    .chartAndDetails { 
+        gap: 35px;
+    }
+    
+    .chartContainer {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .legendItem { 
+        margin-bottom: 16px;
+    }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+    .chartContainer {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .chartAndDetails { 
+        gap: 40px;
+    }
+    
+    .legendItem { 
+        margin-bottom: 18px;
+        font-size: 15px;
+    }
+    
+    .colorDot { 
+        width: 16px; 
+        height: 16px; 
+        margin-right: 14px; 
+    }
+    
+    .label {
+        font-size: 15px;
+    }
+    
+    .percentage {
+        font-size: 16px;
+        min-width: 50px;
+    }
+}
+
+/* Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+    .promoContainer {
+        padding: 24px;
+    }
+    
+    .chartContainer {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .chartAndDetails { 
+        gap: 45px;
+    }
+    
+    .legendItem { 
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+    
+    .colorDot { 
+        width: 18px; 
+        height: 18px; 
+        margin-right: 16px; 
+    }
+    
+    .label {
+        font-size: 16px;
+    }
+    
+    .percentage {
+        font-size: 17px;
+        min-width: 55px;
+    }
+}

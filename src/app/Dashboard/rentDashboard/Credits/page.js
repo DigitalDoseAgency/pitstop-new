@@ -1,33 +1,66 @@
-// credits/page.js
+'use client';
+import { useEffect } from 'react';
 import styles from './CreditDashboard.module.css';
-import CreditStatsGrid from './components/CreditStatsGrid';
-import CreditActivityChart from './components/CreditActivityChart';
-import PromotionTracking from './components/PromotionTracking';
-import TransactionDetailsTable from './components/TransactionDetailsTable';
-import { CalendarIcon } from 'lucide-react'; // Example using a popular icon library
+import CreditStatsGrid from './components/CreditStatsGrid/CreditStatsGrid';
+import CreditActivityChart from './components/CreditActivityChart/CreditActivityChart';
+import PromotionTracking from './components/PromotionTracking/PromotionTracking';
+import TransactionDetailsTable from './components/TransactionDetailsTable/TransactionDetailsTable';
+import { CalendarIcon } from 'lucide-react';
+import { useCreditsStore } from '../../../../store/rentDashboard/creditsStore';
 
 export default function CreditDashboardPage() {
+  const { 
+    timeRange, 
+    setTimeRange, 
+    initializeData, 
+    loading 
+  } = useCreditsStore();
+
+  useEffect(() => {
+    initializeData();
+  }, [initializeData]);
+
+  const handleTimeRangeChange = (newTimeRange) => {
+    setTimeRange(newTimeRange);
+  };
+
   return (
     <div className={styles.mainContent}>
-      {/* Admin Title/Header (if not part of the global Navbar) */}
       <h1 className={styles.adminTitle}>Admin</h1>
       
       <div className={styles.contentWrapper}>
-        
         {/* --- Time Tabs Section --- */}
         <div className={styles.timeTabs}>
-          <button className={styles.tabButton}>Today</button>
-          <button className={styles.tabButton}>This Week</button>
-          <button className={`${styles.tabButton} ${styles.activeTab}`}>This Month</button>
+          <button 
+            className={`${styles.tabButton} ${timeRange === 'today' ? styles.activeTab : ''}`}
+            onClick={() => handleTimeRangeChange('today')}
+            disabled={loading}
+          >
+            Today
+          </button>
+          <button 
+            className={`${styles.tabButton} ${timeRange === 'weekly' ? styles.activeTab : ''}`}
+            onClick={() => handleTimeRangeChange('weekly')}
+            disabled={loading}
+          >
+            This Week
+          </button>
+          <button 
+            className={`${styles.tabButton} ${timeRange === 'monthly' ? styles.activeTab : ''}`}
+            onClick={() => handleTimeRangeChange('monthly')}
+            disabled={loading}
+          >
+            This Month
+          </button>
           <button className={styles.calendarButton}>
             <CalendarIcon size={18} />
           </button>
         </div>
         
-        {/* --- Credit Stats Grid (5 Cards) --- */}
-        <CreditStatsGrid /> 
+        {/* --- Credit Stats Grid --- */}
+        <CreditStatsGrid />
 
-        {/* --- Charts Section (Credit Activity & Promotion Tracking) --- */}
+        {/* --- Charts Section --- */}
         <div className={styles.chartsRow}>
           <div className={styles.creditChartContainer}>
             <CreditActivityChart />

@@ -1,4 +1,4 @@
-import ReportContent from './Component1/ReportContent';
+import ReportContent from './Component1/ReportContent/ReportContent';
 
 /**
  * Main Report Page.

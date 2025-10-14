@@ -1,234 +1,127 @@
-// src/store/registrationStore.js
-import { create } from "zustand";
+import { create } from 'zustand';
 
-/**
- * Default shapes for each registration type
- */
-const DEFAULT_FORM = {
-  individual: {
-    // Step 1
-    name: "",
-    email: "",
-    password: "",
-    mobile: "",
-    otp: "",
-    otpVerified: false,
-    // Step 2
-    services: '',
-    // Step 3
-    preferredLocation: "",
-    profilePicture: null,
-    vehicleMake: "",
-    termsAccepted: false,
-  },
+// --- MOCK DATA HELPERS ---
 
-  business: {
-    // Step 1
-    businessName: "",
-    contactPerson: "",
-    mobileNumber: "",
-    email: "",
-    password: "",
-    otp: "",
-    otpVerified: false,
-    // Step 2
-    services: '',
-    // Step 3 (compliance)
-    tradeLicense: null,
-    companyLogo: null,
-    gstNumber: "",
-    termsAccepted: false,
-    // Step 4 (details)
-    address: "",
-    operatingHours: "",
-    servicesOffered: [],
-    contactNumber: "",
-    garagePhotos: [],
-    vehicleTypes: [],
-  },
-
-  towPartner: {
-    // Step 1
-    businessName: "",
-    vehicleTypes: [],
-    mobileNumber: "",
-    email: "",
-    otp: "",
-    otpVerified: false,
-    password: "",
-    // Step 2 - truck & docs
-    plateNumber: null,
-    // truckMake: "",
-    licenseDocument: null,
-    insuranceDocument: null,
-    // Step 3 - location
-    autoLocation: null,
-    pickUpEmirates: "",
-    radius: "",
-    termsAccepted: false,
-  },
+// Mock data generation function for the chart, based on timeframe
+const generateMockChartData = (timeframe) => {
+    switch (timeframe) {
+        case 'Today':
+            // Hourly data mock
+            return [
+                { hour: '8am', buy: 5, paid: 2 },
+                { hour: '10am', buy: 12, paid: 8 },
+                { hour: '12pm', buy: 8, paid: 4 },
+                { hour: '2pm', buy: 15, paid: 10 },
+                { hour: '4pm', buy: 20, paid: 15 },
+            ];
+        case 'This Week':
+            // Daily data mock
+            return [
+                { day: 'Mon', buy: 100, paid: 50 },
+                { day: 'Tue', buy: 150, paid: 80 },
+                { day: 'Wed', buy: 120, paid: 90 },
+                { day: 'Thu', buy: 200, paid: 150 },
+                { day: 'Fri', buy: 180, paid: 110 },
+                { day: 'Sat', buy: 250, paid: 180 },
+                { day: 'Sun', buy: 300, paid: 220 },
+            ];
+        case 'This Month':
+        default:
+            // Weekly data mock for a month view
+            return [
+                { month: 'Week 1', buy: 500, paid: 300 },
+                { month: 'Week 2', buy: 700, paid: 450 },
+                { month: 'Week 3', buy: 900, paid: 600 },
+                { month: 'Week 4', buy: 1100, paid: 750 },
+            ];
+    }
 };
 
-const useRegistrationStore = create((set, get) => ({
-  // meta
-  registrationType: null,
-  currentStep: 1,
-  totalSteps: 1,
+const MOCK_TRANSACTIONS = [
+    { id: 't1', type: 'buy', amount: 500, date: '2024-05-15', status: 'Complete', description: 'Credit Bundle Purchase' },
+    { id: 't2', type: 'paid', amount: 50, date: '2024-05-16', status: 'Complete', description: 'Standard Listing Fee' },
+    { id: 't3', type: 'buy', amount: 100, date: '2024-05-17', status: 'Complete', description: 'Promotion Top-up' },
+    { id: 't4', type: 'paid', amount: 80, date: '2024-05-17', status: 'Pending', description: 'Featured Listing Upgrade' },
+    { id: 't5', type: 'paid', amount: 20, date: '2024-05-18', status: 'Complete', description: 'Renewal Fee' },
+];
 
-  // steps configuration
-  stepsConfig: {
-    individual: ["Information", "Services Offered", "Personal Information", "Finish"],
-    business: ["Business Information", "Services Offered", "Compliance Documents", "Add Business Info", "Finish"],
-    towPartner: ["Information", "Upload Documents", "Services Offer", "Finish"],
-  },
+const MOCK_PROMOTIONS = [
+    { id: 'p1', code: 'WINTER20', credits: 50, usageCount: 150, conversionRate: 12.5, status: 'Active' },
+    { id: 'p2', code: 'REFERFRIEND', credits: 10, usageCount: 890, conversionRate: 22.1, status: 'Ongoing' },
+    { id: 'p3', code: 'SPRINGCLEAN', credits: 100, usageCount: 30, conversionRate: 5.8, status: 'Expired' },
+];
 
-  // form data
-  formData: { ...DEFAULT_FORM },
+// --- ZUSTAND STORE DEFINITION ---
 
-  // OTP State
-  otpState: {
-    otpRequested: false,
-    otpVerified: false,
-    otp: "",
-    timer: 0,
-  },
+export const useRentDashboardStore = create((set, get) => ({
+    
+    // --- State ---
+    
+    // Overall loading state
+    creditsIsLoading: true, 
+    
+    // Chart State (initialized to empty array to prevent slice/map errors)
+    creditActivity: [], 
+    activityChartIsLoading: true, 
+    creditsTimeframe: 'This Month', 
+    
+    // Transaction Table State (initialized to empty array)
+    transactions: [],
+    transactionTableIsLoading: true,
+    
+    // Promotion Tracking State (initialized with mock data)
+    promotions: MOCK_PROMOTIONS, 
+    
+    // --- Actions ---
+    
+    /**
+     * @function fetchCreditData
+     * @description Fetches all credit-related data (chart and transactions) based on the current timeframe.
+     * @param {string} [timeframe] - Optional timeframe override. Defaults to current state.
+     */
+    fetchCreditData: async (timeframe = get().creditsTimeframe) => {
+        // Start all loading states
+        set({ 
+            creditsIsLoading: true, 
+            activityChartIsLoading: true, 
+            transactionTableIsLoading: true 
+        });
 
-  /* ---------- Actions ---------- */
+        try {
+            // Simulate API delay for data fetching
+            await new Promise(resolve => setTimeout(resolve, 800)); 
 
-  // set registration type
-  setRegistrationType: (type) => {
-    const steps = get().stepsConfig[type] || [];
-    set({
-      registrationType: type,
-      currentStep: 1,
-      totalSteps: steps.length,
-    });
-  },
-
-  // navigation
-  setCurrentStep: (step) =>
-    set((state) => ({
-      currentStep: Math.max(1, Math.min(step, state.totalSteps)),
-    })),
-
-  nextStep: () =>
-    set((state) => ({ currentStep: Math.min(state.currentStep + 1, state.totalSteps) })),
-
-  prevStep: () => set((state) => ({ currentStep: Math.max(state.currentStep - 1, 1) })),
-
-  // Save step data
-  saveStepData: (type, data) =>
-    set((state) => ({
-      formData: {
-        ...state.formData,
-        [type]: {
-          ...state.formData[type],
-          ...data,
-        },
-      },
-    })),
-
-  // Getter
-  getFormData: (type) => {
-    const f = get().formData;
-    return f[type] || {};
-  },
-
-  // Reset
-  resetRegistration: () =>
-    set({
-      registrationType: null,
-      currentStep: 1,
-      totalSteps: 1,
-      formData: { ...DEFAULT_FORM },
-      otpState: { otpRequested: false, otpVerified: false, otp: "", timer: 0 },
-    }),
-
-  /* ---------- OTP Actions ---------- */
-
-  requestOtp: () => {
-    console.log("OTP requested (dev mode: 1234)");
-    set({
-      otpState: {
-        otpRequested: true,
-        otpVerified: false,
-        otp: "1234", // auto-fill for dev
-        timer: 30,
-      },
-    });
-
-    // countdown timer
-    const interval = setInterval(() => {
-      set((state) => {
-        const newTime = state.otpState.timer - 1;
-        if (newTime <= 0) {
-          clearInterval(interval);
-          return { otpState: { ...state.otpState, timer: 0 } };
+            const chartData = generateMockChartData(timeframe);
+            
+            // Update all related states
+            set({
+                creditActivity: chartData, 
+                activityChartIsLoading: false,
+                transactions: MOCK_TRANSACTIONS, // Using static mock for simplicity
+                transactionTableIsLoading: false,
+                creditsIsLoading: false, // Turn off overall loading last
+            });
+        } catch (error) {
+            console.error("Failed to fetch credit data:", error);
+            // On failure, ensure loading states are turned off
+            set({ 
+                creditsIsLoading: false, 
+                activityChartIsLoading: false, 
+                transactionTableIsLoading: false 
+            });
         }
-        return { otpState: { ...state.otpState, timer: newTime } };
-      });
-    }, 1000);
-  },
+    },
 
-  setOtp: (otp) => {
-    set((state) => ({
-      otpState: { ...state.otpState, otp },
-    }));
-  },
-
-  verifyOtp: async () => {
-    const { otp } = get().otpState;
-    const type = get().registrationType;
-
-    // Dev mode: skip or accept 1234
-    if (!otp || otp === "1234") {
-      console.log("OTP verified (dev mode)");
-
-      set((state) => ({
-        otpState: { ...state.otpState, otpVerified: true },
-        formData: {
-          ...state.formData,
-          [type]: {
-            ...state.formData[type],
-            otpVerified: true,
-          },
-        },
-      }));
-
-      // Auto-move to next step
-      // get().nextStep();
-      return true;
-    }
-
-    console.log("Invalid OTP");
-    return false;
-  },
-
-  /* ---------- Submit Registration ---------- */
-  submitRegistration: async ({ fetchFn = null, url = null } = {}) => {
-    const type = get().registrationType;
-    if (!type) throw new Error("registrationType not set");
-
-    const payload = get().formData[type];
-
-    if (fetchFn && typeof fetchFn === "function") {
-      return fetchFn(payload);
-    }
-
-    // default fetch
-    const endpoint = url || `/api/register/${type}`;
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(text || "Registration failed");
-    }
-    return res.json();
-  },
+    /**
+     * @function setCreditsTimeframe
+     * @description Updates the timeframe and triggers a new data fetch.
+     * @param {string} timeframe - 'Today', 'This Week', or 'This Month'.
+     */
+    setCreditsTimeframe: (timeframe) => {
+        set({ 
+            creditsTimeframe: timeframe, 
+        });
+        // Immediately call fetchCreditData with the new timeframe to update the data
+        get().fetchCreditData(timeframe); 
+    },
 }));
-
-export default useRegistrationStore;
