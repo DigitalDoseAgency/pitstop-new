@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import DashboardSideBar from "@/components/DashboardSideBar/DashboardSideBar";
 import {
   MdDashboard,
@@ -19,8 +19,8 @@ import AdminNavbar from "@/components/AdminNavbar/AdminNavbar";
 export default function DealershipDashboardLayout({ children }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Redirect to Overview by default if no subpath
   useEffect(() => {
     if (pathname === "/Dashboard/garageDashboard") {
       router.replace("/Dashboard/garageDashboard/Overview");
@@ -80,22 +80,35 @@ export default function DealershipDashboardLayout({ children }) {
 
   return (
     <main className={style.container}>
-      <aside className={style.DashboardSideBar}>
+      <aside
+        className={`${style.DashboardSideBar} ${
+          isSidebarOpen ? style.sidebarOpen : ""
+        }`}
+      >
         <DashboardSideBar
           menuItems={menuItems}
           onLogout={() => alert("Logout clicked")}
+          isSidebarOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
         />
       </aside>
 
-      {/* Page Content */}
       <div className={style.content}>
         <nav className={style.dashboardNav}>
-          <AdminNavbar notificationPath="/Dashboard/garageDashboard/Notification" />
+          <AdminNavbar
+            notificationPath="/Dashboard/garageDashboard/Notification"
+            onMenuClick={() => setIsSidebarOpen((prev) => !prev)}
+          />
         </nav>
 
-        {/* children wrapped so navbar stays fixed at top of content area */}
         <div className={style.pageContent}>{children}</div>
       </div>
+      {isSidebarOpen && (
+        <div
+          className={style.mobileOverlay}
+          onClick={() => setIsSidebarOpen(false)}
+        ></div>
+      )}
     </main>
   );
 }

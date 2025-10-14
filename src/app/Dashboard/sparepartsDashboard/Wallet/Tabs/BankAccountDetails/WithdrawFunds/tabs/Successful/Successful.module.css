@@ -1,0 +1,112 @@
+.wrapper {
+  padding: 28px;
+  box-sizing: border-box;
+  max-width: 920px;
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  font-family: 'Poppins', sans-serif;
+}
+
+.subtitle {
+  margin: 0 0 24px 0;
+  color: #6b6b6b;
+  font-size: 14px;
+}
+
+/* center icon */
+.iconWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px 0 20px 0;
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+
+/* subtle filled circle used as background (non-animated) */
+.iconSvg {
+  position: absolute;
+  inset: 0;
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+}
+
+.bgCircle {
+  fill: rgba(247,184,43,0.08);
+  stroke: transparent;
+}
+
+/* animated SVG sits on top */
+.animSvg {
+  position: absolute;
+  inset: 0;
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+}
+
+/* message text */
+.message {
+  margin: 10px 0 22px 0;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* actions */
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 140px;
+  border: 1px solid transparent;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ghost / outline */
+.ghost {
+  background: #fff;
+  color: #222;
+  border: 1px solid #f0c24d;
+}
+
+/* primary filled */
+.primary {
+  background: linear-gradient(180deg, #f7b82b, #f2ab1d);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .wrapper { padding: 20px; }
+  .title { font-size: 18px; }
+  .iconWrap { width: 76px; height: 76px; }
+  .btn { min-width: 120px; }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .btn { width: 100%; min-width: 0; }
+}

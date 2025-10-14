@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import DashboardSideBar from "@/components/DashboardSideBar/DashboardSideBar";
 import {
   MdDashboard,
@@ -12,14 +12,16 @@ import {
   MdSettings,
   MdHelpOutline,
 } from "react-icons/md";
-import { useRouter, usePathname } from "next/navigation"; 
+import { useRouter, usePathname } from "next/navigation";
+import AdminNavbar from "@/components/AdminNavbar/AdminNavbar";
+
 import style from "./dealershipDashboard.module.css";
 
 export default function DealershipDashboardLayout({ children }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Redirect to Overview by default if no subpath
   useEffect(() => {
     if (pathname === "/Dashboard/dealershipDashboard") {
       router.replace("/Dashboard/dealershipDashboard/Overview");
@@ -79,15 +81,36 @@ export default function DealershipDashboardLayout({ children }) {
 
   return (
     <main className={style.container}>
-      <aside className={style.DashboardSideBar}>
+      <aside
+        className={`${style.DashboardSideBar} ${
+          isSidebarOpen ? style.sidebarOpen : ""
+        }`}
+      >
         <DashboardSideBar
           menuItems={menuItems}
           onLogout={() => alert("Logout clicked")}
+          isSidebarOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
         />
       </aside>
 
-      {/* Page Content */}
-      <div className={style.content}>{children}</div>
+      <div className={style.content}>
+        <nav className={style.dashboardNav}>
+          <AdminNavbar
+            notificationPath="/Dashboard/dealershipDashboard/Notification"
+            onMenuClick={() => setIsSidebarOpen((prev) => !prev)}
+          />
+        </nav>
+
+        <div className={style.pageContent}>{children}</div>
+      </div>
+
+      {isSidebarOpen && (
+        <div
+          className={style.mobileOverlay}
+          onClick={() => setIsSidebarOpen(false)}
+        ></div>
+      )}
     </main>
   );
 }
