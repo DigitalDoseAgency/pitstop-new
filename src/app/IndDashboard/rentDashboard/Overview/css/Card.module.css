@@ -1,0 +1,46 @@
+/* app/overview/component1/Card.module.css */
+
+.card {
+    background-color: white;
+    /* Uses border variable defined in OverviewPage.module.css */
+    border: 1px solid var(--border-color, #eee); 
+    border-radius: 12px;
+    padding: 20px; /* Default padding for medium/large screens */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.1s;
+    height: 100%; 
+    /* Max width is managed by the parent grid/flex container, 
+       but setting a max width here can prevent single cards from stretching too wide 
+       in a simple flex row on very large screens if the parent doesn't constrain it. */
+    max-width: 100%; 
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------------------ */
+/* RESPONSIVENESS ADDITIONS */
+/* ------------------------------------------------ */
+
+/* Small Screens (e.g., Mobile Phones, up to 600px) */
+@media (max-width: 600px) {
+    .card {
+        /* Reduce padding on mobile screens for better use of space */
+        padding: 12px;
+        /* Slightly reduce border radius on very small screens for a compact look */
+        border-radius: 10px;
+    }
+}
+
+/* Medium Screens (e.g., Tablets, 601px to 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .card {
+        /* Keep standard padding or slightly adjust */
+        padding: 16px;
+    }
+}
+
+/* Large Screens (e.g., Desktops, above 1024px) */
+/* The default .card styles handle large screens effectively. */

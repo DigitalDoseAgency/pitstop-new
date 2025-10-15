@@ -1,0 +1,143 @@
+.wrapper {
+  padding: 28px;
+  box-sizing: border-box;
+  max-width: 920px;
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.title {
+  margin: 0 0 18px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+/* grid: two cards stacked on mobile, side-by-side on desktop */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  padding: 14px;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.editBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 6px;
+  color: #777;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #f5f5f5;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.label {
+  color: #666;
+}
+
+.value {
+  color: #222;
+  font-weight: 600;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #f6f6f6;
+  font-size: 13.5px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.detailLabel {
+  color: #888;
+  min-width: 160px;
+}
+
+.detailValue {
+  color: #222;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-width: 140px;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.back {
+  background: #fff;
+  color: #222;
+  border: 1px solid #f0c24d;
+}
+
+.confirm {
+  background: linear-gradient(180deg, #f7b82b, #f2ab1d);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+}
+
+/* responsiveness */
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: 360px 1fr; /* summary narrow, details wider */
+  }
+  .detailLabel { min-width: 140px; }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 16px;
+  }
+  .detailLabel {
+    min-width: 120px;
+    font-size: 13px;
+  }
+  .btn { min-width: 0; width: 100%; }
+  .actions { flex-direction: column; gap: 10px; }
+}

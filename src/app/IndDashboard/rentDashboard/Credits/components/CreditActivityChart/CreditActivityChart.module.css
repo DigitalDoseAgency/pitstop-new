@@ -1,0 +1,90 @@
+/* src/app/Dashboard/rentDashboard/Credits/components/CreditActivityChart/CreditActivityChart.module.css */
+
+/* --- User Requested Header Styles (Assumed to be rendered by the Parent Component) --- */
+.header { 
+    /* Ensures the title and date range are on the same line, separated */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 15px; 
+    padding: 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.title { 
+    font-size: 16px; 
+    font-weight: 600; 
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.dateRange { 
+    font-size: 14px; 
+    color: #777; /* Grey text color */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Chart Specific Styles --- */
+
+.chartWrapper {
+    height: 300px; /* Chart area height */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.noData {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    font-size: 1rem;
+}
+
+/* Custom Tooltip Styling */
+.customTooltip {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tooltipLabel {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.tooltipValue {
+    font-size: 0.9rem;
+}
+
+/* Loading Overlay for Chart */
+.loadingOverlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #6D5BCD;
+    font-weight: 500;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.spinner {
+    border: 3px solid rgba(109, 91, 205, 0.2);
+    border-top: 3px solid #6D5BCD;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

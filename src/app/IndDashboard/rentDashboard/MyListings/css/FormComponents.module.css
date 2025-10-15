@@ -1,0 +1,75 @@
+/* src/app/Dashboard/rentDashboard/MyListings/FormComponents.module.css */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .formGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a5568;
+  margin-bottom: 4px;
+}
+
+.required {
+  color: #e53e3e;
+}
+
+.input, .select {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #4a5568;
+  background-color: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 100%; /* Ensure full width inside the grid column */
+}
+
+.input:focus, .select:focus {
+  outline: none;
+  border-color: #4c51bf;
+  box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.25);
+}
+
+.fileInputGroup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.uploadBtn {
+  background: none;
+  border: none;
+  color: #a0a0a0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.uploadIcon {
+  width: 20px;
+  height: 20px;
+}

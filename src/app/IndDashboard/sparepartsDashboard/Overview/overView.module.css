@@ -1,0 +1,347 @@
+.container {
+  padding: 1.5rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #222;
+}
+
+/* ===== Top Stats ===== */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.card p {
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0;
+}
+
+/* Custom Colors */
+.blue {
+  background-color: #697ace;
+}
+.yellow {
+  background-color: #dfb419;
+}
+.green {
+  background-color: #66b98b;
+}
+.red {
+  background-color: #e76440;
+}
+
+/* ===== Table (Desktop) ===== */
+.tableContainer {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.tableContainer h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eaeaea;
+  color: #606060;
+  vertical-align: middle;
+}
+
+.table th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ongoing {
+  background: rgba(102, 185, 139, 0.12);
+  color: #66b98b;
+}
+
+.pending {
+  background: rgba(223, 180, 25, 0.12);
+  color: #dfb419;
+}
+
+.completed {
+  background: rgba(105, 122, 206, 0.12);
+  color: #697ace;
+}
+
+/* ===== Mobile Cards ===== */
+.mobileList {
+  display: none;
+}
+
+.mobileCard {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.mobileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ===== Charts Section ===== */
+.chartsWrapper {
+  margin-top: 1rem;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* left wide, right narrow */
+  gap: 1rem;
+}
+
+/* Generic card for charts */
+.chartCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* header row inside chart cards */
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.chartHeader h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.selector {
+  background: rgba(0, 0, 0, 0.03);
+  padding: 6px 10px;
+  border-radius: 18px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* chart bodies */
+.chartBody {
+  width: 100%;
+  height: 180px;
+}
+
+.chartBodyPie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* legend under pie */
+.pieLegend {
+  width: 100%;
+  padding-top: 6px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.legendColor {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.legendText {
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% - 26px);
+  align-items: center;
+}
+
+.legendName {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.legendPerc {
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 700;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .chartsGrid {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableContainer {
+    display: none;
+  }
+
+  .mobileList {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card h2 {
+    font-size: 1.6rem;
+  }
+
+  .card p {
+    font-size: 0.8rem;
+  }
+
+  /* mobile: stack charts vertically */
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .chartCard {
+    padding: 0.9rem;
+  }
+
+  .chartBody,
+  .chartBodyPie {
+    height: 150px;
+  }
+}
+/* ===== Reminders & Notifications ===== */
+.reminderNotifyWrapper {
+  margin-top: 1.5rem;
+}
+
+.reminderNotifyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.reminderCard,
+.notificationCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.reminderCard h4,
+.notificationCard h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.reminderList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.reminderItem {
+  background: #f6f7fb;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #333;
+}
+
+.infoIcon {
+  color: #697ACE;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.reminderItem p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.notificationSection h5 {
+  margin-top: 0.8rem;
+  margin-bottom: 0.4rem;
+  color: #333;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.notificationSection p {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .reminderNotifyGrid {
+    grid-template-columns: 1fr;
+  }
+}
