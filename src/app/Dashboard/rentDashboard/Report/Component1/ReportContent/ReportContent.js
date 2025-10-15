@@ -10,6 +10,11 @@ import LineGraph from '../LineGraph/LineGraph';
 import BarChartComponent from '../BarChartComponent/BarChartComponent';
 import UtilGraph from '../UtilGraph/UtilGraph';
 
+// Import Export Libraries
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import * as XLSX from 'xlsx';
+
 // Import Icons
 import { 
   ChevronDown, 
@@ -27,6 +32,7 @@ import {
 } from 'lucide-react'; 
 
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { useState } from 'react';
 
 // Mapping for Lucide icons used in financial/top stats data
 const IconMap = {
@@ -145,6 +151,12 @@ export default function ReportContent() {
         error 
     } = useReportStore();
 
+    // State for export loading states
+    const [exportLoading, setExportLoading] = useState({
+        pdf: false,
+        excel: false
+    });
+
     // Destructure data for cleaner usage
     const {
         topStatsData,
@@ -168,6 +180,165 @@ export default function ReportContent() {
         return Icon ? <Icon size={20} /> : null;
     };
 
+    // PDF Export Function
+    const exportToPDF = async () => {
+        try {
+            // Get the main container element
+            const element = document.querySelector(`.${styles.reportContainer}`);
+            
+            if (!element) {
+                console.error('Report container not found');
+                return;
+            }
+
+            // Show loading state
+            setExportLoading(prev => ({ ...prev, pdf: true }));
+
+            // Create canvas from HTML element
+            const canvas = await html2canvas(element, {
+                scale: 2, // Higher quality
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+            });
+
+            // Calculate PDF dimensions
+            const imgWidth = 210; // A4 width in mm
+            const pageHeight = 297; // A4 height in mm
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            
+            let heightLeft = imgHeight;
+            let position = 0;
+
+            // Create PDF
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            
+            // Add first page
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+
+            // Add additional pages if content is too long
+            while (heightLeft >= 0) {
+                position = heightLeft - imgHeight;
+                pdf.addPage();
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+
+            // Save the PDF
+            pdf.save(`report-${currentPeriod}-${new Date().toISOString().split('T')[0]}.pdf`);
+
+        } catch (error) {
+            console.error('Error generating PDF:', error);
+            alert('Failed to generate PDF. Please try again.');
+        } finally {
+            // Restore button state
+            setExportLoading(prev => ({ ...prev, pdf: false }));
+        }
+    };
+
+    // Excel Export Function
+    const exportToExcel = () => {
+        try {
+            // Prepare data for Excel export
+            const workbook = XLSX.utils.book_new();
+            
+            // 1. Top Stats Data
+            const topStatsSheet = XLSX.utils.json_to_sheet(
+                topStatsData.map((stat, index) => ({
+                    'Metric': stat.title,
+                    'Value': stat.value,
+                    'Change': stat.change
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, topStatsSheet, 'Top Stats');
+
+            // 2. Financial Overview
+            const financialSheet = XLSX.utils.json_to_sheet(
+                financialData.map((item, index) => ({
+                    'Category': item.title,
+                    'Value': item.value,
+                    'Change': item.change,
+                    'Trend': item.isPositive ? 'Positive' : 'Negative'
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, financialSheet, 'Financial Overview');
+
+            // 3. Booking Status
+            const bookingSheet = XLSX.utils.json_to_sheet(
+                bookingStatusData.map((item, index) => ({
+                    'Status': item.name,
+                    'Count': item.value,
+                    'Percentage': `${((item.value / TOTAL_BOOKINGS) * 100).toFixed(1)}%`
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, bookingSheet, 'Booking Status');
+
+            // 4. Earnings per Vehicle
+            const earningsSheet = XLSX.utils.json_to_sheet(
+                earningsTableData.map((item, index) => ({
+                    'Vehicle': item.vehicle,
+                    'Bookings': item.bookings,
+                    'Revenue': item.revenue,
+                    'Ratings': item.ratings
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, earningsSheet, 'Earnings');
+
+            // 5. Quick Stats
+            const quickStatsSheet = XLSX.utils.json_to_sheet(
+                quickStats.map((stat, index) => ({
+                    'Metric': stat.label,
+                    'Value': stat.value
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, quickStatsSheet, 'Quick Stats');
+
+            // 6. Ratings Data
+            const ratingsSheet = XLSX.utils.json_to_sheet([
+                { 'Average Rating': ratingsSummary.average, 'Total Reviews': ratingsSummary.totalReviews },
+                ...(reportData.ratingsBreakdown || []).map((item, index) => ({
+                    'Rating': item.label,
+                    'Count': item.count,
+                    'Percentage': `${((item.count / ratingsSummary.totalReviews) * 100).toFixed(1)}%`
+                }))
+            ]);
+            XLSX.utils.book_append_sheet(workbook, ratingsSheet, 'Ratings');
+
+            // 7. Recent Reviews
+            const reviewsSheet = XLSX.utils.json_to_sheet(
+                recentReviews.map((review, index) => ({
+                    'User': review.name,
+                    'Rating': review.rating,
+                    'Review': review.review,
+                    'Time': `${review.time} ago`
+                }))
+            );
+            XLSX.utils.book_append_sheet(workbook, reviewsSheet, 'Recent Reviews');
+
+            // Generate and download Excel file
+            XLSX.writeFile(workbook, `report-${currentPeriod}-${new Date().toISOString().split('T')[0]}.xlsx`);
+
+        } catch (error) {
+            console.error('Error generating Excel:', error);
+            alert('Failed to generate Excel file. Please try again.');
+        }
+    };
+
+    // Handler functions for buttons
+    const handlePDFExport = async () => {
+        await exportToPDF();
+    };
+
+    const handleExcelExport = async () => {
+        setExportLoading(prev => ({ ...prev, excel: true }));
+        try {
+            await exportToExcel();
+        } finally {
+            setExportLoading(prev => ({ ...prev, excel: false }));
+        }
+    };
 
     if (error) {
         return <div className={styles.errorContainer}>Error: {error}</div>;
@@ -214,11 +385,28 @@ export default function ReportContent() {
                         </div>
                     </div>
                     
-                    <button className={styles.controlButton}>
-                        Export PDF <Download size={16} />
+                    {/* Updated Export Buttons */}
+                    <button 
+                        className={styles.controlButton}
+                        onClick={handlePDFExport}
+                        disabled={exportLoading.pdf}
+                    >
+                        {exportLoading.pdf ? (
+                            <>Generating PDF <Loader2 size={16} className={styles.spinner} /></>
+                        ) : (
+                            <>Export PDF <Download size={16} /></>
+                        )}
                     </button>
-                    <button className={styles.controlButton}>
-                        Export Excel <Upload size={16} />
+                    <button 
+                        className={styles.controlButton}
+                        onClick={handleExcelExport}
+                        disabled={exportLoading.excel}
+                    >
+                        {exportLoading.excel ? (
+                            <>Generating Excel <Loader2 size={16} className={styles.spinner} /></>
+                        ) : (
+                            <>Export Excel <Upload size={16} /></>
+                        )}
                     </button>
                     <button className={`${styles.controlButton} ${styles.shareButton}`}>
                         Share <Share2 size={16} />
