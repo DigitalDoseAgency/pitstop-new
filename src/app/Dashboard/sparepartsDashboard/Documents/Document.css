@@ -1,0 +1,250 @@
+/* Overall page container styling (Desktop Default) */
+.document-container {
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    max-width: 1200px;
+    height: 903px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* --- Header Section --- */
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.document-header h1 {
+    font-family: "Plus Jakarta Sans";
+    font-size: 30px;
+    font-weight: 600;
+    color: #242731;
+    margin: 0;
+}
+
+.status-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Increased gap slightly */
+}
+
+.status-buttons h1 {
+    font-family: "Plus Jakarta Sans";
+    font-weight: 600;
+    font-size: 24px;
+    color: #242731;
+    margin: 0;
+}
+
+/* Status Badge Styling (e.g., Verified) */
+.status-badge {
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 14px;
+    font-family: "Plus Jakarta Sans";
+    color: #ffffff;
+    background-color: #4ac87c;
+    white-space: nowrap; /* Prevent badge text wrap */
+}
+
+/* Upload Button Styling */
+.upload-button {
+    background-color: #f4b520;
+    color: #ffffff;
+    font-weight: 500;
+    font-family: "Plus Jakarta Sans";
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.upload-button:hover {
+    background-color: #e0a800;
+}
+
+/* --- Document Fields Grid (Desktop/Laptop Default) --- */
+.document-sections-grid {
+    display: grid;
+    /* Two columns, similar width, for laptop/desktop */
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 40px;
+}
+
+.document-section h2 {
+    font-size: 16px;
+    font-family: "Plus Jakarta Sans";
+    font-weight: 600;
+    color: #242731;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.hidden-heading {
+    /* Hidden by default, only visible on mobile */
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Input Field Structure */
+.input-field {
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    font-family: "Plus Jakarta Sans";
+    display: block;
+    font-size: 14px;
+    color: #7c7c8d;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+/* Input Box Styling */
+.document-input {
+    width: 100%;
+    font-family: 'Plus Jakarta Sans';
+    padding: 10px 12px;
+    border: 1px solid  #E9EAEC;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #5F6165;
+    box-sizing: border-box;
+    background-color:#ffffff;
+}
+
+/* Focus styling */
+.document-input:focus {
+    outline: none;
+    border-color: #888;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Grid alignment for the last two sections (Desktop/Laptop) */
+.spare-parts-left {
+    grid-column: 1 / 2;
+}
+
+.spare-parts-right {
+    grid-column: 2 / 3;
+}
+
+/* ======================================= */
+/* RESPONSIVENESS (Media Queries) */
+/* ======================================= */
+
+/* --- Tablet (Max 1024px) --- */
+@media (max-width: 1024px) {
+    .document-container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    .document-header h1 {
+        font-size: 26px;
+    }
+
+    .status-buttons h1 {
+        font-size: 20px;
+    }
+}
+
+/* --- Small Tablet / Large Phone (Max 768px) --- */
+@media (max-width: 768px) {
+    .document-sections-grid {
+        grid-template-columns: 1fr;
+        gap: 0; 
+    }
+
+    .document-section {
+        margin-bottom: 30px; 
+    }
+
+    .spare-parts-left,
+    .spare-parts-right {
+        grid-column: 1 / -1;
+    }
+    .hidden-heading {
+        visibility: visible;
+        height: auto;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+}
+
+/* --- Mobile Phone (Max 550px) --- */
+@media (max-width: 550px) {
+    .document-container {
+        padding: 15px;
+    }
+
+    .document-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .document-header h1 {
+        font-size: 20px;
+    }
+    
+    .status-buttons {
+        width: 100%;
+        justify-content: space-between; 
+    }
+
+    .status-buttons h1 {
+        font-size: 16px;
+    }
+    
+    .status-badge {
+        margin-right: -5px; /* Adjust spacing */
+    }
+
+    .upload-button {
+        width: 100%;
+        margin-top: 10px; 
+        order: 10; 
+    }
+    .status-buttons-right-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .status-buttons {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+    
+    .status-buttons h1 {
+        flex-basis: 100%;
+        font-size: 16px;
+        order: 1;
+    }
+    
+    .status-badge {
+        order: 2;
+    }
+    
+    .upload-button {
+        order: 3; 
+        flex-basis: 100%;
+        margin-top: 5px; 
+    }
+}

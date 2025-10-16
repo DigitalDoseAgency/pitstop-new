@@ -1,0 +1,1028 @@
+/* --- COLOR VARIABLES --- */
+:root {
+  --color-total-views: #dfb419;
+  --color-inquiries: #697ace;
+  --color-parts-sold: #66b98b;
+  --color-revenue: #e76440;
+}
+/* Update the existing .report-dashboard style */
+.report-dashboard {
+  width: 100%; 
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+/* --- MAIN STATS --- */
+/* Base layout: 4 boxes in a row for large screens */
+.main-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Stat box styling remains same */
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  width: 100%; /* allow grid to control width */
+  max-width: 229px; /* original width */
+  height: 165px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-box:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stat-value {
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Background colors remain same */
+.main-stats-row .stat-box:nth-child(1) { background-color: var(--color-total-views); }
+.main-stats-row .stat-box:nth-child(2) { background-color: var(--color-inquiries); }
+.main-stats-row .stat-box:nth-child(3) { background-color: var(--color-parts-sold); }
+.main-stats-row .stat-box:nth-child(4) { background-color: var(--color-revenue); }
+
+/* --- RESPONSIVE --- */
+
+/* Large laptops / smaller desktops */
+@media (max-width: 1200px) {
+  .main-stats-row {
+    grid-template-columns: repeat(2, 1fr); /* 2 boxes per row */
+    gap: 15px;
+  }
+  .stat-box {
+    max-width: 100%;
+    height: 150px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .main-stats-row {
+    grid-template-columns: 1fr; /* 1 box per row */
+    gap: 15px;
+  }
+  .stat-box {
+    max-width: 100%;
+    height: 140px;
+  }
+  .stat-value {
+    font-size: 32px;
+  }
+  .stat-label {
+    font-size: 16px;
+  }
+}
+
+/* Mobile / small screens */
+@media (max-width: 600px) {
+  .main-stats-row {
+    grid-template-columns: 1fr; /* stack vertically */
+    gap: 10px;
+  }
+  .stat-box {
+    height: 130px;
+  }
+  .stat-value {
+    font-size: 28px;
+  }
+  .stat-label {
+    font-size: 14px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 400px) {
+  .stat-box {
+    height: 120px;
+  }
+  .stat-value {
+    font-size: 24px;
+  }
+  .stat-label {
+    font-size: 13px;
+  }
+}
+
+h2 {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 600;
+  color: #4a4a4a;
+  font-size: 32px;
+}
+
+/* graph_card_container */
+.graph_card_container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.left-card,
+.right-card {
+  display: grid;
+  gap: 5px; 
+  grid-template-columns: 1fr; 
+}
+/* Left Graph  Cards */
+/* Highlight Card */
+
+.highlights-card {
+  width: 576px;
+  height: 249px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-top: 30px; /* space from top */
+  padding: 22px; /* inner padding for breathing room */
+  box-sizing: border-box;
+}
+
+.highlights-card h3 {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 600;
+  font-size: 22px;
+  color: #333333;
+  margin-top: 10px;
+  margin-bottom: 18px; /* extra space below heading */
+}
+
+.highlights-card p {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* space around the highlighted data text */
+.highlights-card .summary-text {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  padding-left: 5px;
+  font-family: " Plus Jakarta Sans";
+}
+
+.highlights-card .top-listing {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding-left: 5px;
+}
+
+.highlights-card hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 14px;
+  margin-bottom: 14px;
+} 
+/* Sales Performance Card */
+
+/* --- Card Base --- */
+.SalesPerformance-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  width: 530px;
+  margin-top: 10px;
+  height: 404px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+/* --- Header Section (Title and Toggle Buttons) --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* --- Chart Layout --- */
+.chart-container {
+  display: flex;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  padding-right: 10px;
+  min-height: 250px; /* Graph height */
+}
+
+.y-axis-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  height: calc(250px / 5); /* 6 labels, 5 segments */
+  line-height: 0;
+}
+
+.chart-area {
+  flex-grow: 1;
+  position: relative;
+  border-left: 1px solid #e5e7eb; /* Y-axis line */
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+/* Line Graph SVG */
+.line-graph {
+  width: 100%;
+  height: 250px; /* Graph height */
+}
+
+/* Highlighted Metrics Box */
+.highlight-metrics {
+  position: absolute;
+  bottom: 20px;
+  right: 50px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+  color: #f4b520;
+  text-align: right;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.revenue-value {
+  font-weight: 600;
+  color: #333;
+}
+
+/* X-Axis Labels */
+.x-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: calc(50px + 10px); /* Y-Axis width + chart padding */
+  border-top: 1px solid #e5e7eb; /* X-axis line */
+  margin-top: -1px;
+}
+
+.x-axis-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  padding-top: 5px;
+  white-space: nowrap;
+}
+/* Toggle button */
+/* --- Container Styling --- */
+/* The parent wrapper for the buttons */
+.toggle-buttons {
+  display: flex;
+  border: 1px solid #f4b52080;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Base Button Styling (Inactive State) --- */
+.toggle-button {
+  flex-grow: 1;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background-color: #ffffff;
+  color: #333333;
+  transition: all 0.2s ease;
+}
+.toggle-button:not(.active):hover {
+  background-color: #f5f5f5;
+}
+
+/* --- Active State Styling (Daily side) --- */
+.toggle-button.active {
+  background-color: #f4b520;
+  color: #ffffff;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Left button */
+.toggle-buttons .toggle-button:first-child {
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 7px;
+}
+
+/* Right button */
+.toggle-buttons .toggle-button:last-child {
+  border-top-right-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+/* Revenue By category */
+/* Card Container */
+.cardContainer {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  max-width: 450px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Header Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+.dropdown {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 14px;
+  color: #6e6e6e;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+}
+
+.dropdownIcon {
+  margin-left: 8px;
+}
+
+/* Chart Area */
+.chartArea {
+  display: flex;
+  height: 250px;
+}
+
+/* Y-Axis */
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 10px;
+  font-size: 12px;
+  color: #999;
+  text-align: right;
+  height: 100%;
+}
+
+.yAxisLabel {
+  height: 25%;
+  line-height: 1;
+  transform: translateY(50%);
+}
+/* Ryt Card */
+/* Sales By Category */
+/* Card container */
+.sales-category-card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px;
+  width: 350px;
+  height: 450px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  font-family: "Plus Jakarta Sans";
+  background-color: #ffffff;
+}
+
+.sales-card h3 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.donut-chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  position: relative;
+
+  width: 180px;
+  height: 180px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+
+  /* --- KEY CHANGE: Conic Gradient for the Segments --- */
+  background: conic-gradient(
+    /* 1. Batteries (46%)*/ #3930a8 0deg 165.6deg,
+    /* 2. Filters (25%)*/ #d29707 165.6deg 255.6deg,
+    /* 3. Tires (16%)*/ #fde8b5 255.6deg 313.2deg,
+    /* 4. Brakes (8%) */ #66b98b 313.2deg 342deg,
+    /* 5. Others (5%)*/ #dfdfdf 342deg 360deg
+  );
+}
+/* Updated center text container to create the hollow effect */
+.donut-chart-center-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* --------------------------------------------------- */
+
+  background-color: white;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.3;
+}
+.donut-chart-center-text .total-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.donut-chart-center-text .total-value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ... (category-list styles remain the same) ... */
+
+/* List of categories */
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f9f9f9; /* Subtle separator */
+}
+
+.category-item:last-child {
+  border-bottom: none; /* No border for the last item */
+}
+
+.category-name-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.category-color-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin-right: 10px;
+  /* Background color is set inline in the component to use the dynamic color code */
+}
+
+.category-name {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.category-percentage {
+  font-weight: bold;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+
+/* Bar Chart Container */
+.barChart {
+  flex-grow: 1;
+  position: relative;
+}
+
+/* Grid Lines */
+.gridLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridLine {
+  border-top: 1px dashed #eee;
+  height: 0;
+}
+
+.xAxisLine {
+  border-top: 1px solid #ddd;
+  height: 0;
+}
+
+/* Bars and X-Axis Labels Container */
+.barsContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: 25px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.barGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 35px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease-out;
+}
+
+.categoryLabel {
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+  white-space: nowrap;
+  text-align: center;
+}
+/* --- Global Container and Card Styles --- */
+/* Conversion Funnel */
+.conversion-funnel-card {
+  background-color: #ffffff;
+  width: 350px;
+  height: 300px;
+  border-radius: 8px;
+  margin-left: 15px;
+  padding: 20px;
+}
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f0f2f5; /* Light background for contrast */
+}
+.card-title {
+  font-family: "Plus Jakarta Sans";
+  font-size: 22px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 5px 0;
+}
+
+.card-subtitle {
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-weight: 500;
+  color: #8e8e8e;
+  margin: 0 0 20px 0;
+}
+
+/* --- Card 1: Conversion Funnel (Bar Chart) --- */
+.funnel-chart {
+  display: flex;
+  height: 200px; /* Chart height */
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 0.8em;
+  color: #999;
+  padding-right: 10px;
+  border-right: 1px solid #eee;
+}
+
+.y-axis span {
+  height: 20%;
+  line-height: 1;
+  transform: translateY(50%);
+}
+
+.bar-container {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 30px;
+  padding-left: 10px;
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  flex: 1;
+  min-width: 50px;
+}
+
+.funnel-bar {
+  width: 52px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #615e83;
+  white-space: nowrap;
+}
+
+/* --- Card 2: Daily Analytics --- */
+.daily-analytics-card {
+  width: 380px;
+  margin: 10px 0 0 14px;
+  height: 387px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+.legend-header {
+  display: flex;
+  margin-top: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.9em;
+  color: #555;
+  margin-right: 15px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+/* Specific Colors */
+.green {
+  background-color: #55b870; /* Clicks to Buy */
+}
+
+.blue {
+  background-color: #6877e6; /* Actual Buy */
+}
+
+.dropdown-container {
+  margin-left: auto;
+}
+
+.dropdown {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.85em;
+  cursor: pointer;
+  background-color: white;
+}
+
+.daily-chart {
+  display: flex;
+  height: 250px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.y-axis-daily {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 0.8em;
+  color: #999;
+  padding-right: 10px;
+  width: 30px;
+}
+
+.y-axis-daily span {
+  height: calc(100% / 3); /* 4 labels total, 3 spaces */
+  line-height: 1;
+  transform: translateY(50%);
+}
+
+.daily-bar-container {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 10px;
+  padding-left: 10px;
+}
+
+.daily-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  flex: 1;
+  min-width: 30px;
+}
+
+.daily-bar-group .daily-bar:not(:last-child) {
+  margin-bottom: 2px; /* Small gap between daily bars */
+}
+
+.daily-bar {
+  width: 40%;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.3s ease;
+  /* dynamic height set via inline style in JS */
+}
+
+.daily-label {
+  margin-top: 10px;
+  font-size: 0.8em;
+  color: #555;
+}
+/* Revenue Chart */
+/* --- Global Styles for the Card Container --- */
+
+.revenue-card {
+  padding: 20px;
+  margin-top: 15px;
+  background-color: #fff;
+  border-radius: 12px;
+  width: 546px;
+  height: 350px;
+  font-family: Arial, sans-serif;
+  min-height: 350px;
+}
+
+/* --- Header Styles --- */
+
+.revenue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.revenue-header h3 {
+  font-family: "Plus Jakarta Sans";
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: #333333;
+}
+
+.time-btn {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 14px;
+  color: #6e6e6e;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+  outline: none;
+  transition: background-color 0.2s;
+}
+
+.time-btn:hover {
+  background-color: #eee;
+}
+
+.dropdown-icon {
+  margin-left: 8px;
+  width: 14px;
+  height: 14px;
+  color: #6e6e6e;
+}
+
+/* --- Chart Layout --- */
+
+.chart-container {
+  display: flex;
+  height: 250px;
+}
+
+/* --- Y-Axis Styles (Labels) --- */
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 10px;
+  font-size: 12px;
+  color: #999;
+  text-align: right;
+  height: 100%;
+}
+
+.y-label {
+  height: 25%;
+  line-height: 1;
+  transform: translateY(50%);
+}
+/* --- Bars and Grid Area --- */
+
+.bars-area {
+  flex-grow: 1;
+  position: relative;
+  padding-bottom: 25px;
+}
+
+/* --- Grid Lines --- */
+
+.grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.grid-line {
+  border-top: 1px dashed #eee;
+  height: 0;
+}
+
+.x-axis-line {
+  border-top: 1px solid #ddd;
+  height: 0;
+}
+
+/* --- Bar Group and Bar Styles --- */
+
+.bars-area > .bar-group:last-child {
+  margin-right: 0;
+}
+
+.bar-group {
+  position: absolute;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: calc((100% / 6) - 10px);
+}
+
+/* Manual positioning for 6 bars to ensure even spacing */
+.bars-area > .bar-group:nth-child(2) {
+  left: calc(100% * 1 / 6);
+}
+.bars-area > .bar-group:nth-child(3) {
+  left: calc(100% * 2 / 6);
+}
+.bars-area > .bar-group:nth-child(4) {
+  left: calc(100% * 3 / 6);
+}
+.bars-area > .bar-group:nth-child(5) {
+  left: calc(100% * 4 / 6);
+}
+.bars-area > .bar-group:nth-child(6) {
+  left: calc(100% * 5 / 6);
+}
+.bars-area > .bar-group:nth-child(7) {
+  left: calc(100% * 6 / 6);
+}
+
+.bar {
+  width: 90%;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease-out;
+}
+
+.category {
+  font-family: "Plus Jakarta Sans";
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #615e83;
+  white-space: nowrap;
+  text-align: center;
+}
+
+
+
+/* Responsive Graph card */
+/* --- RESPONSIVE --- */
+
+/* Large screens / laptops */
+@media (max-width: 1400px) {
+  .graph_card_container {
+    grid-template-columns: 1fr 1fr; /* keep 2 columns */
+  }
+  .left-card,
+  .right-card {
+    grid-template-columns: 1fr; /* 1 card per row in each column */
+  }
+}
+
+/* Medium screens / tablets */
+@media (max-width: 1024px) {
+  .graph_card_container {
+    grid-template-columns: 1fr; /* stack left & right */
+  }
+  .left-card,
+  .right-card {
+    grid-template-columns: 1fr; /* 1 card per row */
+  }
+}
+
+/* Small screens / mobile */
+@media (max-width: 768px) {
+  .graph_card_container {
+    grid-template-columns: 1fr; /* stack left & right */
+    gap: 8px;
+  }
+  .left-card,
+  .right-card {
+    grid-template-columns: 1fr; /* 1 card per row */
+    gap: 8px;
+  }
+  .highlights-card,
+  .SalesPerformance-card,
+  .revenue-card,
+  .sales-category-card,
+  .conversion-funnel-card,
+  .daily-analytics-card {
+    width: 100% !important; /* full width on small screens */
+    min-width: 0;
+  }
+}
+
+/* Extra small screens / very small phones */
+@media (max-width: 480px) {
+  .graph_card_container {
+    gap: 5px;
+  }
+  .left-card,
+  .right-card {
+    gap: 5px;
+  }
+  .highlights-card,
+  .SalesPerformance-card,
+  .revenue-card,
+  .sales-category-card,
+  .conversion-funnel-card,
+  .daily-analytics-card {
+    width: 100% !important;
+    padding: 15px; /* reduce padding for tiny screens */
+  }
+}
