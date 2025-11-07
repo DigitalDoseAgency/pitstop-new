@@ -1,0 +1,162 @@
+/* ListingPerformanceChart.css */
+
+.chart-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-top: 30px; 
+    font-family: Arial, sans-serif;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-title-icon {
+    font-size: 24px;
+    color: #8a2be2; /* Blue-Violet color to match the primary line */
+}
+
+.chart-main-title {
+    font-family:'Plus Jakarta Sans';
+    font-size: 20px;
+    font-weight: 600;
+    color: #4A4A4A;
+    margin: 0;
+}
+
+.chart-subtitle {
+    font-family:'Plus Jakarta Sans';
+    font-weight:500;
+    font-size: 14px;
+    color: #65758B;
+    margin-top: 5px;
+    margin-left: 34px; 
+}
+
+/* --- Toggle Buttons Styling --- */
+.chart-toggle-buttons {
+    display: flex;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 4px;
+    gap: 5px;
+}
+
+.chart-toggle-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    user-select: none;
+}
+
+/* Active Button Style */
+.chart-toggle-btn.active {
+    background-color: #F4B520;
+    color: white;
+    border-radius:16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Chart Area Container --- */
+.chart-area-container {
+    position: relative;
+    /* Fixed height for the chart canvas */
+    height: 250px; 
+    width: 100%;
+    margin-top: 20px;
+}
+/* 📱 Mobile Devices (up to 640px) */
+@media (max-width: 640px) {
+  .chart-card {
+    padding: 15px;
+    margin-top: 20px;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .chart-title-group {
+    gap: 8px;
+  }
+
+  .chart-main-title {
+    font-size: 16px;
+  }
+
+  .chart-subtitle {
+    font-size: 12px;
+    margin-left: 28px;
+  }
+
+  .chart-toggle-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .chart-toggle-btn {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .chart-area-container {
+    height: 200px; /* smaller height for mobile */
+  }
+}
+
+/* 💻 Tablets (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .chart-card {
+    padding: 20px;
+  }
+
+  .chart-header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .chart-main-title {
+    font-size: 18px;
+  }
+
+  .chart-subtitle {
+    font-size: 13px;
+    margin-left: 30px;
+  }
+
+  .chart-toggle-btn {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+  .chart-area-container {
+    height: 230px;
+  }
+}
+
+/* 🖥️ Large Screens (1025px and up) */
+@media (min-width: 1025px) {
+  .chart-area-container {
+    height: 250px; /* your original desktop height */
+  }
+}

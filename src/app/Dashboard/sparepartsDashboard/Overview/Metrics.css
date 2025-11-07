@@ -1,0 +1,168 @@
+/* --- Metrics Container --- */
+.metrics-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22.36px; 
+  margin-top: 23px;
+  padding: 0 10px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* --- Metric Card (Pixel Perfect to Figma) --- */
+.metric-card {
+  width: 242.21px;
+  height: 212.98px;
+  padding: 14.91px;
+  border-radius: 11.18px;
+  border-width: 0.47px;
+  border-style: solid;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Icon Section --- */
+.icon-wrapper {
+  width: 33px;
+  height: 33px;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.metric-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- Text Section --- */
+.metric-value {
+  font-family:'Plus Jakarta Sans';
+  font-size: 22px;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 3px 0;
+}
+
+.metric-label {
+  font-family:'Plus Jakarta Sans';
+  font-size: 14px;
+  font-weight: 600;
+  color: #4A4A4A;
+  margin: 0 0 10px 0;
+}
+
+.metric-ranking {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.metric-description {
+  font-family:'Plus Jakarta Sans';
+  font-weight:500;
+  font-size: 12px;
+  color: #606060;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- THEME COLORS WITH MATCHING BORDER COLORS --- */
+.purple-theme {
+  background-color: #f2f3ff;
+  border-color: #4851ff;
+}
+.purple-icon-bg {
+  background-color: #dee0ff;
+}
+.purple-ranking-bg {
+  background-color: #eee9ff;
+  color: #4851ff;
+}
+
+.green-theme {
+  background-color: #eefff6;
+  border-color: #1fc16b;
+}
+.green-icon-bg {
+  background-color: #d4ffe8;
+}
+.green-ranking-bg {
+  background-color: #e8fff0;
+  color: #1fc16b;
+}
+
+.yellow-theme {
+  background-color: #fcffee;
+  border-color: #ffc334;
+}
+.yellow-icon-bg {
+  background-color: #fff5e3;
+}
+.yellow-ranking-bg {
+  background-color: #feffc2;
+  color: #ffc334;
+}
+
+.blue-theme {
+  background-color: #e3effe;
+  border-color: #0461cc;
+}
+.blue-icon-bg {
+  background-color: #cae1ff;
+}
+.blue-ranking-bg {
+  background-color: #e6f0ff;
+  color: #0461cc;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+  .metrics-container {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics-container {
+    justify-content: center;
+  }
+
+  .metric-card {
+    width: 45%;
+    max-width: 300px;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .metric-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .metric-value {
+    font-size: 1.5em;
+  }
+
+  .metric-label {
+    font-size: 0.9em;
+  }
+}

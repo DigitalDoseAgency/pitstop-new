@@ -1,0 +1,556 @@
+/* Main container */
+.dashboard-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #f9fafb;
+  margin-left:-30px;
+  font-family: "Plus Jakarta Sans";
+  overflow-x:hidden;
+}
+
+/* Left: Top Performing Listings */
+.top-performing {
+  width: 564px;
+  height: 609px;
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+.heading .icon {
+  margin-top: 2px;
+}
+
+.top-performing p {
+  font-family: "Plus Jakarta Sans";
+  font-size: 14px;
+  color: #65758b;
+}
+
+/* Listing cards */
+.listing-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+}
+
+.listing-img {
+  width: 80px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.listing-details {
+  flex: 1;
+}
+
+.listing-details h4 {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 600;
+  margin: 0;
+  font-size: 14px;
+  color: #4a4a4a;
+}
+
+.listing-details p {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.listing-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #65758b;
+  white-space: nowrap;
+}
+
+.listing-stats .dot {
+  color: #c0c6d1;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.listing-stats .impression {
+  font-size: 13.08px;
+  color: #606060;
+  font-weight: 500;
+}
+
+.status-btn {
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Right: Promotion Impact */
+.promotion-impact {
+  width:564px;
+  height:630px;
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+/* Promotion Impact heading section */
+.promotion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+/* Heading with icon + text aligned */
+.promotion-text h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between icon and text */
+  font-size: 20px;
+  font-weight: 600;
+  color: #4A4A4A;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  margin: 0;
+}
+
+/* Subtitle */
+.promotion-text p {
+  font-size: 14px;
+  font-weight:400;
+  color: #65758B;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  margin: 0;
+}
+
+/* Green arrow icon tweak */
+.promotion-text .icon {
+  background-color: #e8f9f0;
+  border-radius: 6px;
+  padding: 4px;
+}
+.promotion-impact h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color:#4A4A4A;
+}
+.promotion-impact p{
+  font-family:'Plus Jakarta Sans';
+  font-weight:400;
+  font-size:14px;
+  color:#65758B;
+}
+.promotion-box {
+  background: #FFF9EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  position: relative;
+}
+
+/* Header layout: text left, arrow right */
+.promo-header {
+  display: flex;
+  background:#FFF9EB;
+  padding: 10px;
+  justify-content: space-between;
+  align-items: start;
+}
+
+/* Left text content */
+.promo-header h4 {
+  font-size: 14px;
+  font-weight:600;
+  font-size:20px;
+  color: #4A4A4A;
+  margin-bottom: 6px;
+}
+
+.promo-header h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4A4A4A;
+  margin: 0;
+}
+
+.promo-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #D57B2A;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.promo-text p{
+  font-weight:400;
+  font-size:12px;
+  color:#F4B520;
+}
+
+/* Right-side arrow */
+.promo-direct {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 30%;
+  width: 40px;
+  height: 27px;
+  flex-shrink: 0;
+}
+/* Hover animation */
+.promo-direct:hover {
+  background: rgba(255, 177, 109, 0.15);
+  transform: scale(1.05);
+}
+
+/* 🔹 Add shadow specifically to the icon inside promo-direct */
+.promo-direct .icon {
+  filter: drop-shadow(0 2px 3px rgba(255, 140, 0, 0.35));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Optional hover enhancement for icon */
+.promo-direct:hover .icon {
+  filter: drop-shadow(0 3px 5px rgba(255, 140, 0, 0.6));
+  transform: translateX(2px);
+}
+.promo-direct .icon {
+  transform: rotate(10deg); /* optional: makes arrow look dynamic */
+}
+
+/* ROI Summary Container */
+.roi-summary {
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Title */
+.roi-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.roi-title h4{
+font-size:12px;
+color:#000000;
+}
+
+/* ROI Item Layout */
+.roi-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Label with icon */
+.roi-item p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* Progress Bar Container */
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: #f0f2f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Progress Bar Colors */
+.progress-bar {
+  height: 8px;
+  border-radius: 10px;
+  transition: width 0.4s ease-in-out;
+}
+
+.progress-bar.yellow {
+  background: linear-gradient(90deg, #ffe082, #ffca28);
+}
+
+.progress-bar.orange {
+  background: linear-gradient(90deg, #ffb74d, #fb8c00);
+}
+
+.progress-bar.green {
+  background: linear-gradient(90deg, #81c784, #4caf50);
+}
+
+/* ROI Value (right side) */
+.roi-value {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 14px;
+  color: #2f2f2f;
+  font-weight: 600;
+}
+
+/* Icon Style */
+.roi-summary .icon {
+  background: #f5f8ff;
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.roi-footer {
+  width: 450px;
+  height: 80px;
+  display: flex;
+  background: #ecfdf5;
+  border-radius:16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -40px;
+  padding: 0 20px;
+}
+
+.roi-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.roi-info h2 {
+  margin: 2px 0 0 0;
+  color: #16a34a;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.revenue {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.location-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.location-text {
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Responsive */
+/* ✅ Responsive Design */
+
+/* For medium screens: Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .dashboard-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    margin-left: 0;
+    overflow-x: hidden; /* remove horizontal scroll */
+  }
+
+  .top-performing,
+  .promotion-impact {
+    width: 90%;
+    height: auto;
+  }
+
+  .heading h2,
+  .promotion-text h1 {
+    font-size: 18px;
+  }
+
+  .promotion-text p,
+  .top-performing p {
+    font-size: 13px;
+  }
+
+  .listing-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.8rem;
+  }
+
+  .listing-img {
+    width: 70px;
+    height: 55px;
+  }
+
+  .promo-header h2 {
+    font-size: 24px;
+  }
+
+  .roi-footer {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* For small screens: Mobiles (max-width: 600px) */
+@media (max-width: 600px) {
+  .dashboard-container {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+    margin-left: 0;
+    overflow-x: hidden; /* remove horizontal scroll */
+  }
+
+  .top-performing,
+  .promotion-impact {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+  }
+
+  .heading {
+    font-size: 18px;
+  }
+
+  .top-performing p,
+  .promotion-text p {
+    font-size: 12px;
+  }
+
+  .listing-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .listing-img {
+    width: 100%;
+    height: 150px;
+  }
+
+  .listing-details h4 {
+    font-size: 13px;
+  }
+
+  .listing-stats {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .status-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    padding: 6px 0;
+  }
+
+  .promotion-text h1 {
+    font-size: 18px;
+  }
+
+  .promo-header h2 {
+    font-size: 22px;
+  }
+
+  .promo-header h4 {
+    font-size: 16px;
+  }
+
+  .promo-text {
+    font-size: 12px;
+  }
+
+  .roi-summary {
+    padding: 15px;
+  }
+
+  .roi-item p {
+    font-size: 13px;
+  }
+
+  .roi-value {
+    font-size: 13px;
+  }
+
+  .roi-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+  }
+
+  .roi-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .roi-info p,
+  .revenue {
+    font-size: 0.85rem;
+  }
+}
+
+/* For ultra-small screens (max-width: 400px) */
+@media (max-width: 400px) {
+  .heading {
+    font-size: 16px;
+  }
+
+  .promotion-text h1 {
+    font-size: 16px;
+  }
+
+  .promo-header h2 {
+    font-size: 20px;
+  }
+
+  .promo-header h4 {
+    font-size: 14px;
+  }
+
+  .listing-img {
+    height: 130px;
+  }
+
+  .roi-footer {
+    gap: 6px;
+  }
+
+  .dashboard-container {
+    overflow-x: hidden; /* ensure no scroll */
+  }
+}

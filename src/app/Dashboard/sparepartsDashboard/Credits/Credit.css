@@ -1,0 +1,541 @@
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px; 
+  margin-top: 20px;
+  align-items: stretch; /* Ensures both cards align nicely */
+}
+
+
+/* Credit Card Available */
+.credits-card-Available{
+background: linear-gradient(135deg, #2B6199, #91C7FF);
+  border-radius: 12px;
+  padding: 24px 28px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  width: 490px;
+  height: 224px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+.credits-info .icon {
+  background: rgba(255, 255, 255, 0.2); /* transparent white overlay */
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.credits-info .info p {
+  font-size: 14px;
+  color: #e0e8ff;
+  margin: 0;            /* removes default top/bottom spacing */
+  line-height: 1.1;     /* tightens text spacing */
+}
+
+.credits-info .info h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 2px 0 0 0;    /* small controlled gap above */
+  line-height: 1.2;     /* keeps it compact */
+}
+
+.credits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.credit-text p {
+  font-size: 13px;
+  color: #e0e8ff;
+  margin: 0;
+}
+
+.credit-text h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.active {
+  background-color: #2B6199;
+  border: none;
+  width: 75px;
+  height: 31px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 5px 16px;
+  cursor: default;
+}
+.credit-section{
+display: flex;
+gap:150px;
+}
+.credit-info-section {
+  margin-top: 20px;
+}
+
+.credits-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.credits-info .icon{
+
+}
+/* Balance Card */
+.balance-card{
+background-color:#FFFFFF;
+width: 460px;
+height:240px;
+border-radius: 12px;
+padding: 20px;
+}
+
+/* Credit Balance heading */
+.balance-card h3 {
+  font-size: 20px;
+  font-family:'Plus Jakarta Sans';
+  font-weight: 500;
+  color: #4A4A4A;
+  margin-top: 0;
+}
+.balance-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px; 
+}
+.balance-info p {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4A4A4A; 
+  margin: 0;
+}
+.green-text {
+  color: #1abc9c; 
+}
+.orange-text {
+  color: #f39c12; 
+}
+.balance-info h2 {
+  font-size: 24px;
+  font-weight: 600; 
+  margin: 0;
+}
+.balance-info:first-child h2 {
+    color: #1abc9c; 
+}
+
+.balance-info:nth-child(2) h2 {
+    color: #f39c12; 
+}
+
+/* Progress Bar Container */
+.progress-bar {
+  background-color: #e0e0e0; 
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden; 
+  margin: 15px 0 8px 0; 
+}
+
+/* Progress Fill (the orange part) */
+.progress-fill {
+  background-color: #F4B520; 
+  height: 100%;
+  transition: width 0.4s ease-in-out;
+}
+.progress-text {
+  font-size: 12px;
+  color: #4A4A4A;
+  text-align: right;
+  margin: 0;
+  padding: 0 4px;
+}
+/* Purchase Section */
+.purchase-section {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5; 
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Plus Jakarta Sans';
+    width: 500px;
+    height: 271px;
+}
+
+/* Heading for "Purchase Extra Credits" */
+.purchase-section h3 {
+  font-family:'Plus Jakarta Sans';
+    display: flex;
+    align-items: center;
+    color: #4A4A4A; /* A clear, vibrant green */
+    font-size: 20px; /* Slightly smaller than 'h3' default for modern UI */
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Sub-text under the heading */
+.purchase-section p {
+  font-family:'Plus Jakarta Sans';
+    color: #65758B; /* Darker gray for better contrast */
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+/* Container for credit options */
+.purchase-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Base style for each credit box (This will be the main white card) */
+.credit-box {
+    flex: 1;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    /* Use padding to define the box size, making space for the text */
+    padding: 30px 10px; /* Vertical padding adjusted to center the text */
+    
+    /* Subtle shadow visible on the unselected cards */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E5E5E5;
+    background-color: #FFFFFF; /* All boxes are white by default */
+}
+
+/* Decorative corner shape for ALL credit boxes */
+.credit-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px; /* Size of the square before the cut */
+    height: 50px;
+    /* This creates the quarter-circle/rounded shape at the corner */
+    background-color: #FFCC80; /* Light orange color from the image */
+    border-radius: 0 0 100% 0; /* Only round the bottom-right corner of the 'before' element */
+    opacity: 0.8;
+}
+
+/* Styling the Credit Amounts (e.g., 100, 300, 500) */
+.credit-box {
+    color: #333333; /* Dark text for the number */
+    font-size: 24px;
+    font-weight: 700; /* Bold */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.credit-box {
+    line-height: 1.2; /* Tighter line-height */
+}
+.credit-box::after { /* Using after for the word 'Credits' as in the image */
+    content: "Credits";
+    display: block;
+    color: #888888;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+    margin-top: -5px; /* Pull it closer to the number */
+}
+
+/* --- Popular (300) Credit Box Specific Styling --- */
+.credit-box.popular {
+    /* This box is the main yellow/gold color */
+    background-color: #FFB300;
+    border: 1px solid #FFB300;
+    color: #FFFFFF; /* White text for the number */
+    transform: scale(1.05); /* Slightly bigger as in the image */
+    
+    /* More pronounced shadow for the popular item */
+    box-shadow: 0 10px 20px rgba(255, 179, 0, 0.4);
+    z-index: 5; /* Bring it forward */
+}
+
+/* Override for the 'Credits' text in the popular box */
+.credit-box.popular::after {
+    color: rgba(255, 255, 255, 0.9); /* Lighter white for the 'Credits' text */
+    font-weight: 400;
+}
+
+/* The small "Popular" label above the box */
+.credit-box.popular::before {
+    /* Use the existing before for the POPULAR badge (not the corner shape) */
+    content: "Popular";
+    position: absolute;
+    top: 0; /* Aligned with the top edge */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center horizontally and lift half its height */
+    
+    background-color: #4CAF50; /* Green label background */
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px; /* Pill shape */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    /* Reset the corner shape properties used on default boxes */
+    width: auto;
+    height: auto;
+    border-radius: 20px;
+    opacity: 1;
+}
+
+/* Hover effects */
+.credit-box:hover:not(.popular) {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.credit-box.popular:hover {
+    transform: scale(1.07) translateY(-3px); /* Slightly more aggressive hover on popular */
+}
+/* Plane Section */
+/* -------------------- PLAN SECTION -------------------- */
+:root {
+  --active-green: #00c26d;
+  --hover-gray: #f7f9fb;
+}
+
+/* -------------------- PLAN SECTION -------------------- */
+.plan-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
+  width: 450px;
+  height: 271px;
+}
+
+.plan-section h3 {
+  font-family:'Plus Jakarta Sans';
+  font-size: 20px;
+  font-weight: 600;
+  color: #4A4A4A;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.plan-section p {
+  color: #707070;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.plan-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* -------------------- PLAN BOX -------------------- */
+.plan-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.plan-box span {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1b1b1b;
+}
+
+.plan-box .plan-credits {
+  color: #707070;
+  font-weight: 500;
+}
+
+/* -------------------- ACTIVE PLAN -------------------- */
+.active-plan {
+  border: 1.5px solid var(--active-green);
+  background: rgba(0, 194, 109, 0.03);
+}
+
+.active-plan span {
+  color: var(--active-green);
+}
+
+/* -------------------- HOVER EFFECT -------------------- */
+.plan-box:hover {
+  background-color: var(--hover-gray);
+  transform: scale(1.01);
+}
+
+/* -------------------- RESPONSIVENESS -------------------- */
+
+/* ✅ Medium screens (tablets: 768px–1024px) */
+@media (max-width: 1024px) {
+  .credits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .credits-card-Available,
+  .balance-card,
+  .purchase-section,
+  .plan-section {
+    width: 100%;
+    height: auto;
+  }
+
+  .credit-section {
+    gap: 80px;
+  }
+
+  .credits-info .info h2 {
+    font-size: 18px;
+  }
+
+  .purchase-options {
+    gap: 10px;
+  }
+
+  .plan-section {
+    padding: 20px;
+  }
+}
+
+/* ✅ Small screens (phones: 481px–767px) */
+@media (max-width: 767px) {
+  .credits-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .credits-container {
+    padding: 10px;
+  }
+
+  .credits-title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .credits-subtitle {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .credits-card-Available,
+  .balance-card,
+  .purchase-section,
+  .plan-section {
+    width: 100%;
+    height: auto;
+    padding: 18px;
+  }
+
+  .credit-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .credits-info .icon {
+    padding: 8px;
+  }
+
+  .credits-info .info h2 {
+    font-size: 18px;
+  }
+
+  .purchase-options {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .credit-box {
+    width: 80%;
+  }
+
+  .plan-options {
+    gap: 8px;
+  }
+
+  .plan-box {
+    padding: 12px 16px;
+  }
+}
+
+/* ✅ Extra small screens (below 480px) */
+@media (max-width: 480px) {
+  .credits-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .credits-title {
+    font-size: 20px;
+  }
+
+  .credits-subtitle {
+    font-size: 13px;
+  }
+
+  .credits-card-Available,
+  .balance-card,
+  .purchase-section,
+  .plan-section {
+    padding: 16px;
+  }
+
+  .credit-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .credit-box {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .plan-box span {
+    font-size: 14px;
+  }
+
+  .progress-bar {
+    height: 10px;
+  }
+
+  .progress-text {
+    font-size: 11px;
+  }
+}
+
+/* ✅ Very large screens (above 1440px) - keep layout consistent */
+@media (min-width: 1440px) {
+  .credits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .credits-card-Available,
+  .balance-card,
+  .purchase-section,
+  .plan-section {
+    width: 90%;
+  }
+}
+

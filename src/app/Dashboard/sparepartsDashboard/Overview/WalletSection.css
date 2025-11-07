@@ -1,0 +1,204 @@
+.wallet-container {
+  background-color: #ffffff;
+  border: 1px solid #e0eeeb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  max-width: 1000px; /* Constrain width to look more like the card in the image */
+  height: auto;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.wallet-left-only {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.wallet-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 0;
+  margin-bottom: 25px;
+}
+
+.wallet-left {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wallet-icon {
+  background-color: #dffddb;
+  border-radius: 9px;
+  padding: 7px;
+  margin-right: 12px;
+  display: flex;
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  align-items: center;
+}
+
+.wallet-title {
+  font-family: "Plus Jakarta Sans";
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.wallet-subtitle {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 500;
+  font-size: 18px;
+  color: #606060;
+  margin: 0;
+  margin-top: 2px;
+}
+
+.wallet-right {
+  text-align: left;
+}
+
+.wallet-amount {
+  font-family: "Plus Jakarta Sans";
+  font-size: 40px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.wallet-growth {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.wallet-growth.positive {
+  color: #28a745;
+}
+
+.wallet-growth.negative {
+  color: #dc3545;
+}
+
+.growth-arrow {
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+}
+
+/* --- Buttons Section --- */
+/* Make all icons gray by default */
+.wallet-btn .btn-icon {
+  filter: brightness(0) saturate(100%) invert(40%) sepia(5%) saturate(200%) hue-rotate(180deg) brightness(90%);
+  transition: filter 0.2s ease;
+}
+
+/* When button is active, make the icon white */
+.wallet-btn.active-btn .btn-icon {
+  filter: brightness(0) invert(1);
+}
+
+.wallet-buttons {
+   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* auto-fit for responsiveness */
+  gap: 16px; /* space between buttons */
+  width: 100%;
+  margin-top: 16px;
+  box-sizing: border-box;
+}
+
+.wallet-btn {
+  display: flex;
+  width: 323px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  flex-grow: 0;
+  white-space: nowrap;
+}
+
+.secondary-btn {
+  background-color: #ffffff;
+  color: #555;
+  border: 1px solid #e0e0e0;
+}
+
+.primary-btn {
+  background-color: #1FC16B;
+  color: #ffffff;
+  border: 1px solid #1FC16B;
+}
+
+.active-btn {
+  background-color: #1FC16B !important;
+  color: #fff !important;
+  border: 1px solid #1FC16B !important;
+}
+.active-btn,.btn-icon{
+color:#fff;       
+}
+.primary-btn:hover {
+  background-color: #1FC16B;
+}
+
+.secondary-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #c0c0c0;
+}
+
+.btn-icon {
+  margin-right: 8px;
+}
+/* --- RESPONSIVE DESIGN --- */
+/* --- Responsive Adjustments --- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .wallet-btn {
+    font-size: 14px;
+    height: 56px;
+  }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+  .wallet-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .wallet-btn {
+    font-size: 14px;
+    height: 52px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .wallet-buttons {
+    grid-template-columns: 1fr; /* One button per row */
+    gap: 12px;
+  }
+
+  .wallet-btn {
+    font-size: 13.5px;
+    height: 50px;
+  }
+}

@@ -1,0 +1,231 @@
+/* General Container */
+.listing-popup-container {
+  max-width: 518px; /* Figma Width */
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+/* --- Header Section --- */
+.listing-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.listing-popup-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.filter-group {
+    display: flex;
+}
+
+.filter-group .filter-button {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+.filter-group .primary-filter {
+    background-color: #f0f0f0;
+}
+
+/* --- Tabs Section --- */
+.listing-popup-tabs {
+  display: flex;
+  gap: 15px; 
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+  overflow-x: auto;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  font-size: 13px;
+  padding: 5px 0;
+  cursor: pointer;
+  color: #888;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tab-button.active {
+  color: #333; /* Darker than default */
+  font-weight: 600;
+}
+
+.tab-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; /* Align with the border line */
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #333; /* Match the dark tab color */
+}
+
+/* --- Listing Card --- */
+.listing-card {
+  width:360px;
+  height:437px;
+  border-radius:8px;
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.listing-card:last-child {
+  border-bottom: none;
+}
+
+.listing-image {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.listing-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; 
+}
+
+/* Title and Meta Row */
+.listing-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.listing-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-right: auto;
+  margin-left: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-meta-right {
+    display: flex;
+    gap: 10px; 
+    font-size: 12px;
+    color: #666;
+    flex-shrink: 0;
+}
+
+.listing-score, .listing-id {
+    font-weight: 400;
+}
+
+/* Stats and Tags Row */
+.listing-stats-row {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #777;
+  gap: 8px; 
+}
+
+.listing-stats b {
+    font-weight: 600;
+    color: #333;
+}
+
+/* --- Status and Tag Badges --- */
+.status-badge {
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Main Status Colors (Left side) */
+.status-active { background-color: #28a745; }
+.status-pending { background-color: #ffc107; color: #333; }
+.status-sold-main { background-color: #dc3545; }
+.status-expired { background-color: #6c757d; }
+
+/* Secondary Tags (Right side) */
+.tag-badge {
+    padding: 1px 6px;
+    border-radius: 4px; /* Square edges for these tags as in image */
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.tag-premium {
+    color: #007bff;
+    background-color: #e9f5ff;
+}
+
+.tag-spotlight {
+    color: #ffc107;
+    background-color: #fff3cd;
+}
+
+.tag-sold { /* The 'Sold' tag appearing on a Pending item */
+    color: #dc3545;
+    background-color: #f8d7da;
+}
+
+
+/* --- Action Buttons --- */
+.listing-actions {
+  display: flex;
+  gap: 8px; 
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.action-button {
+  background: none;
+  border: none;
+  color: #007bff;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+/* Highlighted Actions (Edit, Renew) */
+.action-primary {
+    font-weight: bold;
+}
+
+.action-secondary {
+    color: #777; /* Promote/Delete are secondary colors */
+}
+
+.action-button:hover {
+  background-color: #f1f8ff;
+}
