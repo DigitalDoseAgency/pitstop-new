@@ -1,20 +1,67 @@
 "use client";
 import React, { useState, useMemo, useCallback } from "react";
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
+import { useSpareDashboardStore } from "../../../../store/useSpareDashboardStore.js";
 import "./Overview.css";
 
-// --- CARD DATA (Clouds from public folder) ---
+/* -------------------- CARD DATA -------------------- */
 const cardData = [
-  { id: 1, title: "Credits Spent", iconUrl: "/SpareAssets/Leads1.png", cloudUrl: "/SpareAssets/SkyCloud.png", colorClass: "card-1" },
-  { id: 2, title: "Published Listings", iconUrl: "/SpareAssets/PublishedListings.png", cloudUrl: "/SpareAssets/OrCloud.png", colorClass: "card-2" },
-  { id: 3, title: "Live Listings", iconUrl: "/SpareAssets/LiveListings.png", colorClass: "card-3" },
-  { id: 4, title: "Leads per Listing", iconUrl: "/SpareAssets/LiveListings.png", cloudUrl: "/SpareAssets/BrownC.png", colorClass: "card-4" },
-  { id: 5, title: "Leads per Listing", iconUrl: "/SpareAssets/Leads.png", cloudUrl: "/SpareAssets/BrownC.png", colorClass: "card-5" },
-  { id: 6, title: "Listings Clicks", iconUrl: "/SpareAssets/clicks.png", cloudUrl: "/SpareAssets/SkyCloud.png", colorClass: "card-6" },
-  { id: 7, title: "Leads", iconUrl: "/SpareAssets/Leads.png", cloudUrl: "/SpareAssets/OrCloud.png", colorClass: "card-7" },
+  {
+    id: 1,
+    title: "Credits Spent",
+    iconUrl: "/SpareAssets/Leads1.png",
+    cloudUrl: "/SpareAssets/SkyCloud.png",
+    colorClass: "card-1",
+  },
+  {
+    id: 2,
+    title: "Published Listings",
+    iconUrl: "/SpareAssets/PublishedListings.png",
+    cloudUrl: "/SpareAssets/OrCloud.png",
+    colorClass: "card-2",
+  },
+  {
+    id: 3,
+    title: "Live Listings",
+    iconUrl: "/SpareAssets/LiveListings.png",
+    colorClass: "card-3",
+  },
+  {
+    id: 4,
+    title: "Leads per Listing",
+    iconUrl: "/SpareAssets/LiveListings.png",
+    cloudUrl: "/SpareAssets/BrownC.png",
+    colorClass: "card-4",
+  },
+  {
+    id: 5,
+    title: "Leads per Listing",
+    iconUrl: "/SpareAssets/Leads.png",
+    cloudUrl: "/SpareAssets/BrownC.png",
+    colorClass: "card-5",
+  },
+  {
+    id: 6,
+    title: "Listings Clicks",
+    iconUrl: "/SpareAssets/clicks.png",
+    cloudUrl: "/SpareAssets/SkyCloud.png",
+    colorClass: "card-6",
+  },
+  {
+    id: 7,
+    title: "Leads",
+    iconUrl: "/SpareAssets/Leads.png",
+    cloudUrl: "/SpareAssets/OrCloud.png",
+    colorClass: "card-7",
+  },
 ];
 
-// --- METRIC DATA (safe length) ---
+/* -------------------- METRIC DATA -------------------- */
 const periodData = {
   Today: [
     { value: 125, change: 1.2, isPositive: true },
@@ -45,8 +92,16 @@ const periodData = {
   ],
 };
 
-// --- Calendar Component ---
-const Calendar = ({ isOpen, onClose, currentViewDate, setCurrentViewDate }) => {
+/* -------------------- CALENDAR COMPONENT -------------------- */
+const Calendar = ({
+  isOpen,
+  onClose,
+  currentViewDate,
+  setCurrentViewDate,
+}) => {
+  // Prevent rendering if closed
+  if (!isOpen) return null;
+
   const calendarDays = useMemo(() => {
     const year = currentViewDate.getFullYear();
     const month = currentViewDate.getMonth();
@@ -55,35 +110,50 @@ const Calendar = ({ isOpen, onClose, currentViewDate, setCurrentViewDate }) => {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const startingDayOfWeek = firstDayOfMonth.getDay();
 
-    for (let i = 0; i < startingDayOfWeek; i++) days.push(<div key={`empty-${i}`}></div>);
+    // empty slots before first day
+    for (let i = 0; i < startingDayOfWeek; i++) {
+      days.push(<div key={`empty-${i}`} />);
+    }
 
     const today = new Date().toDateString();
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(year, month, day);
       const isToday = today === date.toDateString();
       const dayClass = isToday ? "calendar-day today" : "calendar-day";
-      days.push(<div key={day} className={dayClass}>{day}</div>);
+      days.push(
+        <div key={day} className={dayClass}>
+          {day}
+        </div>
+      );
     }
     return days;
   }, [currentViewDate]);
 
-  const monthYearText = currentViewDate.toLocaleString("default", { month: "long", year: "numeric" });
+  const monthYearText = currentViewDate.toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  });
 
-  const navigateMonth = useCallback((dir) => {
-    const newDate = new Date(currentViewDate.getTime());
-    newDate.setMonth(currentViewDate.getMonth() + dir);
-    setCurrentViewDate(newDate);
-  }, [currentViewDate, setCurrentViewDate]);
-
-  if (!isOpen) return null;
+  const navigateMonth = useCallback(
+    (dir) => {
+      const newDate = new Date(currentViewDate.getTime());
+      newDate.setMonth(currentViewDate.getMonth() + dir);
+      setCurrentViewDate(newDate);
+    },
+    [currentViewDate, setCurrentViewDate]
+  );
 
   return (
     <div className="calendar-overlay" onClick={onClose}>
       <div className="calendar-modal" onClick={(e) => e.stopPropagation()}>
         <div className="calendar-header">
-          <button onClick={() => navigateMonth(-1)}><ChevronLeft /></button>
+          <button onClick={() => navigateMonth(-1)}>
+            <ChevronLeft />
+          </button>
           <h3>{monthYearText}</h3>
-          <button onClick={() => navigateMonth(1)}><ChevronRight /></button>
+          <button onClick={() => navigateMonth(1)}>
+            <ChevronRight />
+          </button>
         </div>
         <div className="calendar-weekdays">
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
@@ -101,8 +171,11 @@ const Calendar = ({ isOpen, onClose, currentViewDate, setCurrentViewDate }) => {
   );
 };
 
-// --- Dashboard Card Component ---
-const DashboardCard = ({ data = { value: 0, change: 0, isPositive: true }, card }) => {
+/* -------------------- DASHBOARD CARD -------------------- */
+const DashboardCard = ({
+  data = { value: 0, change: 0, isPositive: true },
+  card,
+}) => {
   const arrowIcon = data.isPositive
     ? "/SpareAssets/ArrowRiseO.png"
     : "/SpareAssets/ArrowRiseO.png";
@@ -111,7 +184,9 @@ const DashboardCard = ({ data = { value: 0, change: 0, isPositive: true }, card 
 
   return (
     <div className={`card ${card.colorClass}`}>
-      {card.cloudUrl && <img src={card.cloudUrl} alt="cloud" className="cloud-img" />}
+      {card.cloudUrl && (
+        <img src={card.cloudUrl} alt="cloud" className="cloud-img" />
+      )}
       <div className="card-header">
         <p>{card.title}</p>
         <div className="icon-circle">
@@ -121,18 +196,23 @@ const DashboardCard = ({ data = { value: 0, change: 0, isPositive: true }, card 
       <div className="card-value">{data.value.toLocaleString()}</div>
       <div className={`card-change ${textClass}`}>
         <img src={arrowIcon} alt="change-arrow" className="arrow-icon" />
-        {data.change}%
-        <span style={{ opacity: 0.7 }}> vs last period</span>
+        {data.change}% <span style={{ opacity: 0.7 }}>vs last period</span>
       </div>
     </div>
   );
 };
 
-// --- Main Component ---
+/* -------------------- MAIN COMPONENT -------------------- */
 const Overview = () => {
-  const [currentPeriod, setCurrentPeriod] = useState("This Month");
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const [calendarViewDate, setCalendarViewDate] = useState(new Date());
+  const {
+    currentPeriod,
+    setCurrentPeriod,
+    isCalendarOpen,
+    openCalendar,
+    closeCalendar,
+    calendarViewDate,
+    setCalendarViewDate,
+  } = useSpareDashboardStore();
 
   const metrics = useMemo(
     () => periodData[currentPeriod] || periodData["This Month"],
@@ -155,10 +235,7 @@ const Overview = () => {
               </button>
             ))}
           </div>
-          <button
-            className="calendar-button"
-            onClick={() => setIsCalendarOpen(true)}
-          >
+          <button className="calendar-button" onClick={openCalendar}>
             <CalendarIcon />
           </button>
         </div>
@@ -176,7 +253,7 @@ const Overview = () => {
 
       <Calendar
         isOpen={isCalendarOpen}
-        onClose={() => setIsCalendarOpen(false)}
+        onClose={closeCalendar}
         currentViewDate={calendarViewDate}
         setCurrentViewDate={setCalendarViewDate}
       />

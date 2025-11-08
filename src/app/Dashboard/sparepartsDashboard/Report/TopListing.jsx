@@ -2,62 +2,14 @@
 import React from "react";
 import "./TopListing.css";
 import Image from "next/image";
+import { useSpareDashboardStore } from "../../../../store/useSpareDashboardStore.js";
 
 const TopListing = () => {
-  const listings = [
-    {
-      id: 1,
-      title: "Toyota Corolla - 2018",
-      location: "Dubai",
-      price: "AED 8.5L",
-      type: "Premium",
-      impressions: "2,430",
-      clicks: "89",
-      leads: "12",
-      status: "Active",
-      image: "/SpareAssets/smallcar.png",
-    },
-    {
-      id: 2,
-      title: "Honda Civic - 2020",
-      location: "Abu Dhabi",
-      price: "AED 9.2L",
-      type: "Standard",
-      impressions: "1,980",
-      clicks: "76",
-      leads: "9",
-      status: "Active",
-      image: "/SpareAssets/smallcar.png",
-    },
-    {
-      id: 3,
-      title: "Hyundai Elantra - 2019",
-      location: "Sharjah",
-      price: "AED 7.8L",
-      type: "Basic",
-      impressions: "1,550",
-      clicks: "54",
-      leads: "7",
-      status: "Inactive",
-      image: "/SpareAssets/smallcar.png",
-    },
-    {
-      id: 4,
-      title: "Nissan Altima - 2021",
-      location: "Dubai",
-      price: "AED 10.2L",
-      type: "Premium",
-      impressions: "2,780",
-      clicks: "102",
-      leads: "14",
-      status: "Active",
-      image: "/SpareAssets/smallcar.png",
-    },
-  ];
+  const { listings, promotionData } = useSpareDashboardStore();
 
   return (
     <div className="dashboard-container">
-      {/* Left section */}
+      {/* --- Left Section (Top Performing Listings) --- */}
       <div className="top-performing">
         <h3 className="heading">
           <Image
@@ -114,7 +66,7 @@ const TopListing = () => {
         ))}
       </div>
 
-      {/* Right section */}
+      {/* --- Right Section (Promotion Impact) --- */}
       <div className="promotion-impact">
         <div className="promotion-text">
           <h1>
@@ -133,7 +85,7 @@ const TopListing = () => {
         <div className="promo-header">
           <div>
             <h4>Total Spent</h4>
-            <h2>AED 1555</h2>
+            <h2>{promotionData.totalSpent}</h2>
             <div className="promo-text">
               <Image
                 src="/SpareAssets/orange_arrow.png"
@@ -142,7 +94,7 @@ const TopListing = () => {
                 height={8}
                 className="icon"
               />
-              <p>On Daily Promotions</p>
+              <p>{promotionData.dailyPromo}</p>
             </div>
           </div>
 
@@ -169,80 +121,39 @@ const TopListing = () => {
             <h4>ROI Summary</h4>
           </div>
 
-          <div className="roi-item">
-            <p>
-              <Image
-                src="/SpareAssets/eye.png"
-                alt="Eye Icon"
-                width={14}
-                height={14}
-                className="icons"
-              />
-              Extra Views
-            </p>
-            <div className="progress-container">
-              <div
-                className="progress-bar yellow"
-                style={{ width: "78%" }}
-              ></div>
+          {promotionData.roiSummary.map((roi) => (
+            <div key={roi.id} className="roi-item">
+              <p>
+                <Image
+                  src={roi.icon}
+                  alt={`${roi.title} Icon`}
+                  width={14}
+                  height={14}
+                  className="icons"
+                />
+                {roi.title}
+              </p>
+              <div className="progress-container">
+                <div
+                  className={`progress-bar ${roi.barColor}`}
+                  style={{ width: roi.width }}
+                ></div>
+              </div>
+              <span className="roi-value">{roi.value}</span>
+              <p>{roi.description}</p>
             </div>
-            <span className="roi-value">+125</span>
-            <p>78% increase from promoted listings</p>
-          </div>
-
-          <div className="roi-item">
-            <p>
-              <Image
-                src="/SpareAssets/Extraleads.png"
-                alt="Leads Icon"
-                width={14}
-                height={14}
-                className="icons"
-              />
-              Extra Leads
-            </p>
-            <div className="progress-container">
-              <div
-                className="progress-bar orange"
-                style={{ width: "65%" }}
-              ></div>
-            </div>
-            <span className="roi-value">+342</span>
-            <p>65% more inquiries than average</p>
-          </div>
-
-          <div className="roi-item">
-            <p>
-              <Image
-                src="/SpareAssets/orange_arrow.png"
-                alt="Boost Icon"
-                width={14}
-                height={14}
-                className="icons"
-              />
-              Engagement Boost
-            </p>
-            <div className="progress-container">
-              <div
-                className="progress-bar green"
-                style={{ width: "100%" }}
-              ></div>
-            </div>
-            <span className="roi-value">+125%</span>
-            <p>Significantly higher click-through rate</p>
-          </div>
+          ))}
         </div>
 
-        {/* ✅ ROI Footer inside container */}
         <div className="roi-footer">
           <div className="roi-info">
             <p>Estimated ROI</p>
-            <h2 className="roi-percent">286%</h2>
+            <h2 className="roi-percent">{promotionData.estimatedROI}</h2>
           </div>
 
           <div className="revenue-rate">
             <p className="revenue">Revenue Generated:</p>
-            <h1>$3,264</h1>
+            <h1>{promotionData.revenue}</h1>
           </div>
         </div>
       </div>

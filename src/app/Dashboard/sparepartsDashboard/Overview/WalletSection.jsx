@@ -1,41 +1,18 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
+import { useSpareDashboardStore } from "@/store/useSpareDashboardStore";
 import "./WalletSection.css";
 
-const balanceData = [
-  {
-    currency: "AED",
-    amount: 85200,
-    change: 12.5,
-    period: "last period",
-    isPositive: true,
-  },
-  {
-    currency: "USD",
-    amount: 23150,
-    change: 5.1,
-    period: "last month",
-    isPositive: false,
-  },
-  {
-    currency: "EUR",
-    amount: 75000,
-    change: 0.0,
-    period: "last week",
-    isPositive: true,
-  },
-];
-
-const actionButtons = [
-  { title: "Top-Up Credits", icon: "/SpareAssets/TopUp.png" },
-  { title: "Credits Calculator", icon: "/SpareAssets/Calculator.png" },
-  { title: "Credits Consumption", icon: "/SpareAssets/Vector.png" },
-];
-
 const WalletSection = () => {
-  const [balanceIndex, setBalanceIndex] = useState(0);
-  const [activeButton, setActiveButton] = useState("Top-Up Credits");
+  const {
+    balanceData,
+    balanceIndex,
+    activeButton,
+    actionButtons,
+    setActiveButton,
+    nextBalance,
+  } = useSpareDashboardStore();
 
   const currentBalance = balanceData[balanceIndex];
 
@@ -48,7 +25,7 @@ const WalletSection = () => {
     }).format(amount);
 
   const handleButtonClick = (title) => {
-    setBalanceIndex((prev) => (prev + 1) % balanceData.length);
+    nextBalance();
     setActiveButton(title);
   };
 

@@ -1,112 +1,31 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import "./Report.css";
-
-const allStatsData = {
-  Daily: [
-    {
-      title: "Total views",
-      value: "1,200",
-      className: "yellow",
-      icon: "/SpareAssets/eye.png",
-    },
-    {
-      title: "Engagement Rate",
-      value: "68.2%",
-      className: "purple",
-      icon: "/SpareAssets/Rate.png",
-    },
-    {
-      title: "Inquiries",
-      value: "1,222",
-      className: "coral",
-      icon: "/SpareAssets/Inquiries.png",
-    },
-    {
-      title: "Conversation Rate",
-      value: "14.8%",
-      className: "green",
-      icon: "/SpareAssets/Conversation.png",
-    },
-  ],
-  Weekly: [
-    {
-      title: "Total views",
-      value: "8,400",
-      className: "yellow",
-      icon: "/SpareAssets/eye.png",
-    },
-    {
-      title: "Engagement Rate",
-      value: "71.5%",
-      className: "purple",
-      icon: "/SpareAssets/Rate.png",
-    },
-    {
-      title: "Inquiries",
-      value: "5,500",
-      className: "coral",
-      icon: "/SpareAssets/Inquiries.png",
-    },
-    {
-      title: "Conversation Rate",
-      value: "16.1%",
-      className: "green",
-      icon: "/SpareAssets/Conversation.png",
-    },
-  ],
-  Monthly: [
-    {
-      title: "Total views",
-      value: "35,000",
-      className: "yellow",
-      icon: "/SpareAssets/eye.png",
-    },
-    {
-      title: "Engagement Rate",
-      value: "70.1%",
-      className: "purple",
-      icon: "/SpareAssets/Rate.png",
-    },
-    {
-      title: "Inquiries",
-      value: "21,000",
-      className: "coral",
-      icon: "/SpareAssets/Inquiries.png",
-    },
-    {
-      title: "Conversation Rate",
-      value: "15.5%",
-      className: "green",
-      icon: "/SpareAssets/Conversation.png",
-    },
-  ],
-};
+import { useSpareDashboardStore } from "../../../../store/useSpareDashboardStore.js";
 
 const Report = () => {
-  const [period, setPeriod] = useState("Daily");
-  const currentStats = allStatsData[period];
+  const { reportPeriod, allStatsData, setReportPeriod } = useSpareDashboardStore();
+  const currentStats = allStatsData[reportPeriod];
 
-  const handlePeriodChange = (event) => setPeriod(event.target.value);
+  const handlePeriodChange = (event) => setReportPeriod(event.target.value);
 
   return (
     <div className="dashboard-container">
-      {/* 📝 Header */}
+      {/* Header */}
       <div className="report-header">
         <div className="header-section">
           <h1 className="title">Reports & Insights</h1>
           <p className="subtitle">
-            Understand how your listings are performing with detailed analytics
-            and trends
+            Understand how your listings are performing with detailed analytics and trends
           </p>
         </div>
 
-        {/* ⚙️ Controls Section */}
+        {/* Controls */}
         <div className="controls-export-section">
           <div className="controls-wrapper">
             <select
               className="dropdown"
-              value={period}
+              value={reportPeriod}
               onChange={handlePeriodChange}
             >
               <option value="Daily">Daily</option>
@@ -132,7 +51,7 @@ const Report = () => {
         </div>
       </div>
 
-      {/* 📈 Stats Grid */}
+      {/* Stats Grid */}
       <div className="stats-grid">
         {currentStats.map((stat, index) => (
           <div key={index} className={`stat-card ${stat.className}`}>

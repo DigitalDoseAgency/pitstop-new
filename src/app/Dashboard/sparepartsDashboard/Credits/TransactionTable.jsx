@@ -2,14 +2,10 @@
 import React from "react";
 import Image from "next/image";
 import "./Transaction.css";
+import { useSpareDashboardStore } from "@/store/useSpareDashboardStore";
 
 const TransactionTable = () => {
-  const transactions = [
-    { title: "Spare Parts", id: "123.456", credits: 200, status: "Complete", amount: "AED 200", payment: "Wallet" },
-    { title: "Promotion", id: "123.789", credits: 180, status: "Pending", amount: "AED 180", payment: "Card" },
-    { title: "Maintenance", id: "987.654", credits: 250, status: "Failed", amount: "AED 250", payment: "Wallet" },
-    { title: "Accessories", id: "654.321", credits: 100, status: "Complete", amount: "AED 100", payment: "Cash" },
-  ];
+  const { transactions } = useSpareDashboardStore(); // ✅ Zustand state
 
   return (
     <div className="transaction-container">

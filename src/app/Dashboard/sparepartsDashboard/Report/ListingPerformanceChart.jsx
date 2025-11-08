@@ -1,7 +1,8 @@
 "use client";
-import React, { useState, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Line } from "react-chartjs-2";
-import Image from "next/Image";
+import Image from "next/image";
+import { useSpareDashboardStore } from "../../../../store/useSpareDashboardStore.js";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -27,7 +28,6 @@ ChartJS.register(
   Filler
 );
 
-// --- 📊 Dummy Data Configuration ---
 const chartDataSets = {
   Views: {
     label: "Total Views",
@@ -64,7 +64,7 @@ const labels = [
 ];
 
 const ListingPerformanceChart = () => {
-  const [activeToggle, setActiveToggle] = useState("Views");
+  const { activeToggle, setActiveToggle } = useSpareDashboardStore();
   const currentDataSet = chartDataSets[activeToggle];
 
   const chartData = useMemo(
@@ -88,7 +88,6 @@ const ListingPerformanceChart = () => {
     [activeToggle, currentDataSet]
   );
 
-  // Options configured to mimic the Figma/Image style
   const options = useMemo(
     () => ({
       responsive: true,
@@ -111,21 +110,8 @@ const ListingPerformanceChart = () => {
             drawBorder: false,
           },
           ticks: {
-            // FIX: Use callback to only display the desired specific numeric labels
-            callback: function (value) {
-              // Only display the specific values 80, 100, 120, 140
-              if (
-                value === 140 ||
-                value === 120 ||
-                value === 100 ||
-                value === 80
-              ) {
-                return value; // Return the number without 'M'
-              }
-
-              // Hide all other calculated ticks, allowing the chart to scale
-              return null;
-            },
+            callback: (value) =>
+              [80, 100, 120, 140].includes(value) ? value : null,
             color: "#888",
             font: { size: 12 },
             suggestedMax: 145,
@@ -138,7 +124,6 @@ const ListingPerformanceChart = () => {
 
   return (
     <div className="chart-card">
-      {/* Header Section */}
       <div className="chart-header">
         <div className="chart-title-group">
           <span className="chart-title-icon">
@@ -151,7 +136,7 @@ const ListingPerformanceChart = () => {
           </span>
           <h2 className="chart-main-title">Listing Performance</h2>
         </div>
-        {/* Toggle Buttons */}
+
         <div className="chart-toggle-buttons">
           {Object.keys(chartDataSets).map((key) => (
             <button
@@ -166,11 +151,11 @@ const ListingPerformanceChart = () => {
           ))}
         </div>
       </div>
+
       <p className="chart-subtitle">
         Track Views, Clicks and Engagement Overtime
       </p>
 
-      {/* Chart Area */}
       <div className="chart-area-container">
         <Line data={chartData} options={options} />
       </div>

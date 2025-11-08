@@ -1,24 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import "./Credit.css";
+import { useSpareDashboardStore } from "@/store/useSpareDashboardStore";
 
 const Credit = () => {
-  const [activePlan, setActivePlan] = useState("Quarterly Plan");
-  const data = {
-    totalCredits: 300,
-    cost: "AED 999",
-    billingCycle: "Every 3 Months",
-    creditsRemaining: 175,
-    creditsUsed: 125,
-    plans: [
-      { name: "Monthly Plan", credits: 300 },
-      { name: "Quarterly Plan", credits: 500, active: true },
-      { name: "Annual Plan", credits: 1200 },
-    ],
-  };
+  const { creditData, activePlan, setActivePlan } = useSpareDashboardStore();
 
-  const usedPercentage = (data.creditsUsed / data.totalCredits) * 100;
+  const usedPercentage =
+    (creditData.creditsUsed / creditData.totalCredits) * 100;
 
   return (
     <div className="credits-container">
@@ -27,7 +17,6 @@ const Credit = () => {
         Manage your credits, purchase additional credits, and track your usage.
       </p>
 
-      {/* 4 Cards Grid (2 cards per row) */}
       <div className="credits-grid">
         {/* Card 1 */}
         <div className="credits-card-Available active-card">
@@ -46,7 +35,7 @@ const Credit = () => {
                 </div>
                 <div className="info">
                   <p>Total Credits</p>
-                  <h2>{data.totalCredits}</h2>
+                  <h2>{creditData.totalCredits}</h2>
                 </div>
               </div>
 
@@ -56,12 +45,12 @@ const Credit = () => {
                 </div>
                 <div className="info">
                   <p>Cost</p>
-                  <h2>{data.cost}</h2>
+                  <h2>{creditData.cost}</h2>
                 </div>
               </div>
             </div>
             <hr />
-            <p className="billing-cycle">Billing Cycle: {data.billingCycle}</p>
+            <p className="billing-cycle">Billing Cycle: {creditData.billingCycle}</p>
           </div>
         </div>
 
@@ -74,7 +63,7 @@ const Credit = () => {
               <Image src="/SpareAssets/remaining.png" alt="remaining" width={20} height={20} />
               &nbsp;Credits Remaining
             </p>
-            <h2 style = {{color:"#00C100"}}>{data.creditsRemaining}</h2>
+            <h2 style={{ color: "#00C100" }}>{creditData.creditsRemaining}</h2>
           </div>
 
           <div className="balance-info">
@@ -82,14 +71,18 @@ const Credit = () => {
               <Image src="/SpareAssets/UsedArrow.png" alt="used" width={20} height={20} />
               &nbsp;Credits Used This Cycle
             </p>
-            <h2 style = {{color:"#F4B520"}}>{data.creditsUsed}</h2>
+            <h2 style={{ color: "#F4B520" }}>{creditData.creditsUsed}</h2>
           </div>
 
           <div className="progress-bar">
-            <div className="progress-fill" style={{ width: `${usedPercentage}%` }}></div>
+            <div
+              className="progress-fill"
+              style={{ width: `${usedPercentage}%` }}
+            ></div>
           </div>
           <p className="progress-text">
-            {usedPercentage.toFixed(1)}% used &nbsp;|&nbsp; {data.totalCredits} Total
+            {usedPercentage.toFixed(1)}% used &nbsp;|&nbsp;{" "}
+            {creditData.totalCredits} Total
           </p>
         </div>
 
@@ -116,10 +109,12 @@ const Credit = () => {
           <p>Choose a plan that fits your usage and budget best.</p>
 
           <div className="plan-options">
-            {data.plans.map((plan, index) => (
+            {creditData.plans.map((plan, index) => (
               <div
                 key={index}
-                className={`plan-box ${activePlan === plan.name ? "active-plan" : ""}`}
+                className={`plan-box ${
+                  activePlan === plan.name ? "active-plan" : ""
+                }`}
                 onClick={() => setActivePlan(plan.name)}
               >
                 <span>{plan.name}</span>

@@ -1,16 +1,10 @@
-"use client"; // <--- ADD THIS LINE at the top
-
-import React, { useState } from "react";
-import "./Document.css"; // Import the CSS file
+"use client";
+import React from "react";
+import "./Document.css";
+import { useSpareDashboardStore } from "@/store/useSpareDashboardStore";
 
 const Document = () => {
-  // State for each input field
-  const [tradeLicense, setTradeLicense] = useState("XYZ");
-  const [rtaApprovals, setRtaApprovals] = useState("XYZ");
-  const [taxCertificate, setTaxCertificate] = useState("XYZ");
-  const [insuranceCommercial, setInsuranceCommercial] = useState("XYZ");
-  const [importExport, setImportExport] = useState("XYZ");
-  const [invoiceProof, setInvoiceProof] = useState("XYZ");
+  const { documents, updateDocumentField } = useSpareDashboardStore();
 
   return (
     <div className="document-container">
@@ -34,8 +28,10 @@ const Document = () => {
             <input
               id="trade-license"
               type="text"
-              value={tradeLicense}
-              onChange={(e) => setTradeLicense(e.target.value)}
+              value={documents.tradeLicense}
+              onChange={(e) =>
+                updateDocumentField("tradeLicense", e.target.value)
+              }
               className="document-input"
             />
           </div>
@@ -45,8 +41,10 @@ const Document = () => {
             <input
               id="rta-approvals"
               type="text"
-              value={rtaApprovals}
-              onChange={(e) => setRtaApprovals(e.target.value)}
+              value={documents.rtaApprovals}
+              onChange={(e) =>
+                updateDocumentField("rtaApprovals", e.target.value)
+              }
               className="document-input"
             />
           </div>
@@ -61,8 +59,10 @@ const Document = () => {
             <input
               id="tax-certificate"
               type="text"
-              value={taxCertificate}
-              onChange={(e) => setTaxCertificate(e.target.value)}
+              value={documents.taxCertificate}
+              onChange={(e) =>
+                updateDocumentField("taxCertificate", e.target.value)
+              }
               className="document-input"
             />
           </div>
@@ -74,8 +74,10 @@ const Document = () => {
             <input
               id="insurance-commercial"
               type="text"
-              value={insuranceCommercial}
-              onChange={(e) => setInsuranceCommercial(e.target.value)}
+              value={documents.insuranceCommercial}
+              onChange={(e) =>
+                updateDocumentField("insuranceCommercial", e.target.value)
+              }
               className="document-input"
             />
           </div>
@@ -90,8 +92,10 @@ const Document = () => {
             <input
               id="import-export"
               type="text"
-              value={importExport}
-              onChange={(e) => setImportExport(e.target.value)}
+              value={documents.importExport}
+              onChange={(e) =>
+                updateDocumentField("importExport", e.target.value)
+              }
               className="document-input"
             />
           </div>
@@ -106,8 +110,10 @@ const Document = () => {
             <input
               id="invoice-proof"
               type="text"
-              value={invoiceProof}
-              onChange={(e) => setInvoiceProof(e.target.value)}
+              value={documents.invoiceProof}
+              onChange={(e) =>
+                updateDocumentField("invoiceProof", e.target.value)
+              }
               className="document-input"
             />
           </div>
