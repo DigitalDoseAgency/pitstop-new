@@ -1,0 +1,197 @@
+.graph-wrapper {
+  display: flex;
+  gap: 20px; /* spacing between graph and card */
+  font-family: "Plus Jakarta Sans", sans-serif;
+  padding:20px;
+}
+
+/* ---------- Graph Card ---------- */
+.graph-card {
+  flex: 2;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  height: 320px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Package Card ---------- */
+.package-card {
+  flex: 1;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.package-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.package-header h3 {
+  font-size: 16px;
+  color: #1e293b;
+  margin: 0;
+}
+
+.premium-badge {
+  background: #eef2ff;
+  color: #0088FF;
+  border: 1px solid #0088FF;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.package-text {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Adds spacing between icon and text */
+}
+
+.package-text p {
+  font-size: 16px;
+  color: #606060;
+  margin: 12px 0 20px 0;
+}
+
+.package-text span {
+  color: #34C759;
+  font-weight: 600;
+}
+
+.package-text .span-2 {
+  color: #0088FF;
+  font-weight: 500;
+}
+
+.package-info {
+  background: #F2EEE2;
+  border: 1px solid #F4B520;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+.package-info strong {
+  color:#333333;
+  font-weight:bold;
+}
+.package-info p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.upgrade-desc {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.upgrade-btn {
+  display: flex;
+  align-items: center;   /* ✅ keeps icon + text vertically aligned */
+  justify-content: center; /* ✅ centers both horizontally */
+  background: #0088FF;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 99px;
+  width: 100%;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upgrade-btn:hover {
+  background: #1e40af;
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.insight-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+   color:#333333;
+  font-size:18px;
+  font-weight:700;
+}
+
+.inline-icon {
+  vertical-align: middle;
+}
+/* ---------- Responsive ---------- */
+
+/* For tablets and mid screens */
+@media (max-width: 1024px) {
+  .graph-wrapper {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .graph-card,
+  .package-card {
+    width: 100%;
+    flex: unset;
+  }
+
+  .graph-card {
+    height: 260px;
+  }
+}
+
+/* For mobile screens */
+@media (max-width: 600px) {
+  .graph-wrapper {
+    padding: 10px;
+    gap: 14px;
+  }
+
+  .graph-card {
+    height: 220px;
+    padding: 15px;
+  }
+
+  .package-card {
+    padding: 16px;
+  }
+
+  .package-header h3 {
+    font-size: 14px;
+  }
+
+  .premium-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .package-text p {
+    font-size: 14px;
+  }
+
+  .package-info p {
+    font-size: 13px;
+  }
+
+  .upgrade-btn {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .insight-title {
+    font-size: 16px;
+  }
+}

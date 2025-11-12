@@ -6,6 +6,7 @@ const DashboardSideBar = ({
   menuItems = [
     { id: "overview", label: "Overview", icon: "📊", onClick: () => {} },
     { id: "myListings", label: "My Listings", icon: "📋", onClick: () => {} },
+     { id: "myGarages", label: "My Garages", icon: "📋", onClick: () => {} },
     { id: "report", label: "Report", icon: "📑", onClick: () => {} },
   ],
   onLogout = () => {},
