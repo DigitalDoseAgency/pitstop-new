@@ -1,0 +1,169 @@
+/* --- Base Container --- */
+.bannerContainer {
+    /* Set to 100% width, removing the max-width restriction for a full-screen banner look */
+    width: 100%;
+    margin: 40px 0; /* Centers the banner vertically, removes horizontal margin */
+    padding: 0 20px; /* Keeps padding for safe spacing on screen edges */
+    box-sizing: border-box;
+}
+
+/* --- Wrapper for Left (Text/Form) and Right (Image) Sections --- */
+.contentWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* Use stretch to ensure image wrapper takes up min-height */
+    background-color: #fff; /* Ensure white background */
+    border-radius: 12px;
+    /* Light box-shadow for a clean, lifted look */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    overflow: hidden;
+    /* Set a height to constrain the visual size of the banner */
+    min-height: 250px; 
+}
+
+/* --- Text Content (Left Side) --- */
+.textContent {
+    flex-shrink: 0; 
+    padding: 40px 60px;
+    box-sizing: border-box;
+    width: 55%; /* Adjusted for better image visibility */
+    font-family: 'Inter', sans-serif; /* A modern, clean font */
+}
+
+.headingPrimary {
+     font-size: 36px; 
+    font-weight: 700;
+    color: #1A1A1A; /* Dark text for the first line */
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.headingSecondary {
+    font-size: 36px; 
+    font-weight: 700;
+    color: #f4b520; /* The key yellow/orange highlight color */
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+/* --- Form Container --- */
+.formContainer {
+    display: flex;
+    gap: 0; /* Important: Remove gap to join input and button */
+    max-width: 500px; 
+}
+
+.emailInput {
+    flex-grow: 1;
+    padding: 14px 20px;
+    border: none;
+    background-color: #eee; /* Light gray input background */
+    font-size: 1rem;
+    color: #1a1a1a;
+    outline: none;
+    /* Rounded only on the left side to join with the button */
+    border-radius: 8px 0 0 8px; 
+}
+
+.emailInput::placeholder {
+    color: rgba(151, 151, 151, 1);
+}
+
+.offerButton {
+    padding: 14px 25px;
+    border: none;
+    /* Rounded only on the right side to join with the input */
+    border-radius: 0 8px 8px 0;
+    background-color: #f4b520; /* Yellow button color */
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0; 
+}
+
+.offerButton:hover {
+    background-color: #e8a91a;
+}
+
+/* --- Image Content (Right Side) --- */
+.imageWrapper {
+    width: 45%; /* Adjusted for better image prominence */
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    overflow: hidden; 
+}
+
+.carImage {
+    width: 120%; /* Make it wider than the wrapper to shift it left and ensure coverage */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    /* Shift the image slightly left to show more of the car */
+    transform: translateX(-15%); 
+    margin-right: 0;
+
+    /* CRITICAL: Apply the mask to create the soft, horizontal fade effect */
+    /* Fades from solid black (right side of image) to transparent (left side, where it meets the text) */
+    mask-image: linear-gradient(to left, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 80%, transparent 100%);
+}
+
+/* --- Responsive Adjustments (Mobile/Tablet) --- */
+@media (max-width: 900px) {
+    .contentWrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .textContent {
+        width: 100%;
+        padding: 30px 20px;
+        order: 2; /* Text goes below image on smaller screens */
+        text-align: left;
+    }
+
+    .headingPrimary {
+        font-size: 1.5rem;
+    }
+
+    .headingSecondary {
+        font-size: 1.75rem;
+    }
+
+    .formContainer {
+        max-width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .emailInput, .offerButton {
+        width: 100%;
+        /* Reset radius for full-width stack */
+        border-radius: 8px !important; 
+    }
+
+    .imageWrapper {
+        width: 100%;
+        height: 200px; /* Reduced height for mobile */
+        order: 1; /* Image goes to the top on smaller screens */
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .carImage {
+        /* Reset positioning and clipping for a standard image block on mobile */
+        transform: none; 
+        mask-image: none; /* Remove mask on mobile */
+        -webkit-mask-image: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Use cover to fill the area */
+    }
+}

@@ -1,0 +1,445 @@
+/* SidebarFilter.module.css */
+
+.filterFunctionCards {
+    /* Main container styling, matching the rounded white card with a subtle shadow */
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    /* Adjusted shadow to match a common light UI style */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 300px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.filterFunctionHeading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.filterFunctionInput {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+    /* Ensure the search input background is fully white */
+    background-color: #fff;
+}
+
+/* --- Filter Item Base Styling --- */
+.modelFilterContainer {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0; /* Subtle separator line */
+}
+
+/* Style for collapsible filters with a dropdown icon (Model, Part Type) */
+.filterHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+/* Style for range filters that don't have a dropdown icon (Year, Price) */
+.filterHeaderRange {
+    display: flex;
+    justify-content: flex-start; /* Only ModelText is present */
+    align-items: center;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+/* Style for static list filters (Engines, Tires, etc.) */
+.filterHeaderStatic {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.modelText {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modelText h1 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+    margin: 0;
+}
+
+/* Dropdown Arrow Styling for Collapsible Filters */
+.downArrow {
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+}
+
+.rotateNone {
+    transform: rotate(0deg); /* Down position */
+}
+
+.rotateDown {
+    transform: rotate(180deg); /* Up position for open state */
+}
+
+/* Right-pointing Arrow Styling for Static Filters */
+.staticArrowIcon {
+    display: flex;
+    align-items: center;
+}
+
+.staticArrow {
+    /* Transforms the down arrow icon into a right arrow icon */
+    filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(80%) contrast(80%);
+    transform: rotate(-90deg);
+    opacity: 0.7;
+}
+
+/* --- Collapsible Content Styling (Dropdowns) --- */
+.filterContent {
+    padding: 10px 0;
+}
+
+.placeholderText {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-left: 32px;
+}
+
+/* --- Range Slider Specific Styles (Year and Price) --- */
+
+.filterContentRange {
+    overflow: hidden;
+    max-height: 0;
+    /* Added negative margin to pull the range controls closer to the title */
+    margin-top: -10px;
+    transition: max-height 0.3s ease-out;
+}
+
+.filterContentRange.open {
+    max-height: 100px; /* Ensure enough space for the slider content */
+}
+
+.rangeValues {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffc107; /* Yellow/Orange color for the values, matching the image */
+    margin-bottom: 8px;
+    padding: 0 8px;
+}
+
+.minimumMaximum {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    margin-top: 5px;
+    padding: 0 8px;
+}
+
+.sliderWrapper {
+    position: relative;
+    height: 30px; /* Reduced height for tighter UI, matching the image */
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.sliderContainer {
+    position: relative;
+    width: 100%;
+}
+
+.sliderTrack {
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.sliderRange {
+    position: absolute;
+    height: 5px;
+    background-color: #ffc107; /* Highlight color */
+    border-radius: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.rangeInput {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 5px;
+    background: transparent;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Thumb Styles */
+.rangeInput::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border: 3px solid #ffc107; /* Thicker border for better visibility, matching image */
+    border-radius: 50%;
+    cursor: grab;
+    pointer-events: all;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.rangeInput::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border: 3px solid #ffc107;
+    border-radius: 50%;
+    cursor: grab;
+    pointer-events: all;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure the second thumb is above the first */
+.rangeInput:nth-of-type(1) {
+    z-index: 4;
+}
+
+.rangeInput:nth-of-type(2) {
+    z-index: 5;
+}
+/* src/app/(site)/SpareParts/pageSections/sparePartsMain/spareMain.module.css */
+
+/* --- Page Container for overall margins --- */
+.pageContainer {
+    max-width: 1400px; /* Max content width */
+    margin: 0 auto; /* Center the content */
+    padding: 0 40px; /* Margin from left/right of the entire page */
+    padding-top: 20px;
+}
+
+/* --- Header Controls (Toggle & Sort By) --- */
+.headerControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* Toggle Buttons */
+.toggleContainer {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 2px solid #f4b520;
+    padding: 4px;
+}
+
+.toggleButton {
+    padding: 8px 16px;
+    border: none;
+
+    background: transparent;
+    color:rgba(244, 181, 32, 1);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggleButton.active {
+    background-color:rgba(244, 181, 32, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #ffffff;
+}
+
+/* Sort By Dropdown */
+.sortByWrapper {
+    position: relative;
+}
+
+.sortByButton {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color:rgba(244, 181, 32, 1);
+}
+
+.currentSortOption {
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.dropdownIcon {
+    font-size: 24px;
+    transition: transform 0.2s ease;
+}
+
+.dropdownIcon.rotated {
+    transform: rotate(180deg);
+}
+
+.sortByDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    background: #ffffff;
+    border: 1px solid rgba(244, 181, 32, 1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    margin-top: 8px;
+}
+
+.sortByOption {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    color: rgba(244, 181, 32, 1);
+    transition: background-color 0.15s;
+}
+
+.sortByOption:hover {
+    background-color: #f4f4f4;
+}
+
+.sortByOption.selected {
+    font-weight: 600;
+    background-color: #fff8e8; /* Light yellow background for selected option */
+}
+
+/* --- Main Content Layout (Filter + Cards) --- */
+.mainContent {
+    display: grid;
+    /* Define the two main columns: Filter (250px) and Cards (1fr) */
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+}
+
+/* --- Card Grid --- */
+.carCards {
+    display: grid;
+    /* 3 cards per row with a gap */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* --- Info Banner (Footer) --- */
+.infoBanner {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 24px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+}
+
+.infoText {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a4a4a;
+}
+
+.pitstopText {
+    font-weight: 600;
+    color: #f4b520; /* Highlight important terms */
+}
+
+
+/* ========================================================================= */
+/* RESPONSIVENESS                               */
+/* ========================================================================= */
+
+/* --- Tablet/Medium Screens (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+    .pageContainer {
+        padding: 0 20px; /* Reduce horizontal padding */
+    }
+
+    .mainContent {
+        /* Collapse to a single column, making the filter disappear in the flow */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Hide the filter sidebar on tablet/mobile views.
+       It will typically be shown in a modal when the user clicks the filter icon (like the one in the image).
+    */
+    .filterFunctionCards {
+        display: none;
+    }
+
+    .carCards {
+        /* Change from 3 to 2 cards per row on medium screens */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* --- Mobile/Small Screens (max-width: 600px) --- */
+@media (max-width: 600px) {
+    .pageContainer {
+        padding: 0 16px; /* Further reduce padding for mobile */
+        padding-top: 10px;
+    }
+
+    .headerControls {
+        /* Stack controls or adjust layout if needed, but keeping them as flex for now */
+        margin-bottom: 16px;
+    }
+
+    .toggleContainer {
+        /* Optional: make the toggle container smaller */
+        padding: 2px;
+    }
+
+    .toggleButton {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .carCards {
+        /* Change to 1 card per row for better readability and touch interaction on small screens */
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .infoBanner {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        padding: 16px;
+    }
+
+    .infoText {
+        font-size: 14px;
+    }
+}

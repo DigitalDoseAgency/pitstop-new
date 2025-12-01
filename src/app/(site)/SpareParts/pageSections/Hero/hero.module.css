@@ -1,97 +1,127 @@
+/* --- New Hero Banner Container (Full-Width, Centered Content) --- */
 .wrapperRectangle479Parent {
-  position: relative;
-  width: 100%;
-  height: 35.125rem;
-  text-align: left;
-  font-size: 3.25rem;
-  color: #fff;
-  font-family: 'Plus Jakarta Sans';
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    position: relative;
+    width: 100%;
+    height: 35.125rem; /* Matches the requested height */
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif; /* Using requested font */
+    overflow: hidden;
+    
+    /* Center the content overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Removed original bannerContainer styles */
+    margin: 0;
+    padding: 0;
 }
 
+/* --- Background Image --- */
 .backgroundImage {
-  z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
 }
 
+/* --- Dark Overlay for Readability --- */
 .overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(200, 200, 200, 0.2);
-  z-index: 2;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle dark overlay for contrast, adjusted to be darker than the provided value (20% gray is very light) */
+    background-color: rgba(0, 0, 0, 0.4); 
+    z-index: 2;
 }
 
+/* Wrapper to hold text content and ensure it's centered over the image */
+.textContentWrapper {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Main Heading (Find Spare Parts for Your) --- */
 .findSparePartsContainer {
-  position: relative;
-  z-index: 3;
-  font-weight: 800;
-  width: 100%;
-  text-align: center;
-  font-size: 3.25rem;
-  margin-bottom: 1rem;
+    font-size: 3.25rem;
+    font-weight: 800;
+    color: #fff; /* White text */
+    text-align: center;
+    margin: 0 0 1rem 0; /* Vertical spacing */
+    line-height: 1.1;
 }
 
+/* --- Highlighted Text (Car or Bike) --- */
 .carOrBike {
-  color: #f4b520;
-  font-size: 4rem;
+    color: #f4b520; /* Yellow/Orange highlight */
+    font-size: 4rem; /* Larger font size for emphasis */
+    display: block; /* Forces the highlighted part onto its own line for the hero look */
+    font-weight: 900;
 }
 
-.fromEnginesTo {
-  margin: 0;
-}
-
+/* --- Subtitle (From Engines to Lights...) --- */
 .fromEnginesToContainer {
-  position: relative;
-  z-index: 3;
-  font-size: 2rem;
-  font-weight: 600;
-  font-family: Nunito;
-  width: 100%;
-  text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    font-family: 'Nunito', sans-serif; /* Using requested font */
+    color: #fff; /* White text */
+    text-align: center;
+    margin: 0;
+    max-width: 600px;
 }
+
+/* --- Responsive Adjustments --- */
 
 @media (max-width: 768px) {
-  .wrapperRectangle479Parent {
-    height: 25rem;
-    padding: 0 1rem;
-  }
+    .wrapperRectangle479Parent {
+        height: 25rem;
+        padding: 0 1rem;
+    }
+    
+    .textContentWrapper {
+        padding: 0 10px;
+    }
 
-  .findSparePartsContainer {
-    font-size: 2rem;
-  }
+    .findSparePartsContainer {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
 
-  .carOrBike {
-    font-size: 2.5rem;
-  }
+    .carOrBike {
+        font-size: 2.5rem;
+    }
 
-  .fromEnginesToContainer {
-    font-size: 1.2rem;
-    width: 90%;
-  }
+    .fromEnginesToContainer {
+        font-size: 1.2rem;
+    }
 }
 
 @media (max-width: 480px) {
-  .wrapperRectangle479Parent {
-    height: 20rem;
-    padding: 0 0.5rem;
-  }
+    .wrapperRectangle479Parent {
+        height: 20rem;
+        padding: 0 0.5rem;
+    }
 
-  .findSparePartsContainer {
-    font-size: 1.5rem;
-  }
+    .findSparePartsContainer {
+        font-size: 1.5rem;
+    }
 
-  .carOrBike {
-    font-size: 1.8rem;
-  }
+    .carOrBike {
+        font-size: 1.8rem;
+    }
 
-  .fromEnginesToContainer {
-    font-size: 1rem;
-    width: 90%;
-  }
+    .fromEnginesToContainer {
+        font-size: 1rem;
+    }
 }

@@ -34,6 +34,12 @@
     --color-cancelled-text: #B35160;
 
 
+
+  --primary-yellow: #ffc107;
+  --text-dark: #333;
+  --text-medium: #555;
+  --border-light: #f0f0f0;
+  --background-white: #fff;
 }
 
 /* Universal styles */

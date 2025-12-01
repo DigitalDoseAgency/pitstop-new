@@ -4,12 +4,14 @@ import style from './BeforeLogin.module.css';
 import { FaHeart, FaBell, FaFileInvoiceDollar, FaEdit } from 'react-icons/fa';
 import { FaChevronRight } from 'react-icons/fa6';
 import { useRouter } from 'next/navigation';
-import useRegistrationStore from '@/store/registrationStore';
+// This named import syntax is correct for a standard Zustand hook:
+import { useRegistrationStore } from '../../../store/registrationStore';
 
 const BeforeLogin = ({ closeNavbarSection, closeSlider }) => {
   const router = useRouter();
 
   // ✅ Pull state from registration store
+  // This is where the error occurs because the imported variable is not a function:
   const registrationType = useRegistrationStore((state) => state.registrationType);
   const getFormData = useRegistrationStore((state) => state.getFormData);
 
